@@ -171,3 +171,22 @@ func AllBlockTypeFlags() (map[string]BlockTypeFlags, error) {
 	}
 	return doc.Blocks, nil
 }
+
+//go:embed files/bds/block_path_rules.json
+var blockPathRules []byte
+
+// BlockPathRules returns the rule each block type of [Version] uses to tell a mob's
+// pathfinder whether it may move through the block, keyed by block name: "always",
+// "never", "liquid", "door", "trapdoor", "slab", "top_snow", "lantern", "bed",
+// "campfire", "fire", "scaffolding", "sweet_berry_bush", "big_dripleaf",
+// "hanging_sign" or "pitcher_crop". Blocks not listed use BDS's default: pathable when
+// the material does not block motion. Each call decodes a fresh copy.
+func BlockPathRules() (map[string]string, error) {
+	var doc struct {
+		Rules map[string]string `json:"rules"`
+	}
+	if err := json.Unmarshal(blockPathRules, &doc); err != nil {
+		return nil, fmt.Errorf("data: block path rules: %w", err)
+	}
+	return doc.Rules, nil
+}
