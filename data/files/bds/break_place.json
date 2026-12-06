@@ -285,6 +285,10 @@
    "maxDamage": 275,
    "rule": "none"
   },
+  "minecraft:warped_fungus_on_a_stick": {
+   "maxDamage": 100,
+   "rule": "none"
+  },
   "minecraft:wolf_armor": {
    "maxDamage": 64,
    "rule": "none"
