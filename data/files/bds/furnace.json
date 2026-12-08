@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 (Linux): FurnaceBlockActor's burn duration and XP rules applied to each item's burn and XP multipliers, read at runtime; coal, charcoal and the wooden spear carry a minecraft:fuel component instead",
+ "source": "BDS 1.26.70.3 Linux, read at runtime under gdb once the server started: for every item, the furnace's own fuel check (a minecraft:fuel component in seconds, otherwise the base burn function's multiplier of the 200-tick unit) and the result slot's XP rule (the item's XP value, replaced by fixed values for some blocks)",
  "cook_ticks": {
   "furnace": 200,
   "blast_furnace": 100,
@@ -104,7 +104,7 @@
   "minecraft:cherry_wood": 1.5,
   "minecraft:chest": 1.5,
   "minecraft:chiseled_bookshelf": 1.5,
-  "minecraft:coal_block": 80,
+  "minecraft:coal_block": 80.0,
   "minecraft:composter": 1.5,
   "minecraft:crafting_table": 1.5,
   "minecraft:crossbow": 1.0,
@@ -132,7 +132,7 @@
   "minecraft:daylight_detector": 1.5,
   "minecraft:daylight_detector_inverted": 1.5,
   "minecraft:deadbush": 0.5,
-  "minecraft:dried_kelp_block": 20,
+  "minecraft:dried_kelp_block": 20.0,
   "minecraft:fence_gate": 1.5,
   "minecraft:fishing_rod": 1.5,
   "minecraft:fletching_table": 1.5,
@@ -313,9 +313,9 @@
   "minecraft:yellow_cushion": 0.25
  },
  "fuel_seconds": {
-  "minecraft:coal": 80,
-  "minecraft:charcoal": 80,
-  "minecraft:wooden_spear": 10
+  "minecraft:charcoal": 80.0,
+  "minecraft:coal": 80.0,
+  "minecraft:wooden_spear": 10.0
  },
  "xp": {
   "minecraft:baked_potato": 0.35,
