@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read from the running server's memory (bds-runtime-dump skill): each block type's piston reaction component. Blocks in none of the lists move normally.",
+ "source": "BDS 1.26.70.3 Linux, read from the running server's memory (bds-runtime-dump skill): each block type's piston reaction component. Blocks in none of the lists move normally.",
  "immovable": [
   "minecraft:allow",
   "minecraft:barrier",
@@ -85,6 +85,7 @@
   "minecraft:brain_coral",
   "minecraft:brain_coral_fan",
   "minecraft:brain_coral_wall_fan",
+  "minecraft:brittle_ice",
   "minecraft:brown_candle_cake",
   "minecraft:brown_mushroom",
   "minecraft:brown_shulker_box",
