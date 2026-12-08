@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read from the running server's memory at \"Server started.\" (bds-runtime-dump skill): each block's precipitation behaviour component, which rain, snow and lightning read (the top rain block, where snow may settle, snowlogging). 1480 block types read. Blocks in no list have no component, which BDS treats as obstruct_rain_accumulate_snow: they stop rain and snow settles on them.",
+ "source": "BDS 1.26.70.3 Linux, read from the running server's memory at \"Server started.\" (bds-runtime-dump skill): each block's precipitation behaviour component, which rain, snow and lightning read (the top rain block, where snow may settle, snowlogging). 1507 block types read. Blocks in no list have no component, which BDS treats as obstruct_rain_accumulate_snow: they stop rain and snow settles on them.",
  "none": [
   "minecraft:acacia_sapling",
   "minecraft:activator_rail",
