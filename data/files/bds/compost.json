@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: the composter's built-in table of item chances (item name to the percent chance one item raises the fill level), in the order BDS builds it. An item's own minecraft:compostable component, when it carries a chance, wins over this table in BDS.",
+ "source": "BDS 1.26.70.3 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: the composter's built-in table of item chances (item name to the percent chance one item raises the fill level), in the order BDS builds it. An item's own minecraft:compostable component, when it carries a chance, wins over this table in BDS.",
  "chances": [
   {
    "item": "minecraft:oak_leaves",
