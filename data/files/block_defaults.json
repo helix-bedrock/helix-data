@@ -462,6 +462,9 @@
     "wall_connection_type_west": "none",
     "wall_post_bit": 0
   },
+  "minecraft:brittle_ice": {
+    "age": 0
+  },
   "minecraft:brown_candle": {
     "candles": 0,
     "lit": 0
@@ -532,6 +535,27 @@
     "bite_counter": 0
   },
   "minecraft:calcite": {},
+  "minecraft:calcite_double_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:calcite_pillar": {
+    "pillar_axis": "y"
+  },
+  "minecraft:calcite_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:calcite_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": 0,
+    "weirdo_direction": 0
+  },
+  "minecraft:calcite_wall": {
+    "wall_connection_type_east": "none",
+    "wall_connection_type_north": "none",
+    "wall_connection_type_south": "none",
+    "wall_connection_type_west": "none",
+    "wall_post_bit": 0
+  },
   "minecraft:calibrated_sculk_sensor": {
     "minecraft:cardinal_direction": "south",
     "sculk_sensor_phase": 0
@@ -661,6 +685,7 @@
   "minecraft:chiseled_copper": {},
   "minecraft:chiseled_deepslate": {},
   "minecraft:chiseled_nether_bricks": {},
+  "minecraft:chiseled_packed_ice": {},
   "minecraft:chiseled_polished_blackstone": {},
   "minecraft:chiseled_quartz_block": {
     "pillar_axis": "y"
@@ -668,6 +693,7 @@
   "minecraft:chiseled_red_sandstone": {},
   "minecraft:chiseled_resin_bricks": {},
   "minecraft:chiseled_sandstone": {},
+  "minecraft:chiseled_soulshale": {},
   "minecraft:chiseled_stone_bricks": {},
   "minecraft:chiseled_sulfur": {},
   "minecraft:chiseled_tuff": {},
@@ -1205,9 +1231,6 @@
   },
   "minecraft:dirt": {},
   "minecraft:dirt_with_roots": {},
-  "minecraft:disc_press": {
-    "minecraft:cardinal_direction": "south"
-  },
   "minecraft:dispenser": {
     "facing_direction": 0,
     "triggered_bit": 0
@@ -2503,6 +2526,25 @@
     "powered_bit": 0
   },
   "minecraft:packed_ice": {},
+  "minecraft:packed_ice_brick_double_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:packed_ice_brick_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:packed_ice_brick_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": 0,
+    "weirdo_direction": 0
+  },
+  "minecraft:packed_ice_brick_wall": {
+    "wall_connection_type_east": "none",
+    "wall_connection_type_north": "none",
+    "wall_connection_type_south": "none",
+    "wall_connection_type_west": "none",
+    "wall_post_bit": 0
+  },
+  "minecraft:packed_ice_bricks": {},
   "minecraft:packed_mud": {},
   "minecraft:pale_hanging_moss": {
     "tip": 0
@@ -2732,6 +2774,44 @@
     "wall_connection_type_west": "none",
     "wall_post_bit": 0
   },
+  "minecraft:polished_calcite": {},
+  "minecraft:polished_calcite_brick_double_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:polished_calcite_brick_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": 0,
+    "weirdo_direction": 0
+  },
+  "minecraft:polished_calcite_brick_wall": {
+    "wall_connection_type_east": "none",
+    "wall_connection_type_north": "none",
+    "wall_connection_type_south": "none",
+    "wall_connection_type_west": "none",
+    "wall_post_bit": 0
+  },
+  "minecraft:polished_calcite_bricks": {},
+  "minecraft:polished_calcite_double_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:polished_calcite_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:polished_calcite_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": 0,
+    "weirdo_direction": 0
+  },
+  "minecraft:polished_calcite_wall": {
+    "wall_connection_type_east": "none",
+    "wall_connection_type_north": "none",
+    "wall_connection_type_south": "none",
+    "wall_connection_type_west": "none",
+    "wall_post_bit": 0
+  },
   "minecraft:polished_cinnabar": {},
   "minecraft:polished_cinnabar_double_slab": {
     "minecraft:vertical_half": "bottom"
@@ -2916,6 +2996,7 @@
     "output_subtract_bit": 0
   },
   "minecraft:powered_repeater": {
+    "locked": 0,
     "minecraft:cardinal_direction": "south",
     "repeater_delay": 0
   },
@@ -3210,6 +3291,7 @@
     "wall_post_bit": 0
   },
   "minecraft:scaffolding": {
+    "bottom": 0,
     "stability": 0,
     "stability_check": 0
   },
@@ -3310,6 +3392,25 @@
     "cracked_state": "no_cracks"
   },
   "minecraft:snow": {},
+  "minecraft:snow_brick_double_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:snow_brick_slab": {
+    "minecraft:vertical_half": "bottom"
+  },
+  "minecraft:snow_brick_stairs": {
+    "minecraft:corner": "none",
+    "upside_down_bit": 0,
+    "weirdo_direction": 0
+  },
+  "minecraft:snow_brick_wall": {
+    "wall_connection_type_east": "none",
+    "wall_connection_type_north": "none",
+    "wall_connection_type_south": "none",
+    "wall_connection_type_west": "none",
+    "wall_post_bit": 0
+  },
+  "minecraft:snow_bricks": {},
   "minecraft:snow_layer": {
     "covered_bit": 0,
     "height": 0
@@ -3703,6 +3804,7 @@
     "output_subtract_bit": 0
   },
   "minecraft:unpowered_repeater": {
+    "locked": 0,
     "minecraft:cardinal_direction": "south",
     "repeater_delay": 0
   },

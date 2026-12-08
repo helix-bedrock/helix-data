@@ -13,8 +13,8 @@ func TestBlockStates(t *testing.T) {
 		t.Fatal(err)
 	}
 	// The count the README records for 1.26.60.
-	if len(states) != 23960 {
-		t.Fatalf("got %d states, want 23960", len(states))
+	if len(states) != 25047 {
+		t.Fatalf("got %d states, want 25047", len(states))
 	}
 	found := false
 	for _, s := range states {
@@ -48,8 +48,8 @@ func TestEntities(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(ents) != 129 {
-		t.Fatalf("got %d entities, want 129", len(ents))
+	if len(ents) != 131 {
+		t.Fatalf("got %d entities, want 131", len(ents))
 	}
 	for _, id := range []string{"minecraft:zombie", "minecraft:cow", "minecraft:player"} {
 		if _, ok := ents[id]; !ok {
@@ -95,8 +95,8 @@ func TestFiles(t *testing.T) {
 		t.Fatal(err)
 	}
 	// The count cmd/vanilla printed for 1.26.60.6.
-	if n != 4270 {
-		t.Errorf("got %d vanilla files, want 4270", n)
+	if n != 4410 {
+		t.Errorf("got %d vanilla files, want 4410", n)
 	}
 	if _, err := f.Open("../vanilla.go"); err == nil {
 		t.Error("opened a path outside the tree")

@@ -1,15 +1,24 @@
 # Status
 
-Status as of 2026-11-12: in development.
+Status as of 2026-12-08: in development, moving to BDS 1.26.70.3.
 
-The `data` package serves `data/files/` (BDS 1.26.60.6; only the newest version is kept):
+The `data` package serves `data/files/` (only the newest version is kept). Read from BDS 1.26.70.3:
 
-- 23,960 block states of 1,480 blocks, read from the running server.
-- 1,623 items.
-- Every vanilla behaviour pack file Helix reads, stacked as BDS stacks them, plus each
-  experimental pack's files under `experiments/` (Drop 4 of 2026's ice caves among them).
+- 25,047 block states of 1,507 blocks, read from the running server.
+- Every vanilla behaviour pack file Helix reads, stacked as BDS stacks them. 1.26.70 ships no
+  experimental packs that Helix reads: Drop 4 of 2026 (ice caves, icicles, ice crystals) is vanilla
+  now, so `experiments/y_2026_drop_4/` is gone.
+- Entities, their loot tables, spawn rules and data-driven item definitions (frostbite and ice ball
+  among them).
+- `bds/block_properties.json`: every state's light, flammability, explosion resistance, friction
+  and destroy time.
 
-## BDS tables read from 1.26.60.6
+Still from BDS 1.26.60.6 (or older; each file's `source` says which) until read again from
+1.26.70.3: `items.json` (1,623 items), the registry packets in `bds/packets/` (items with network
+IDs, creative inventory, crafting, biomes, entity identifiers, block definitions, voxel shapes,
+jigsaw data) and every other `bds/` table. New 1.26.70 blocks and items are missing from those.
+
+## BDS tables
 
 | File | What it holds |
 |---|---|
@@ -23,8 +32,5 @@ The `data` package serves `data/files/` (BDS 1.26.60.6; only the newest version 
 | `bds/item_equipment.json` | Which items BDS lets a player wear in each armour slot, and which go in the offhand |
 | `bds/mining.json` | What BDS's mining speed rules read: every block type's tags and whether it needs the right tool, each tool's tag and tier, the sword and shears block lists |
 | `bds/break_place.json` | Each item's max damage, how it wears when breaking blocks, and the blocks a placed block may replace |
-| `bds/collision.json` | The collision boxes of the 851 blocks whose shape is fixed (stored as data in BDS, or a constant in its code), and for the 629 whose shape BDS computes in code, the rule each follows |
-| `bds/packets/` | The registry packets BDS sends every joining player: 2,080 items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the 98 data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |
-
-The other `bds/` tables are still the 1.26.52.3 ones (each file's `source` says so) until they
-are read again from 1.26.60.6.
+| `bds/collision.json` | The collision boxes of the blocks whose shape is fixed (stored as data in BDS, or a constant in its code), and for those whose shape BDS computes in code, the rule each follows |
+| `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |

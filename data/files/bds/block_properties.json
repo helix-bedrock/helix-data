@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime: the property fields of every Block (block state) at \"Server started.\", located by anchor blocks (update-block-states skill, to_properties.py). A field holds one value when every state of the block has it, else one value per state in block_states.nbt order.",
+ "source": "BDS 1.26.70.3 Linux, read at runtime: the property fields of every Block (block state) at \"Server started.\", located by anchor blocks (update-block-states skill, to_properties.py). A field holds one value when every state of the block has it, else one value per state in block_states.nbt order.",
  "fields": [
   "light_emission",
   "light_dampening",
@@ -1435,6 +1435,16 @@
    "destroy_time": 2,
    "lava_flammable": 0
   },
+  "minecraft:brittle_ice": {
+   "light_emission": 0,
+   "light_dampening": 1,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.98,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
   "minecraft:brown_candle": {
    "light_emission": [
     0,
@@ -1740,6 +1750,56 @@
   "minecraft:calcite": {
    "light_emission": 0,
    "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:calcite_double_slab": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:calcite_pillar": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:calcite_slab": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:calcite_stairs": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:calcite_wall": {
+   "light_emission": 0,
+   "light_dampening": 0,
    "flame_odds": 0,
    "burn_odds": 0,
    "explosion_resistance": 0.75,
@@ -2225,6 +2285,16 @@
    "destroy_time": 2,
    "lava_flammable": 0
   },
+  "minecraft:chiseled_packed_ice": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
   "minecraft:chiseled_polished_blackstone": {
    "light_emission": 0,
    "light_dampening": 15,
@@ -2273,6 +2343,16 @@
    "explosion_resistance": 0.8,
    "friction": 0.6,
    "destroy_time": 0.8,
+   "lava_flammable": 0
+  },
+  "minecraft:chiseled_soulshale": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 6,
+   "friction": 0.6,
+   "destroy_time": 2,
    "lava_flammable": 0
   },
   "minecraft:chiseled_stone_bricks": {
@@ -4182,16 +4262,6 @@
    "destroy_time": 0.5,
    "lava_flammable": 0
   },
-  "minecraft:disc_press": {
-   "light_emission": 0,
-   "light_dampening": 0,
-   "flame_odds": 0,
-   "burn_odds": 0,
-   "explosion_resistance": 0,
-   "friction": 0.6,
-   "destroy_time": 0,
-   "lava_flammable": 0
-  },
   "minecraft:dispenser": {
    "light_emission": 0,
    "light_dampening": 15,
@@ -5939,7 +6009,7 @@
   },
   "minecraft:frosted_ice": {
    "light_emission": 0,
-   "light_dampening": 3,
+   "light_dampening": 1,
    "flame_odds": 0,
    "burn_odds": 0,
    "explosion_resistance": 0.5,
@@ -6983,7 +7053,7 @@
   },
   "minecraft:ice": {
    "light_emission": 0,
-   "light_dampening": 3,
+   "light_dampening": 1,
    "flame_odds": 0,
    "burn_odds": 0,
    "explosion_resistance": 0.5,
@@ -9676,6 +9746,56 @@
    "destroy_time": 0.5,
    "lava_flammable": 0
   },
+  "minecraft:packed_ice_brick_double_slab": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:packed_ice_bricks": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
   "minecraft:packed_mud": {
    "light_emission": 0,
    "light_dampening": 15,
@@ -10386,6 +10506,106 @@
    "explosion_resistance": 6,
    "friction": 0.6,
    "destroy_time": 2,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_bricks": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_slab": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_stairs": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
+   "lava_flammable": 0
+  },
+  "minecraft:polished_calcite_wall": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.75,
+   "friction": 0.6,
+   "destroy_time": 0.75,
    "lava_flammable": 0
   },
   "minecraft:polished_cinnabar": {
@@ -12339,6 +12559,56 @@
    "explosion_resistance": 0.2,
    "friction": 0.6,
    "destroy_time": 0.2,
+   "lava_flammable": 0
+  },
+  "minecraft:snow_brick_double_slab": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:snow_brick_slab": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:snow_brick_stairs": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:snow_brick_wall": {
+   "light_emission": 0,
+   "light_dampening": 0,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
+   "lava_flammable": 0
+  },
+  "minecraft:snow_bricks": {
+   "light_emission": 0,
+   "light_dampening": 15,
+   "flame_odds": 0,
+   "burn_odds": 0,
+   "explosion_resistance": 0.5,
+   "friction": 0.6,
+   "destroy_time": 0.5,
    "lava_flammable": 0
   },
   "minecraft:snow_layer": {
