@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: each item whose mining speed BDS works out in code (diggers with their block tag and tier level and speed, swords, shears, the mace), the block tags and block lists those rules check, and every block type's tags and whether it needs the right tool for full mining speed and drops.",
+ "source": "BDS 1.26.70.3 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: each item whose mining speed BDS works out in code (diggers with their block tag and tier level and speed, swords, shears, the mace), the block tags and block lists those rules check, and every block type's tags and whether it needs the right tool for full mining speed and drops.",
  "tierTags": [
   "minecraft:stone_tier_destructible",
   "minecraft:iron_tier_destructible",
@@ -1026,6 +1026,11 @@
    ],
    "needsTool": true
   },
+  "minecraft:brittle_ice": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ]
+  },
   "minecraft:brown_candle": {},
   "minecraft:brown_candle_cake": {},
   "minecraft:brown_carpet": {},
@@ -1122,6 +1127,37 @@
   "minecraft:cactus_flower": {},
   "minecraft:cake": {},
   "minecraft:calcite": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:calcite_double_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:calcite_pillar": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:calcite_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:calcite_stairs": {
+   "tags": [
+    "minecraft:cornerable_stairs",
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:calcite_wall": {
    "tags": [
     "minecraft:is_pickaxe_item_destructible"
    ],
@@ -1333,6 +1369,12 @@
    ],
    "needsTool": true
   },
+  "minecraft:chiseled_packed_ice": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
   "minecraft:chiseled_polished_blackstone": {
    "tags": [
     "minecraft:is_pickaxe_item_destructible"
@@ -1362,6 +1404,11 @@
     "minecraft:is_pickaxe_item_destructible"
    ],
    "needsTool": true
+  },
+  "minecraft:chiseled_soulshale": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ]
   },
   "minecraft:chiseled_stone_bricks": {
    "tags": [
@@ -2373,7 +2420,6 @@
     "dirt"
    ]
   },
-  "minecraft:disc_press": {},
   "minecraft:dispenser": {
    "tags": [
     "minecraft:is_pickaxe_item_destructible"
@@ -4389,6 +4435,37 @@
     "minecraft:is_pickaxe_item_destructible"
    ]
   },
+  "minecraft:packed_ice_brick_double_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "tags": [
+    "minecraft:cornerable_stairs",
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:packed_ice_bricks": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
   "minecraft:packed_mud": {
    "tags": [
     "minecraft:is_pickaxe_item_destructible"
@@ -4740,6 +4817,68 @@
    "needsTool": true
   },
   "minecraft:polished_blackstone_wall": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "tags": [
+    "minecraft:cornerable_stairs",
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_bricks": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_slab": {
+   "tags": [
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_stairs": {
+   "tags": [
+    "minecraft:cornerable_stairs",
+    "minecraft:is_pickaxe_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:polished_calcite_wall": {
    "tags": [
     "minecraft:is_pickaxe_item_destructible"
    ],
@@ -5717,6 +5856,37 @@
   },
   "minecraft:sniffer_egg": {},
   "minecraft:snow": {
+   "tags": [
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:snow_brick_double_slab": {
+   "tags": [
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:snow_brick_slab": {
+   "tags": [
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:snow_brick_stairs": {
+   "tags": [
+    "minecraft:cornerable_stairs",
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:snow_brick_wall": {
+   "tags": [
+    "minecraft:is_shovel_item_destructible"
+   ],
+   "needsTool": true
+  },
+  "minecraft:snow_bricks": {
    "tags": [
     "minecraft:is_shovel_item_destructible"
    ],

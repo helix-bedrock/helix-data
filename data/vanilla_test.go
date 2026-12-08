@@ -249,7 +249,7 @@ func TestMiningData(t *testing.T) {
 	if b := m.Blocks["minecraft:obsidian"]; !b.NeedsTool || len(b.Tags) == 0 {
 		t.Errorf("obsidian %+v", b)
 	}
-	if len(m.Blocks) != 1480 || len(m.TierTags) != 4 {
+	if len(m.Blocks) != 1507 || len(m.TierTags) != 4 {
 		t.Errorf("%d blocks, %d tier tags", len(m.Blocks), len(m.TierTags))
 	}
 }
