@@ -152,18 +152,10 @@
    "power": "conductor"
   },
   "minecraft:black_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:black_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:black_glazed_terracotta": {
    "power": "conductor"
@@ -178,18 +170,10 @@
    "power": "conductor"
   },
   "minecraft:black_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:black_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:blackstone": {
    "power": "conductor"
@@ -224,18 +208,10 @@
    "power": "conductor"
   },
   "minecraft:blue_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:blue_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:blue_glazed_terracotta": {
    "power": "conductor"
@@ -253,18 +229,10 @@
    "power": "conductor"
   },
   "minecraft:blue_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:blue_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:bone_block": {
    "power": "conductor"
@@ -305,18 +273,10 @@
    "power": "conductor"
   },
   "minecraft:brown_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:brown_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:brown_glazed_terracotta": {
    "power": "conductor"
@@ -334,18 +294,10 @@
    "power": "conductor"
   },
   "minecraft:brown_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:brown_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:bubble_coral_block": {
    "power": "conductor"
@@ -355,6 +307,26 @@
   },
   "minecraft:calcite": {
    "power": "conductor"
+  },
+  "minecraft:calcite_double_slab": {
+   "power": "conductor"
+  },
+  "minecraft:calcite_pillar": {
+   "power": "conductor"
+  },
+  "minecraft:calcite_slab": {
+   "state": "minecraft:vertical_half",
+   "values": {
+    "bottom": "",
+    "top": "insulator"
+   }
+  },
+  "minecraft:calcite_stairs": {
+   "state": "upside_down_bit",
+   "values": {
+    "0": "",
+    "1": "insulator"
+   }
   },
   "minecraft:camera": {
    "power": "conductor"
@@ -412,6 +384,9 @@
   "minecraft:chiseled_nether_bricks": {
    "power": "conductor"
   },
+  "minecraft:chiseled_packed_ice": {
+   "power": "conductor"
+  },
   "minecraft:chiseled_polished_blackstone": {
    "power": "conductor"
   },
@@ -425,6 +400,9 @@
    "power": "conductor"
   },
   "minecraft:chiseled_sandstone": {
+   "power": "conductor"
+  },
+  "minecraft:chiseled_soulshale": {
    "power": "conductor"
   },
   "minecraft:chiseled_stone_bricks": {
@@ -648,18 +626,10 @@
    "power": "conductor"
   },
   "minecraft:cyan_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:cyan_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:cyan_glazed_terracotta": {
    "power": "conductor"
@@ -674,18 +644,10 @@
    "power": "conductor"
   },
   "minecraft:cyan_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:cyan_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:dark_oak_double_slab": {
    "power": "conductor"
@@ -1346,18 +1308,10 @@
    "power": "conductor"
   },
   "minecraft:gray_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:gray_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:gray_glazed_terracotta": {
    "power": "conductor"
@@ -1372,18 +1326,10 @@
    "power": "conductor"
   },
   "minecraft:gray_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:gray_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:green_concrete": {
    "power": "conductor"
@@ -1395,18 +1341,10 @@
    "power": "conductor"
   },
   "minecraft:green_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:green_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:green_glazed_terracotta": {
    "power": "conductor"
@@ -1421,18 +1359,10 @@
    "power": "conductor"
   },
   "minecraft:green_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:green_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:hardened_clay": {
    "power": "conductor"
@@ -1533,18 +1463,10 @@
    "power": "conductor"
   },
   "minecraft:light_blue_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_blue_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_blue_glazed_terracotta": {
    "power": "conductor"
@@ -1559,18 +1481,10 @@
    "power": "conductor"
   },
   "minecraft:light_blue_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_blue_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_gray_concrete": {
    "power": "conductor"
@@ -1582,18 +1496,10 @@
    "power": "conductor"
   },
   "minecraft:light_gray_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_gray_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_gray_terracotta": {
    "power": "conductor"
@@ -1605,18 +1511,10 @@
    "power": "conductor"
   },
   "minecraft:light_gray_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:light_gray_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:lime_concrete": {
    "power": "conductor"
@@ -1628,18 +1526,10 @@
    "power": "conductor"
   },
   "minecraft:lime_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:lime_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:lime_glazed_terracotta": {
    "power": "conductor"
@@ -1654,18 +1544,10 @@
    "power": "conductor"
   },
   "minecraft:lime_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:lime_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:lit_blast_furnace": {
    "power": "conductor"
@@ -1704,18 +1586,10 @@
    "power": "conductor"
   },
   "minecraft:magenta_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:magenta_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:magenta_glazed_terracotta": {
    "power": "conductor"
@@ -1730,18 +1604,10 @@
    "power": "conductor"
   },
   "minecraft:magenta_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:magenta_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:magma": {
    "power": "conductor"
@@ -1956,18 +1822,10 @@
    "power": "conductor"
   },
   "minecraft:orange_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:orange_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:orange_glazed_terracotta": {
    "power": "conductor"
@@ -1982,18 +1840,10 @@
    "power": "conductor"
   },
   "minecraft:orange_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:orange_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:oxidized_chiseled_copper": {
    "power": "conductor"
@@ -2025,6 +1875,26 @@
    "power": "conductor"
   },
   "minecraft:packed_ice": {
+   "power": "conductor"
+  },
+  "minecraft:packed_ice_brick_double_slab": {
+   "power": "conductor"
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "state": "minecraft:vertical_half",
+   "values": {
+    "bottom": "",
+    "top": "insulator"
+   }
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "state": "upside_down_bit",
+   "values": {
+    "0": "",
+    "1": "insulator"
+   }
+  },
+  "minecraft:packed_ice_bricks": {
    "power": "conductor"
   },
   "minecraft:packed_mud": {
@@ -2082,18 +1952,10 @@
    "power": "conductor"
   },
   "minecraft:pink_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:pink_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:pink_glazed_terracotta": {
    "power": "conductor"
@@ -2108,18 +1970,10 @@
    "power": "conductor"
   },
   "minecraft:pink_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:pink_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:podzol": {
    "power": "conductor"
@@ -2181,6 +2035,46 @@
    }
   },
   "minecraft:polished_blackstone_stairs": {
+   "state": "upside_down_bit",
+   "values": {
+    "0": "",
+    "1": "insulator"
+   }
+  },
+  "minecraft:polished_calcite": {
+   "power": "conductor"
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "power": "conductor"
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "state": "minecraft:vertical_half",
+   "values": {
+    "bottom": "",
+    "top": "insulator"
+   }
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "state": "upside_down_bit",
+   "values": {
+    "0": "",
+    "1": "insulator"
+   }
+  },
+  "minecraft:polished_calcite_bricks": {
+   "power": "conductor"
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "power": "conductor"
+  },
+  "minecraft:polished_calcite_slab": {
+   "state": "minecraft:vertical_half",
+   "values": {
+    "bottom": "",
+    "top": "insulator"
+   }
+  },
+  "minecraft:polished_calcite_stairs": {
    "state": "upside_down_bit",
    "values": {
     "0": "",
@@ -2389,18 +2283,10 @@
    "power": "conductor"
   },
   "minecraft:purple_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:purple_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:purple_glazed_terracotta": {
    "power": "conductor"
@@ -2415,18 +2301,10 @@
    "power": "conductor"
   },
   "minecraft:purple_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:purple_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:purpur_block": {
    "power": "conductor"
@@ -2499,18 +2377,10 @@
    "power": "conductor"
   },
   "minecraft:red_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:red_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:red_glazed_terracotta": {
    "power": "conductor"
@@ -2571,18 +2441,10 @@
    "power": "conductor"
   },
   "minecraft:red_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:red_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:redstone_block": {
    "power": "conductor"
@@ -2749,6 +2611,26 @@
    }
   },
   "minecraft:snow": {
+   "power": "conductor"
+  },
+  "minecraft:snow_brick_double_slab": {
+   "power": "conductor"
+  },
+  "minecraft:snow_brick_slab": {
+   "state": "minecraft:vertical_half",
+   "values": {
+    "bottom": "",
+    "top": "insulator"
+   }
+  },
+  "minecraft:snow_brick_stairs": {
+   "state": "upside_down_bit",
+   "values": {
+    "0": "",
+    "1": "insulator"
+   }
+  },
+  "minecraft:snow_bricks": {
    "power": "conductor"
   },
   "minecraft:soul_sand": {
@@ -3191,18 +3073,10 @@
    "power": "conductor"
   },
   "minecraft:white_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:white_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:white_glazed_terracotta": {
    "power": "conductor"
@@ -3217,18 +3091,10 @@
    "power": "conductor"
   },
   "minecraft:white_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:white_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:yellow_concrete": {
    "power": "conductor"
@@ -3240,18 +3106,10 @@
    "power": "conductor"
   },
   "minecraft:yellow_concrete_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:yellow_concrete_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:yellow_glazed_terracotta": {
    "power": "conductor"
@@ -3266,19 +3124,11 @@
    "power": "conductor"
   },
   "minecraft:yellow_wool_slab": {
-   "state": "minecraft:vertical_half",
-   "values": {
-    "bottom": "",
-    "top": "insulator"
-   }
+   "power": "insulator"
   },
   "minecraft:yellow_wool_stairs": {
-   "state": "upside_down_bit",
-   "values": {
-    "0": "",
-    "1": "insulator"
-   }
+   "power": "insulator"
   }
  },
- "source": "BDS 1.26.60.6, Block redstone conductivity per state"
+ "source": "BDS 1.26.70.3, Block redstone conductivity per state"
 }
