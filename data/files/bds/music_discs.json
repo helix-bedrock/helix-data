@@ -20,5 +20,6 @@
   "minecraft:music_disc_precipice": {"sound": "record.precipice", "seconds": 299, "signal": 13},
   "minecraft:music_disc_tears": {"sound": "record.tears", "seconds": 175, "signal": 10},
   "minecraft:music_disc_lava_chicken": {"sound": "record.lava_chicken", "seconds": 134, "signal": 9},
-  "minecraft:music_disc_bounce": {"sound": "record.bounce", "seconds": 234, "signal": 8}
+  "minecraft:music_disc_bounce": {"sound": "record.bounce", "seconds": 234, "signal": 8},
+  "minecraft:music_disc_flurry": {"sound": "record.flurry", "seconds": 154, "signal": 7}
 }
