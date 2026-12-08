@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 (Linux): the BannerPattern registry and each item's dye flag, dye colour and banner pattern type, read at runtime; the pattern limit is the loom's and the banner block actor's",
+ "source": "BDS 1.26.70.3 (Linux): the banner pattern registry and each item's dye flag, dye colour and banner pattern type, read at runtime; the pattern limit is the loom's and the banner block actor's",
  "max_patterns": 6,
  "patterns": [
   {
