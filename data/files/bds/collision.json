@@ -636,6 +636,18 @@
     ]
    ]
   },
+  "minecraft:brittle_ice": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
   "minecraft:brown_candle_cake": {
    "boxes": [
     [
@@ -790,6 +802,18 @@
    "boxes": []
   },
   "minecraft:calcite": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "minecraft:calcite_pillar": {
    "boxes": [
     [
      0.0,
@@ -1047,6 +1071,18 @@
     ]
    ]
   },
+  "minecraft:chiseled_packed_ice": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
   "minecraft:chiseled_polished_blackstone": {
    "boxes": [
     [
@@ -1096,6 +1132,18 @@
    ]
   },
   "minecraft:chiseled_sandstone": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "minecraft:chiseled_soulshale": {
    "boxes": [
     [
      0.0,
@@ -2140,18 +2188,6 @@
    ]
   },
   "minecraft:dirt_with_roots": {
-   "boxes": [
-    [
-     0.0,
-     0.0,
-     0.0,
-     1.0,
-     1.0,
-     1.0
-    ]
-   ]
-  },
-  "minecraft:disc_press": {
    "boxes": [
     [
      0.0,
@@ -5943,6 +5979,18 @@
     ]
    ]
   },
+  "minecraft:packed_ice_bricks": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
   "minecraft:packed_mud": {
    "boxes": [
     [
@@ -6218,6 +6266,30 @@
   },
   "minecraft:polished_blackstone_pressure_plate": {
    "boxes": []
+  },
+  "minecraft:polished_calcite": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "minecraft:polished_calcite_bricks": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
   },
   "minecraft:polished_cinnabar": {
    "boxes": [
@@ -7312,6 +7384,18 @@
    ]
   },
   "minecraft:snow": {
+   "boxes": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   ]
+  },
+  "minecraft:snow_bricks": {
    "boxes": [
     [
      0.0,
@@ -9350,6 +9434,30 @@
    ],
    "rule": "cake"
   },
+  "minecraft:calcite_double_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:calcite_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:calcite_stairs": {
+   "methods": [
+    "shapes"
+   ],
+   "rule": "stairs"
+  },
+  "minecraft:calcite_wall": {
+   "methods": [
+    "collision"
+   ],
+   "rule": "wall"
+  },
   "minecraft:candle": {
    "methods": [
     "visual"
@@ -10998,6 +11106,30 @@
    ],
    "rule": "rod"
   },
+  "minecraft:packed_ice_brick_double_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "methods": [
+    "shapes"
+   ],
+   "rule": "stairs"
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "methods": [
+    "collision"
+   ],
+   "rule": "wall"
+  },
   "minecraft:pale_moss_carpet": {
    "methods": [
     "collision",
@@ -11228,6 +11360,54 @@
    "rule": "stairs"
   },
   "minecraft:polished_blackstone_wall": {
+   "methods": [
+    "collision"
+   ],
+   "rule": "wall"
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "methods": [
+    "shapes"
+   ],
+   "rule": "stairs"
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "methods": [
+    "collision"
+   ],
+   "rule": "wall"
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:polished_calcite_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:polished_calcite_stairs": {
+   "methods": [
+    "shapes"
+   ],
+   "rule": "stairs"
+  },
+  "minecraft:polished_calcite_wall": {
    "methods": [
     "collision"
    ],
@@ -11808,6 +11988,30 @@
     "visual"
    ],
    "rule": "slab"
+  },
+  "minecraft:snow_brick_double_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:snow_brick_slab": {
+   "methods": [
+    "visual"
+   ],
+   "rule": "slab"
+  },
+  "minecraft:snow_brick_stairs": {
+   "methods": [
+    "shapes"
+   ],
+   "rule": "stairs"
+  },
+  "minecraft:snow_brick_wall": {
+   "methods": [
+    "collision"
+   ],
+   "rule": "wall"
   },
   "minecraft:snow_layer": {
    "methods": [
@@ -12503,5 +12707,5 @@
    "rule": "skull"
   }
  },
- "source": "BDS 1.26.60.6 Linux, read from memory at startup: each Block's collision component (data-driven boxes; disabled = no collision) and, for block types whose collision code is BlockType's own, the type's shape. Blocks whose type computes its shape in code are listed under computed with the methods it overrides and, once read from BDS's code, the rule Helix ports it as; their shapes are not data."
+ "source": "BDS 1.26.70.3 Linux, read from memory at startup: each Block's collision component (data-driven boxes; disabled = no collision) and, for block types whose collision code is BlockType's own, the type's shape. Blocks whose type computes its shape in code are listed under computed with the methods it overrides and, once read from BDS's code, the rule Helix ports it as; their shapes are not data."
 }
