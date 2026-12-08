@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read from the running server's memory once it started (bds-runtime-dump skill): for each block type, the placement rule its getPlacementBlock follows (blocks sharing BDS's function share a rule; 'pending' rules need the world and are not ported yet) and the placement traits (cardinal or facing direction with its rotation offset, vertical half, block face) BDS applies in order. Blocks placed in their item's state are left out.",
+ "source": "BDS 1.26.70.3 Linux, read from the running server's memory once it started (bds-runtime-dump skill): for each block type, the placement rule its getPlacementBlock follows (blocks sharing BDS's function share a rule; 'pending' rules need the world and are not ported yet) and the placement traits (cardinal or facing direction with its rotation offset, vertical half, block face) BDS applies in order. Blocks placed in their item's state are left out.",
  "blocks": {
   "minecraft:acacia_button": {
    "rule": "face_facing"
@@ -420,6 +420,29 @@
   },
   "minecraft:brown_wool_stairs": {
    "rule": "stairs"
+  },
+  "minecraft:calcite_double_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:calcite_pillar": {
+   "rule": "pillar"
+  },
+  "minecraft:calcite_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:calcite_stairs": {
+   "rule": "stairs"
+  },
+  "minecraft:calcite_wall": {
+   "rule": "pending"
   },
   "minecraft:calibrated_sculk_sensor": {
    "traits": [
@@ -951,14 +974,6 @@
   },
   "minecraft:diorite_wall": {
    "rule": "pending"
-  },
-  "minecraft:disc_press": {
-   "traits": [
-    {
-     "kind": "cardinal",
-     "offset": 0.0
-    }
-   ]
   },
   "minecraft:dispenser": {
    "rule": "look_facing"
@@ -1826,6 +1841,26 @@
   "minecraft:oxidized_lightning_rod": {
    "rule": "face_facing"
   },
+  "minecraft:packed_ice_brick_double_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "rule": "stairs"
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "rule": "pending"
+  },
   "minecraft:pale_hanging_moss": {
    "rule": "pending"
   },
@@ -2018,6 +2053,46 @@
    "rule": "stairs"
   },
   "minecraft:polished_blackstone_wall": {
+   "rule": "pending"
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "rule": "stairs"
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "rule": "pending"
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:polished_calcite_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:polished_calcite_stairs": {
+   "rule": "stairs"
+  },
+  "minecraft:polished_calcite_wall": {
    "rule": "pending"
   },
   "minecraft:polished_cinnabar_double_slab": {
@@ -2560,6 +2635,26 @@
      "kind": "vertical_half"
     }
    ]
+  },
+  "minecraft:snow_brick_double_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:snow_brick_slab": {
+   "traits": [
+    {
+     "kind": "vertical_half"
+    }
+   ]
+  },
+  "minecraft:snow_brick_stairs": {
+   "rule": "stairs"
+  },
+  "minecraft:snow_brick_wall": {
+   "rule": "pending"
   },
   "minecraft:snow_layer": {
    "rule": "pending"
