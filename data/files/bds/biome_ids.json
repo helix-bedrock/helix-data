@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime: the name and numeric ID BDS's biome registration function receives for every vanilla biome (bds-runtime-dump skill, tools/probe_biome_ids.py; the function is the larger of the two that tools/find_ctor.py finds for 5Biome).",
+ "source": "BDS 1.26.70.3 Linux, read at runtime: the name and numeric ID of every vanilla biome in BDS's biome ID table.",
  "biomes": {
   "minecraft:ocean": 0,
   "minecraft:plains": 1,
@@ -89,6 +89,7 @@
   "minecraft:cherry_grove": 192,
   "minecraft:pale_garden": 193,
   "minecraft:sulfur_caves": 194,
-  "minecraft:dappled_forest": 195
+  "minecraft:dappled_forest": 195,
+  "minecraft:ice_caves": 196
  }
 }
