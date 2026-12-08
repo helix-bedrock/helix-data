@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started, memory reads only: each item's max damage and the rule its durability follows when it breaks a block (weapon: 2 on a block with a destroy time above 0; digger: 1 on such a block; shears: 1 on any block; none; component: a data-driven item component decides), for items with a max damage; and the block types that carry BDS's replaceable component, which the base canBeBuiltOver reads (a placed block may replace them). Light blocks override canBeBuiltOver: they are not replaced by another light block. Leaf litter, pink petals, wildflowers and snow layer have their own rules on top (stacking, layer height), not listed here. Wolf armour, a data-driven item the max damage read missed, is its durability component as BDS builds it (max damage 64).",
+ "source": "BDS 1.26.70.3 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started, memory reads only (and, for data-driven items, the max damage BDS returns from their durability component): each item's max damage and the rule its durability follows when it breaks a block (weapon: 2 on a block with a destroy time above 0; digger: 1 on such a block; shears: 1 on any block; none; component: a data-driven item component decides), for items with a max damage; and the block types that carry BDS's replaceable component, which the base canBeBuiltOver reads (a placed block may replace them). Light blocks override canBeBuiltOver: they are not replaced by another light block. Leaf litter, pink petals, wildflowers and snow layer have their own rules on top (stacking, layer height), not listed here.",
  "items": {
   "minecraft:bow": {
    "maxDamage": 384,
@@ -61,6 +61,10 @@
    "maxDamage": 190,
    "rule": "digger"
   },
+  "minecraft:copper_spear": {
+   "maxDamage": 190,
+   "rule": "component"
+  },
   "minecraft:copper_sword": {
    "maxDamage": 190,
    "rule": "weapon"
@@ -101,12 +105,20 @@
    "maxDamage": 1561,
    "rule": "digger"
   },
+  "minecraft:diamond_spear": {
+   "maxDamage": 1560,
+   "rule": "component"
+  },
   "minecraft:diamond_sword": {
    "maxDamage": 1561,
    "rule": "weapon"
   },
   "minecraft:elytra": {
    "maxDamage": 432,
+   "rule": "none"
+  },
+  "minecraft:fishing_rod": {
+   "maxDamage": 384,
    "rule": "none"
   },
   "minecraft:flint_and_steel": {
@@ -149,6 +161,10 @@
    "maxDamage": 32,
    "rule": "digger"
   },
+  "minecraft:golden_spear": {
+   "maxDamage": 30,
+   "rule": "component"
+  },
   "minecraft:golden_sword": {
    "maxDamage": 32,
    "rule": "weapon"
@@ -184,6 +200,10 @@
   "minecraft:iron_shovel": {
    "maxDamage": 250,
    "rule": "digger"
+  },
+  "minecraft:iron_spear": {
+   "maxDamage": 250,
+   "rule": "component"
   },
   "minecraft:iron_sword": {
    "maxDamage": 250,
@@ -241,6 +261,10 @@
    "maxDamage": 2031,
    "rule": "digger"
   },
+  "minecraft:netherite_spear": {
+   "maxDamage": 2030,
+   "rule": "component"
+  },
   "minecraft:netherite_sword": {
    "maxDamage": 2031,
    "rule": "weapon"
@@ -273,6 +297,10 @@
    "maxDamage": 131,
    "rule": "digger"
   },
+  "minecraft:stone_spear": {
+   "maxDamage": 130,
+   "rule": "component"
+  },
   "minecraft:stone_sword": {
    "maxDamage": 131,
    "rule": "weapon"
@@ -291,7 +319,7 @@
   },
   "minecraft:wolf_armor": {
    "maxDamage": 64,
-   "rule": "none"
+   "rule": "component"
   },
   "minecraft:wooden_axe": {
    "maxDamage": 59,
@@ -308,6 +336,10 @@
   "minecraft:wooden_shovel": {
    "maxDamage": 59,
    "rule": "digger"
+  },
+  "minecraft:wooden_spear": {
+   "maxDamage": 60,
+   "rule": "component"
   },
   "minecraft:wooden_sword": {
    "maxDamage": 59,
