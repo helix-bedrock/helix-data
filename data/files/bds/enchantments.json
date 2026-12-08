@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime under gdb (bds-runtime-dump skill), memory reads only: every enchantment in the live list, each item's enchant slot and value, each item's repair materials, the blocks whose flag lets bookshelf power through. Costs and activations read in the binary.",
+ "source": "BDS 1.26.70.3 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: every enchantment in the live list with its costs, levels, flags and activation; each item's enchant slot and value; each item's repair materials, from the tier, armour material and item names its repair check uses (stone tools as in worlds of base game version 1.17 or newer; older worlds use stone only); the blocks that let bookshelf power through to the enchanting table; and the enchanting table's option words.",
  "enchantments": [
   {
    "id": 0,
@@ -149,8 +149,8 @@
     10
    ],
    "max_cost": [
-    30,
-    10
+    0,
+    300
    ],
    "treasure": false,
    "discoverable": true
@@ -171,8 +171,8 @@
     10
    ],
    "max_cost": [
-    10,
-    10
+    0,
+    100
    ],
    "treasure": false,
    "discoverable": true
@@ -193,7 +193,7 @@
     0
    ],
    "max_cost": [
-    41,
+    40,
     0
    ],
    "treasure": false,
@@ -1494,31 +1494,26 @@
    "minecraft:poplar_planks"
   ],
   "minecraft:stone_axe": [
-   "minecraft:stone",
    "minecraft:cobblestone",
    "minecraft:cobbled_deepslate",
    "minecraft:blackstone"
   ],
   "minecraft:stone_hoe": [
-   "minecraft:stone",
    "minecraft:cobblestone",
    "minecraft:cobbled_deepslate",
    "minecraft:blackstone"
   ],
   "minecraft:stone_pickaxe": [
-   "minecraft:stone",
    "minecraft:cobblestone",
    "minecraft:cobbled_deepslate",
    "minecraft:blackstone"
   ],
   "minecraft:stone_shovel": [
-   "minecraft:stone",
    "minecraft:cobblestone",
    "minecraft:cobbled_deepslate",
    "minecraft:blackstone"
   ],
   "minecraft:stone_sword": [
-   "minecraft:stone",
    "minecraft:cobblestone",
    "minecraft:cobbled_deepslate",
    "minecraft:blackstone"
