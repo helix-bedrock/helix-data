@@ -12,6 +12,9 @@ The `data` package serves `data/files/` (only the newest version is kept). Read 
   among them).
 - `bds/block_properties.json`: every state's light, flammability, explosion resistance, friction
   and destroy time.
+- `bds/block_solid.json`, `bds/block_type_flags.json`, `bds/item_flags.json`.
+- `bds/map_colors.json`: from 1.26.70 every block type carries a `minecraft:map_color` component
+  and a block type has no colour of its own (beds take theirs from the block entity only).
 
 Still from BDS 1.26.60.6 (or older; each file's `source` says which) until read again from
 1.26.70.3: `items.json` (1,623 items), the registry packets in `bds/packets/` (items with network

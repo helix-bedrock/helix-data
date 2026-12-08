@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime at \"Server started.\": each block's map colour as its map render reads it, the minecraft:map_color component (colour, tint) of the Block or BlockType, else BlockType; logs' top and side colours, beds from their block entity (update-block-states skill, probe_map_color.py, to_map_colors.py). Blocks missing have no colour.",
+ "source": "BDS 1.26.70.3 Linux, read at runtime at \"Server started.\": each block's map colour as its map render reads it, the minecraft:map_color component (colour, tint) of the Block or BlockType, else BlockType+312 (1.26.60; from 1.26.70 every block type has the component); logs' top and side colours, beds from their block entity (update-block-states skill, probe_map_color.py, to_map_colors.py). Blocks missing have no colour.",
  "tints": [
   "none",
   "default_foliage",
@@ -465,10 +465,10 @@
   },
   "minecraft:bed": {
    "colour": [
-    153,
-    51,
-    51,
-    255
+    0,
+    0,
+    0,
+    0
    ],
    "bed": true
   },
@@ -1080,6 +1080,14 @@
     255
    ]
   },
+  "minecraft:brittle_ice": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
   "minecraft:brown_candle": {
    "colour": [
     102,
@@ -1292,6 +1300,46 @@
    ]
   },
   "minecraft:calcite": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:calcite_double_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:calcite_pillar": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:calcite_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:calcite_stairs": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:calcite_wall": {
    "colour": [
     209,
     177,
@@ -1615,6 +1663,14 @@
     255
    ]
   },
+  "minecraft:chiseled_packed_ice": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
   "minecraft:chiseled_polished_blackstone": {
    "colour": [
     25,
@@ -1652,6 +1708,14 @@
     247,
     233,
     163,
+    255
+   ]
+  },
+  "minecraft:chiseled_soulshale": {
+   "colour": [
+    58,
+    142,
+    140,
     255
    ]
   },
@@ -3342,9 +3406,9 @@
   },
   "minecraft:exposed_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    135,
+    107,
+    98,
     255
    ]
   },
@@ -4090,6 +4154,14 @@
     160,
     160,
     255,
+    255
+   ]
+  },
+  "minecraft:icicle": {
+   "colour": [
+    102,
+    153,
+    216,
     255
    ]
   },
@@ -5910,13 +5982,53 @@
   },
   "minecraft:oxidized_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    22,
+    126,
+    134,
     255
    ]
   },
   "minecraft:packed_ice": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
+  "minecraft:packed_ice_brick_double_slab": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "colour": [
+    160,
+    160,
+    255,
+    255
+   ]
+  },
+  "minecraft:packed_ice_bricks": {
    "colour": [
     160,
     160,
@@ -6429,6 +6541,86 @@
     25,
     25,
     25,
+    255
+   ]
+  },
+  "minecraft:polished_calcite": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_bricks": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_slab": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_stairs": {
+   "colour": [
+    209,
+    177,
+    161,
+    255
+   ]
+  },
+  "minecraft:polished_calcite_wall": {
+   "colour": [
+    209,
+    177,
+    161,
     255
    ]
   },
@@ -7869,6 +8061,46 @@
     255
    ]
   },
+  "minecraft:snow_brick_double_slab": {
+   "colour": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "minecraft:snow_brick_slab": {
+   "colour": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "minecraft:snow_brick_stairs": {
+   "colour": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "minecraft:snow_brick_wall": {
+   "colour": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "minecraft:snow_bricks": {
+   "colour": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
   "minecraft:snow_layer": {
    "colour": [
     255,
@@ -8247,18 +8479,6 @@
     209,
     177,
     161,
-    255
-   ],
-   "top": [
-    209,
-    177,
-    161,
-    255
-   ],
-   "side": [
-    160,
-    77,
-    78,
     255
    ]
   },
@@ -9205,17 +9425,17 @@
   },
   "minecraft:waxed_exposed_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    135,
+    107,
+    98,
     255
    ]
   },
   "minecraft:waxed_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    135,
+    107,
+    98,
     255
    ]
   },
@@ -9325,9 +9545,9 @@
   },
   "minecraft:waxed_oxidized_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    22,
+    126,
+    134,
     255
    ]
   },
@@ -9437,9 +9657,9 @@
   },
   "minecraft:waxed_weathered_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    58,
+    142,
+    140,
     255
    ]
   },
@@ -9549,9 +9769,9 @@
   },
   "minecraft:weathered_lightning_rod": {
    "colour": [
-    216,
-    127,
-    51,
+    58,
+    142,
+    140,
     255
    ]
   },

@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.60.6 Linux, read at runtime at \"Server started.\" from probe_block_raw.py's copy of every BlockType (update-block-states skill, to_block_type_flags.py): properties is the BlockProperty bit set, material_flags the Material's flag byte (: bit 0 never buildable, 1 liquid, 2 blocks motion, 3 blocks precipitation, 4 solid, 5 super hot).",
+ "source": "BDS 1.26.70.3 Linux, read at runtime at \"Server started.\" from probe_block_raw.py's copy of every BlockType (update-block-states skill, to_block_type_flags.py): properties is the BlockProperty bit set (BlockType +280), material_flags the Material's flag byte (BlockType +33: bit 0 never buildable, 1 liquid, 2 blocks motion, 3 blocks precipitation, 4 solid, 5 super hot).",
  "blocks": {
   "minecraft:acacia_button": {
    "properties": 256,
@@ -561,6 +561,10 @@
    "properties": 67108928,
    "material_flags": 28
   },
+  "minecraft:brittle_ice": {
+   "properties": 262144,
+   "material_flags": 29
+  },
   "minecraft:brown_candle": {
    "properties": 0,
    "material_flags": 0
@@ -681,6 +685,26 @@
    "properties": 262144,
    "material_flags": 28
   },
+  "minecraft:calcite_double_slab": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:calcite_pillar": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:calcite_slab": {
+   "properties": 2,
+   "material_flags": 28
+  },
+  "minecraft:calcite_stairs": {
+   "properties": 1,
+   "material_flags": 28
+  },
+  "minecraft:calcite_wall": {
+   "properties": 67108928,
+   "material_flags": 28
+  },
   "minecraft:calibrated_sculk_sensor": {
    "properties": 0,
    "material_flags": 28
@@ -718,15 +742,15 @@
    "material_flags": 28
   },
   "minecraft:cave_vines": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:cave_vines_body_with_berries": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:cave_vines_head_with_berries": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:chain_command_block": {
@@ -841,6 +865,10 @@
    "properties": 262144,
    "material_flags": 28
   },
+  "minecraft:chiseled_packed_ice": {
+   "properties": 262144,
+   "material_flags": 28
+  },
   "minecraft:chiseled_polished_blackstone": {
    "properties": 262144,
    "material_flags": 28
@@ -858,6 +886,10 @@
    "material_flags": 28
   },
   "minecraft:chiseled_sandstone": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:chiseled_soulshale": {
    "properties": 262144,
    "material_flags": 28
   },
@@ -1615,10 +1647,6 @@
   },
   "minecraft:dirt_with_roots": {
    "properties": 262144,
-   "material_flags": 28
-  },
-  "minecraft:disc_press": {
-   "properties": 0,
    "material_flags": 28
   },
   "minecraft:dispenser": {
@@ -2890,7 +2918,7 @@
    "material_flags": 28
   },
   "minecraft:ladder": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:lantern": {
@@ -3777,6 +3805,26 @@
    "properties": 262144,
    "material_flags": 28
   },
+  "minecraft:packed_ice_brick_double_slab": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:packed_ice_brick_slab": {
+   "properties": 2,
+   "material_flags": 28
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "properties": 1,
+   "material_flags": 28
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "properties": 67108928,
+   "material_flags": 28
+  },
+  "minecraft:packed_ice_bricks": {
+   "properties": 262144,
+   "material_flags": 28
+  },
   "minecraft:packed_mud": {
    "properties": 262144,
    "material_flags": 28
@@ -4054,6 +4102,46 @@
    "material_flags": 28
   },
   "minecraft:polished_blackstone_wall": {
+   "properties": 67108928,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_brick_double_slab": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "properties": 2,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "properties": 1,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "properties": 67108928,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_bricks": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_double_slab": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_slab": {
+   "properties": 2,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_stairs": {
+   "properties": 1,
+   "material_flags": 28
+  },
+  "minecraft:polished_calcite_wall": {
    "properties": 67108928,
    "material_flags": 28
   },
@@ -4821,6 +4909,26 @@
    "properties": 397312,
    "material_flags": 28
   },
+  "minecraft:snow_brick_double_slab": {
+   "properties": 262144,
+   "material_flags": 28
+  },
+  "minecraft:snow_brick_slab": {
+   "properties": 2,
+   "material_flags": 28
+  },
+  "minecraft:snow_brick_stairs": {
+   "properties": 1,
+   "material_flags": 28
+  },
+  "minecraft:snow_brick_wall": {
+   "properties": 67108928,
+   "material_flags": 28
+  },
+  "minecraft:snow_bricks": {
+   "properties": 262144,
+   "material_flags": 28
+  },
   "minecraft:snow_layer": {
    "properties": 2056,
    "material_flags": 0
@@ -5274,7 +5382,7 @@
    "material_flags": 28
   },
   "minecraft:twisting_vines": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:underwater_tnt": {
@@ -5314,7 +5422,7 @@
    "material_flags": 28
   },
   "minecraft:vine": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:wall_banner": {
@@ -5738,7 +5846,7 @@
    "material_flags": 0
   },
   "minecraft:weeping_vines": {
-   "properties": 25769803776,
+   "properties": 0,
    "material_flags": 0
   },
   "minecraft:wet_sponge": {
