@@ -6844,6 +6844,378 @@
    "faces": 60,
    "groups": 0
   },
+  "minecraft:calcite_slab": {
+   "faces": 63,
+   "groups": 0
+  },
+  "minecraft:calcite_stairs": {
+   "states": [
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    }
+   ]
+  },
+  "minecraft:calcite_wall": {
+   "faces": 60,
+   "groups": 12
+  },
   "minecraft:calibrated_sculk_sensor": {
    "faces": 60,
    "groups": 0
@@ -26268,6 +26640,378 @@
    "faces": 60,
    "groups": 0
   },
+  "minecraft:packed_ice_brick_slab": {
+   "faces": 63,
+   "groups": 0
+  },
+  "minecraft:packed_ice_brick_stairs": {
+   "states": [
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    }
+   ]
+  },
+  "minecraft:packed_ice_brick_wall": {
+   "faces": 60,
+   "groups": 12
+  },
   "minecraft:pale_hanging_moss": {
    "faces": 60,
    "groups": 0
@@ -29223,6 +29967,750 @@
    ]
   },
   "minecraft:polished_blackstone_wall": {
+   "faces": 60,
+   "groups": 12
+  },
+  "minecraft:polished_calcite_brick_slab": {
+   "faces": 63,
+   "groups": 0
+  },
+  "minecraft:polished_calcite_brick_stairs": {
+   "states": [
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    }
+   ]
+  },
+  "minecraft:polished_calcite_brick_wall": {
+   "faces": 60,
+   "groups": 12
+  },
+  "minecraft:polished_calcite_slab": {
+   "faces": 63,
+   "groups": 0
+  },
+  "minecraft:polished_calcite_stairs": {
+   "states": [
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    }
+   ]
+  },
+  "minecraft:polished_calcite_wall": {
    "faces": 60,
    "groups": 12
   },
@@ -38145,6 +39633,378 @@
   "minecraft:sniffer_egg": {
    "faces": 60,
    "groups": 0
+  },
+  "minecraft:snow_brick_slab": {
+   "faces": 63,
+   "groups": 0
+  },
+  "minecraft:snow_brick_stairs": {
+   "states": [
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "none",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "inner_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_left",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 0,
+      "weirdo_direction": 3
+     }
+    },
+    {
+     "faces": 32,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 0
+     }
+    },
+    {
+     "faces": 16,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 1
+     }
+    },
+    {
+     "faces": 8,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 2
+     }
+    },
+    {
+     "faces": 4,
+     "groups": 15,
+     "states": {
+      "minecraft:corner": "outer_right",
+      "upside_down_bit": 1,
+      "weirdo_direction": 3
+     }
+    }
+   ]
+  },
+  "minecraft:snow_brick_wall": {
+   "faces": 60,
+   "groups": 12
   },
   "minecraft:snow_layer": {
    "states": [
@@ -47257,5 +49117,5 @@
    "groups": 0
   }
  },
- "source": "BDS 1.26.60.6 Linux, read from the running server's memory once it started (bds-runtime-dump skill): each block state's connection rule, which fences and thin blocks test on their neighbours. groups is a bit set of the connecting block's groups (0 wood fence, 1 nether brick fence, 2 wall, 3 pane or bars), faces a bit set of the sides that accept it (1 << face: down, up, north, south, west, east). A block not listed, or a state with groups -1, has no rule: everything connects to it."
+ "source": "BDS 1.26.70.3 Linux, read from the running server's memory once it started (bds-runtime-dump skill): each block state's connection rule, which fences and thin blocks test on their neighbours. groups is a bit set of the connecting block's groups (0 wood fence, 1 nether brick fence, 2 wall, 3 pane or bars), faces a bit set of the sides that accept it (1 << face: down, up, north, south, west, east). A block not listed, or a state with groups -1, has no rule: everything connects to it."
 }
