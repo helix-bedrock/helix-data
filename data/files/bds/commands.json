@@ -1,6 +1,52 @@
 {
- "source": "AvailableCommands packet BDS 1.26.60.6 sent to an operator on join, read at runtime",
- "version": "1.26.60.6",
+ "chained": {
+  "ExecuteChainedOption_0": [
+   {
+    "word": "as",
+    "enum": "Option_As"
+   },
+   {
+    "word": "at",
+    "enum": "Option_At"
+   },
+   {
+    "word": "in",
+    "enum": "Option_In"
+   },
+   {
+    "word": "positioned",
+    "enum": "Option_Positioned"
+   },
+   {
+    "word": "rotated",
+    "enum": "Option_Rotated"
+   },
+   {
+    "word": "facing",
+    "enum": "Option_Facing"
+   },
+   {
+    "word": "align",
+    "enum": "Option_Align"
+   },
+   {
+    "word": "anchored",
+    "enum": "Option_Anchored"
+   },
+   {
+    "word": "if",
+    "enum": "Option_If_Unless"
+   },
+   {
+    "word": "unless",
+    "enum": "Option_If_Unless"
+   },
+   {
+    "word": "run",
+    "enum": "Option_Run"
+   }
+  ]
+ },
  "commands": [
   {
    "name": "aimassist",
@@ -71,11 +117,11 @@
    "name": "allowlist",
    "description": "commands.allowlist.description",
    "permission": 4,
-   "alias_enum": "allowlistCommandAliases",
    "aliases": [
     "allowlist",
     "whitelist"
    ],
+   "alias_enum": "allowlistCommandAliases",
    "overloads": [
     {
      "params": [
@@ -2140,11 +2186,11 @@
    "name": "daylock",
    "description": "commands.daylock.description",
    "permission": 1,
-   "alias_enum": "daylockCommandAliases",
    "aliases": [
     "daylock",
     "alwaysday"
    ],
+   "alias_enum": "daylockCommandAliases",
    "overloads": [
     {
      "params": [
@@ -3313,17 +3359,9 @@
        "enum": "GameTestModeRunSet"
       },
       {
-       "name": "tag",
-       "type": "enum",
-       "enum": "GameTestTag",
-       "soft": true,
-       "optional": true
-      },
-      {
-       "name": "rotationSteps",
-       "type": "int",
-       "id": 1,
-       "optional": true
+       "name": "tag list (optional flags 'withoutTags' and 'rotationSteps')",
+       "type": "message",
+       "id": 68
       }
      ]
     },
@@ -3629,6 +3667,34 @@
        "name": "biome",
        "type": "enum",
        "enum": "Biome"
+      }
+     ]
+    },
+    {
+     "params": [
+      {
+       "name": "command",
+       "type": "enum",
+       "enum": "LocatePoiCommand"
+      },
+      {
+       "name": "poi_type",
+       "type": "poi_type",
+       "id": 88
+      }
+     ]
+    },
+    {
+     "params": [
+      {
+       "name": "command",
+       "type": "enum",
+       "enum": "LocatePoiCommand"
+      },
+      {
+       "name": "tags",
+       "type": "poi_type_tag",
+       "id": 87
       }
      ]
     }
@@ -4714,11 +4780,11 @@
    "description": "commands.permissions.description",
    "permission": 2,
    "flags": 1152,
-   "alias_enum": "permissionCommandAliases",
    "aliases": [
     "permission",
     "ops"
    ],
+   "alias_enum": "permissionCommandAliases",
    "overloads": [
     {
      "params": [
@@ -5031,18 +5097,11 @@
   },
   {
    "name": "reload",
-   "description": "commands.reload.all.description",
+   "description": "commands.reload.description",
    "permission": 2,
    "overloads": [
     {
-     "params": [
-      {
-       "name": "all",
-       "type": "enum",
-       "enum": "reload_all",
-       "optional": true
-      }
-     ]
+     "params": []
     }
    ]
   },
@@ -6876,11 +6935,11 @@
    "name": "teleport",
    "description": "commands.tp.description",
    "permission": 1,
-   "alias_enum": "teleportCommandAliases",
    "aliases": [
     "teleport",
     "tp"
    ],
+   "alias_enum": "teleportCommandAliases",
    "overloads": [
     {
      "params": [
@@ -7176,12 +7235,12 @@
    "description": "commands.tell.description",
    "permission": 0,
    "flags": 192,
-   "alias_enum": "tellCommandAliases",
    "aliases": [
     "tell",
     "w",
     "msg"
    ],
+   "alias_enum": "tellCommandAliases",
    "overloads": [
     {
      "params": [
@@ -7940,11 +7999,11 @@
    "description": "commands.wsserver.description",
    "permission": 2,
    "flags": 32,
-   "alias_enum": "wsserverCommandAliases",
    "aliases": [
     "connect",
     "wsserver"
    ],
+   "alias_enum": "wsserverCommandAliases",
    "overloads": [
     {
      "params": [
@@ -8071,7 +8130,8 @@
    "showbordereffect",
    "showrecipemessages",
    "projectilescanbreakblocks",
-   "tntexplosiondropdecay"
+   "tntexplosiondropdecay",
+   "invisiblearmor"
   ],
   "BoolSettingName": [
    "allow-cheats"
@@ -8405,6 +8465,9 @@
   "LiquidSettings": [
    "apply_waterlogging",
    "ignore_waterlogging"
+  ],
+  "LocatePoiCommand": [
+   "poi"
   ],
   "LocateSubcommandBiome": [
    "biome"
@@ -8905,9 +8968,6 @@
   "pos": [
    "pos"
   ],
-  "reload_all": [
-   "all"
-  ],
   "remove_target": [
    "remove_target"
   ],
@@ -8941,6 +9001,7 @@
    "view_offset"
   ]
  },
+ "note": "Item, Block, EntityType, Biome, features, featureRules and the soft enums UnlockableRecipeValues, Tool and EntityEvents are filled by the engine from its registries, so their values are left out. chained maps a chained subcommand set to its words and the literal enum each word starts.",
  "soft_enums": {
   "CameraPresets": [
    "minecraft:first_person",
@@ -8951,8 +9012,90 @@
    "minecraft:third_person_front"
   ],
   "EntityEvents": null,
+  "FunctionName": null,
   "GameTestName": null,
   "GameTestTag": null,
+  "ItemTag": [
+   "minecraft:sulfur_cube_archetype_cold",
+   "minecraft:sulfur_cube_archetype_high_resistance",
+   "minecraft:soul_fire_base_blocks",
+   "minecraft:stone_tool_materials",
+   "minecraft:stone_crafting_materials",
+   "minecraft:coals",
+   "minecraft:hanging_actor",
+   "minecraft:chainmail_tier",
+   "minecraft:mangrove_logs",
+   "minecraft:transform_materials",
+   "minecraft:sulfur_cube_archetype_explosive",
+   "minecraft:is_trident",
+   "minecraft:bookshelf_books",
+   "minecraft:lectern_books",
+   "minecraft:is_minecart",
+   "minecraft:transform_templates",
+   "minecraft:is_shears",
+   "minecraft:sulfur_cube_archetype_fast_sliding",
+   "minecraft:is_hoe",
+   "minecraft:is_sword",
+   "minecraft:sulfur_cube_archetype_slow_flat",
+   "minecraft:egg",
+   "minecraft:trim_materials",
+   "minecraft:harness",
+   "minecraft:is_shovel",
+   "minecraft:warped_stems",
+   "minecraft:wool",
+   "minecraft:banner",
+   "minecraft:vibration_damper",
+   "minecraft:netherite_tier",
+   "minecraft:digger",
+   "minecraft:hanging_sign",
+   "minecraft:sign",
+   "minecraft:music_disc",
+   "minecraft:door",
+   "minecraft:trim_templates",
+   "minecraft:decorated_pot_sherds",
+   "minecraft:crimson_stems",
+   "minecraft:sulfur_cube_archetype_regular",
+   "minecraft:boats",
+   "minecraft:boat",
+   "minecraft:trimmable_armors",
+   "minecraft:is_armor",
+   "minecraft:planks",
+   "minecraft:copper_tier",
+   "minecraft:horse_armor",
+   "minecraft:sulfur_cube_archetype_hot",
+   "minecraft:spawn_egg",
+   "minecraft:sulfur_cube_archetype_slow_sliding",
+   "minecraft:arrow",
+   "minecraft:is_pickaxe",
+   "minecraft:sulfur_cube_archetype_bouncy",
+   "minecraft:metal_nuggets",
+   "minecraft:logs_that_burn",
+   "minecraft:is_fish",
+   "minecraft:logs",
+   "minecraft:mushrooms_for_stew",
+   "minecraft:is_tool",
+   "minecraft:leather_tier",
+   "minecraft:stone_tier",
+   "minecraft:wooden_slabs",
+   "minecraft:sand",
+   "minecraft:sulfur_cube_archetype_slow_bouncy",
+   "minecraft:iron_tier",
+   "minecraft:is_axe",
+   "minecraft:is_cooked",
+   "minecraft:is_meat",
+   "minecraft:golden_tier",
+   "minecraft:sulfur_cube_archetype_fast_flat",
+   "minecraft:is_food",
+   "minecraft:nautilus_armor",
+   "minecraft:wooden_tier",
+   "minecraft:is_spear",
+   "minecraft:sulfur_cube_archetype_light",
+   "minecraft:diamond_tier",
+   "minecraft:stone_bricks",
+   "minecraft:transformable_items",
+   "minecraft:sulfur_cube_archetype_sticky",
+   "minecraft:is_pickaxe_item_destructible"
+  ],
   "JigsawStructure": [
    "minecraft:abandoned_camp_bamboo_jungle",
    "minecraft:abandoned_camp_birch_forest",
@@ -9018,55 +9161,34 @@
   "UnlockableRecipeValues": null,
   "WorldClocks": [
    "minecraft:overworld"
+  ],
+  "poi_type": [
+   "minecraft:toolsmith",
+   "minecraft:weaponsmith",
+   "minecraft:shepherd",
+   "minecraft:mason",
+   "minecraft:lodestone",
+   "minecraft:meeting",
+   "minecraft:lightning_rod",
+   "minecraft:librarian",
+   "minecraft:leatherworker",
+   "minecraft:fisherman",
+   "minecraft:armorer",
+   "minecraft:cleric",
+   "minecraft:farmer",
+   "minecraft:fletcher",
+   "minecraft:home",
+   "minecraft:butcher",
+   "minecraft:cartographer",
+   "minecraft:beehive",
+   "minecraft:bee_nest"
+  ],
+  "poi_type_tag": [
+   "#minecraft:acquirable_job_site",
+   "#minecraft:village",
+   "#minecraft:bee_home"
   ]
  },
- "chained": {
-  "ExecuteChainedOption_0": [
-   {
-    "word": "as",
-    "enum": "Option_As"
-   },
-   {
-    "word": "at",
-    "enum": "Option_At"
-   },
-   {
-    "word": "in",
-    "enum": "Option_In"
-   },
-   {
-    "word": "positioned",
-    "enum": "Option_Positioned"
-   },
-   {
-    "word": "rotated",
-    "enum": "Option_Rotated"
-   },
-   {
-    "word": "facing",
-    "enum": "Option_Facing"
-   },
-   {
-    "word": "align",
-    "enum": "Option_Align"
-   },
-   {
-    "word": "anchored",
-    "enum": "Option_Anchored"
-   },
-   {
-    "word": "if",
-    "enum": "Option_If_Unless"
-   },
-   {
-    "word": "unless",
-    "enum": "Option_If_Unless"
-   },
-   {
-    "word": "run",
-    "enum": "Option_Run"
-   }
-  ]
- },
- "note": "Item, Block, EntityType, Biome, features, featureRules and the soft enums UnlockableRecipeValues, Tool and EntityEvents are filled by the engine from its registries, so their values are left out. chained maps a chained subcommand set to its words and the literal enum each word starts."
+ "source": "AvailableCommands packet BDS 1.26.70.3 sent to an operator on join, read from a client join",
+ "version": "1.26.70.3"
 }
