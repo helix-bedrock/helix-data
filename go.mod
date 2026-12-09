@@ -2,7 +2,7 @@ module github.com/helix-bedrock/helix-data
 
 go 1.26.0
 
-require github.com/helix-bedrock/protocol v0.0.0-20261208174218-443c370c8076
+require github.com/helix-bedrock/protocol v0.0.0-20261209024142-643f1cc6d024
 
 require (
 	github.com/go-gl/mathgl v1.2.0 // indirect
@@ -12,6 +12,6 @@ require (
 
 require (
 	github.com/golang/snappy v1.0.0 // indirect
-	github.com/helix-bedrock/world v0.0.0-20261203192346-debd6f4735fd
+	github.com/helix-bedrock/world v0.0.0-20261209122630-688c938c62ca
 	github.com/klauspost/compress v1.20.3 // indirect
 )
