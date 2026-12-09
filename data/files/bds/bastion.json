@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.52.3 Linux: the jigsaw pools, elements and block rules (random_block_match, block_match and axis_aligned_linear position tests) BDS registers for bastions.",
+ "source": "BDS 1.26.70.3 Linux: the jigsaw pools, elements and block rules (random_block_match, block_match and axis_aligned_linear position tests) BDS registers for bastions.",
  "pools": [
   {
    "name": "minecraft:bastion/bridge/start",
@@ -478,11 +478,6 @@
      "weight": 1
     }
    ]
-  },
-  {
-   "name": "minecraft:bastion/treasure/extensions/houses",
-   "fallback": "minecraft:empty",
-   "elements": []
   },
   {
    "name": "minecraft:bastion/units/air_base",

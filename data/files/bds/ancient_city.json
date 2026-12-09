@@ -1,5 +1,5 @@
 {
- "source": "BDS 1.26.52.3 Linux: the jigsaw pools, elements and block rules BDS registers for ancient cities.",
+ "source": "BDS 1.26.70.3 Linux: the jigsaw pools, elements and block rules BDS registers for ancient cities.",
  "pools": [
   {
    "name": "minecraft:ancient_city/city_center",
