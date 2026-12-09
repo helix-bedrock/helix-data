@@ -83,3 +83,13 @@ go run ./cmd/joinpackets -capture <join.jsonl> -out data/files/bds/packets
 - BDS 1.26.52.3 builds desert villages with the base pack's three
   `desert_meeting_point_*.nbt`, not `vanilla_1.20.0`'s. `cmd/vanilla` pins
   them (`pinned`); add any other such file there with how it was measured.
+- `bds/top_support.json` (states whose top face is sturdy, read by the
+  world generator) has no tool here: it needs Helix's block shapes. It is
+  every state that is solid (`block_solid.json`) or whose collision boxes
+  cover the whole top face up to at least y = 1 (walls only when connected
+  on all four sides), plus every `border_block` state and
+  `minecraft:unknown` under BDS's hash for it, -2; no glass pane, bars or
+  chorus plant state counts. This reproduces the BDS 1.26.52 list exactly
+  on every state both versions share; 1.26.70 only adds its new blocks.
+  Regenerate with a throwaway test in `helix/registry` that applies this
+  rule to the frozen registry and writes the sorted hashes.
