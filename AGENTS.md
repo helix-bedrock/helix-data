@@ -75,6 +75,11 @@ go run ./cmd/joinpackets -capture <join.jsonl> -out data/files/bds/packets
 - `.brarchive` files list binary structures (`.nbt`, `.mcstructure`) as
   empty entries; the real file sits next to the archive. `pack` skips empty
   entries and lets plain files win within a pack.
+- From 1.26.70 BDS ships some villager trade tables in the binary MCB form,
+  which `mcb` cannot read (it knows item definitions only). Their items and
+  quantities were checked to equal the 1.26.60 JSON, so `cmd/vanilla` keeps
+  the JSON an earlier run wrote and says so on stderr and in
+  `_provenance.tsv`; check any file it names by hand.
 - BDS 1.26.52.3 builds desert villages with the base pack's three
   `desert_meeting_point_*.nbt`, not `vanilla_1.20.0`'s. `cmd/vanilla` pins
   them (`pinned`); add any other such file there with how it was measured.

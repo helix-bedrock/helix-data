@@ -7,6 +7,7 @@
 package main
 
 import (
+	"bytes"
 	"flag"
 	"fmt"
 	"maps"
@@ -15,6 +16,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/helix-bedrock/helix-data/mcb"
 	"github.com/helix-bedrock/helix-data/pack"
 )
 
@@ -110,6 +112,20 @@ func run(bds, out string) error {
 			return fmt.Errorf("pinned %s: %w", k, err)
 		}
 		files[k] = pack.File{Data: b, From: from}
+	}
+	// Since 1.26.70 some JSON files (villager trade tables) ship in Mojang's binary
+	// form, which Helix cannot read. Keep the JSON an earlier run wrote for them; the
+	// binary must be checked by hand to hold the same content.
+	for _, k := range slices.Sorted(maps.Keys(files)) {
+		if !strings.HasSuffix(k, ".json") || !bytes.HasPrefix(files[k].Data, mcb.Magic) {
+			continue
+		}
+		old, err := os.ReadFile(filepath.Join(out, filepath.FromSlash(k))) //nolint:gosec // the path is under the output folder the person passed
+		if err != nil || bytes.HasPrefix(old, mcb.Magic) {
+			return fmt.Errorf("%s is binary in %s and no earlier JSON for it was found", k, files[k].From)
+		}
+		fmt.Fprintf(os.Stderr, "check by hand: %s is binary in %s, kept the earlier JSON\n", k, files[k].From)
+		files[k] = pack.File{Data: old, From: files[k].From + " (binary; earlier JSON kept)"}
 	}
 	// The folder is generated, so stale files from an older run must go.
 	if err := os.RemoveAll(out); err != nil {

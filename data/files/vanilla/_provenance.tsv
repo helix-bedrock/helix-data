@@ -4293,30 +4293,30 @@ structures/village/taiga/taiga_lamp_post_1.nbt	vanilla
 structures/village/taiga/town_centers/taiga_meeting_point_1.nbt	vanilla
 structures/village/taiga/town_centers/taiga_meeting_point_2.nbt	vanilla
 trading/armorer_trades.json	vanilla
-trading/butcher_trades.json	vanilla
+trading/butcher_trades.json	vanilla (binary; earlier JSON kept)
 trading/cartographer_trades.json	vanilla
-trading/cleric_trades.json	vanilla
+trading/cleric_trades.json	vanilla (binary; earlier JSON kept)
 trading/economy_trades/armorer_trades.json	vanilla_1.18.20
-trading/economy_trades/butcher_trades.json	vanilla_1.18.10
+trading/economy_trades/butcher_trades.json	vanilla_1.18.10 (binary; earlier JSON kept)
 trading/economy_trades/cartographer_trades.json	vanilla_1.21.70
-trading/economy_trades/cleric_trades.json	vanilla_1.18.20
+trading/economy_trades/cleric_trades.json	vanilla_1.18.20 (binary; earlier JSON kept)
 trading/economy_trades/farmer_trades.json	vanilla_1.16
 trading/economy_trades/fisherman_trades.json	vanilla_1.20.40
 trading/economy_trades/fletcher_trades.json	vanilla_1.21.30
 trading/economy_trades/leather_worker_trades.json	vanilla_1.16
 trading/economy_trades/librarian_trades.json	vanilla_1.26.10
 trading/economy_trades/shepherd_trades.json	vanilla_1.21.40
-trading/economy_trades/stone_mason_trades.json	vanilla_1.21.40
+trading/economy_trades/stone_mason_trades.json	vanilla_1.21.40 (binary; earlier JSON kept)
 trading/economy_trades/tool_smith_trades.json	vanilla_1.16
 trading/economy_trades/wandering_trader_trades.json	vanilla_1.26.70
 trading/economy_trades/weapon_smith_trades.json	vanilla_1.18.20
-trading/farmer_trades.json	vanilla
+trading/farmer_trades.json	vanilla (binary; earlier JSON kept)
 trading/fisherman_trades.json	vanilla
-trading/fletcher_trades.json	vanilla
+trading/fletcher_trades.json	vanilla (binary; earlier JSON kept)
 trading/leather_worker_trades.json	vanilla
 trading/librarian_trades.json	vanilla
-trading/shepherd_trades.json	vanilla
-trading/stone_mason_trades.json	vanilla
+trading/shepherd_trades.json	vanilla (binary; earlier JSON kept)
+trading/stone_mason_trades.json	vanilla (binary; earlier JSON kept)
 trading/tool_smith_trades.json	vanilla
 trading/weapon_smith_trades.json	vanilla
 worldgen/metadata/jigsawstructure_metadata_registry.dat	vanilla_1.21.130
