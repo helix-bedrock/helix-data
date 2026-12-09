@@ -211,18 +211,8 @@ func TestJoinPackets(t *testing.T) {
 			t.Fatalf("biome %s has no ID", defs.StringList[b.NameIndex])
 		}
 	}
-	// The join packets are still the 1.26.60 capture (a 1.26.70 capture needs
-	// a client join), so ice_caves, vanilla since 1.26.70, has an ID but no
-	// definition yet. Remove it from pending once the packets are recaptured.
-	pending := map[string]bool{"minecraft:ice_caves": true}
-	defined := make(map[string]bool, len(defs.BiomeDefinitions))
-	for _, b := range defs.BiomeDefinitions {
-		defined[defs.StringList[b.NameIndex]] = true
-	}
-	for name := range ids {
-		if !defined[name] && !pending[name] {
-			t.Errorf("biome %s has an ID but no definition", name)
-		}
+	if len(ids) != len(defs.BiomeDefinitions) {
+		t.Fatalf("%d biome IDs, %d definitions", len(ids), len(defs.BiomeDefinitions))
 	}
 	if _, err := ActorIdentifiers(); err != nil {
 		t.Fatal(err)
@@ -237,8 +227,8 @@ func TestJoinPackets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(blocks) != 98 {
-		t.Fatalf("%d block definitions, want BDS's 98", len(blocks))
+	if len(blocks) != 125 {
+		t.Fatalf("%d block definitions, want BDS's 125", len(blocks))
 	}
 	if _, err := VoxelShapes(); err != nil {
 		t.Fatal(err)
