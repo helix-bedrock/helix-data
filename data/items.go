@@ -319,7 +319,7 @@ func BreakPlaceData() (*BreakPlace, error) {
 //go:embed files/bds/trim.json
 var trimData []byte
 
-// TrimData returns the armour trim patterns and materials BDS 1.26.60 sends.
+// TrimData returns the armour trim patterns and materials BDS 1.26.70.3 sends.
 func TrimData() (*packet.TrimData, error) {
 	var doc struct {
 		Patterns []struct {
