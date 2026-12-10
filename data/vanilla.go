@@ -14,7 +14,7 @@ import (
 )
 
 // Version is the Minecraft version the data is from.
-const Version = "1.26.60"
+const Version = "1.26.70"
 
 //go:embed files/block_states.nbt
 var blockStates []byte
