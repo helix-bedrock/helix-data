@@ -1,25 +1,61 @@
-# helix-data
+<div align="center">
 
+<img src=".github/helix-mark.svg" alt="Helix" width="120">
+
+<p>
+  <b>Minecraft: Bedrock Edition game data for Helix</b><br>
+  Read from the official Bedrock Dedicated Server, with the tools that read it
+</p>
+
+[![Minecraft](https://img.shields.io/badge/minecraft-v1.26.70_(Bedrock)-black)](https://feedback.minecraft.net/hc/en-us/sections/360001186971-Release-Changelogs)
+[![Go](https://img.shields.io/badge/go-1.26-00ADD8?logo=go&logoColor=white)](https://go.dev/)
+[![License](https://img.shields.io/badge/license-noncommercial-orange)](LICENSE)
+[![Status](https://img.shields.io/badge/status-in_development-orange)](STATUS.md)
 [![Discord](https://img.shields.io/discord/1568071670097518763?label=discord&logo=discord&logoColor=white&color=5865F2)](https://discord.gg/Fbmc69Gqr7)
 
-Minecraft: Bedrock Edition game data for Helix, and the tools that build it
-from the official Bedrock Dedicated Server (BDS).
+</div>
 
-**Status:** in development. What `data/files/` holds now, file by file: [STATUS.md](STATUS.md).
+## Why helix-data?
 
-Part of [Helix](https://github.com/helix-bedrock), a source-available Minecraft: Bedrock
-Edition server engine in Go.
+A server that matches vanilla needs vanilla's data: every block state, item, entity, loot table,
+recipe and world generation file, and the tables BDS keeps in memory. helix-data holds all of it
+for the newest Minecraft version, in one place, so the engine and the libraries of
+[Helix](https://github.com/helix-bedrock) never guess.
 
-## What is here
+## How it is checked
 
-| Path | What it is |
+Every file comes from BDS itself: block states and items from a dump the server makes of itself,
+the behaviour pack files stacked the way BDS stacks them, and the `bds/` tables read out of the
+running server. Nothing is written by hand. What `data/files/` holds now, file by file:
+[STATUS.md](STATUS.md).
+
+## Quick Start
+
+```shell
+go get github.com/helix-bedrock/helix-data
+```
+
+```go
+fsys := data.Files() // every generated file of the current version
+```
+
+## Packages
+
+| Package | What it does |
 |---|---|
-| `bds-dump/` | A BDS behaviour pack that prints every block state to the server console |
-| `cmd/blockstates` | Turns that console log into `block_states.nbt` and `block_defaults.json` |
-| `blockstate` | The Go package behind `cmd/blockstates` |
-| `data/files/` | Generated files of the newest Minecraft version (older versions are not kept) |
+| [`data`](data) | Embeds the generated files and reads them (`data.Files()`) |
+| [`blockstate`](blockstate) | Reads the block states BDS saved for the dump; network hashes |
+| [`item`](item) | Reads the item types the dump printed; `items.json` |
+| [`pack`](pack) | Stacks BDS's vanilla behaviour packs the way BDS does |
+| [`brarchive`](brarchive) | Reads the `.brarchive` files BDS packs folders into |
+| [`mcb`](mcb) | Reads the binary form some item definitions take |
+| [`cmd/blockstates`](cmd/blockstates) | Writes `block_states.nbt` and `items.json` from the dump |
+| [`cmd/entities`](cmd/entities) | Writes entities, their loot, spawn rules and item definitions |
+| [`cmd/vanilla`](cmd/vanilla) | Writes the stacked vanilla behaviour pack files |
+| [`cmd/joinpackets`](cmd/joinpackets) | Writes the registry packets of a captured BDS join |
+| [`bds-dump`](bds-dump) | The BDS behaviour pack that dumps block states and items |
 
-## Dumping block states from BDS
+## Updating the data
 
 1. Download BDS for the target version from minecraft.net and run it once.
 2. Copy `bds-dump/` to `behavior_packs/helix-dump/` in the BDS folder.
@@ -60,7 +96,7 @@ Edition server engine in Go.
    Go code reads them, and the BDS tables in `data/files/bds/`, through
    `data.Files()`.
 
-### How it works
+### How the block dump works
 
 The add-on writes every combination of every block's properties into
 structures and saves them to the world. BDS stores each block in a structure
@@ -71,7 +107,7 @@ with `helix-bedrock/world`'s LevelDB.
 `minecraft:structure_void` cannot be stored in a structure, so the add-on
 places one in the world and the converter reads it from the chunk on disk.
 
-### 1.26.60
+### Notes from 1.26.60
 
 BDS 1.26.60.6 adds `disc_press`, `ice_crystal` and `icicle`, and the
 connection properties of `fire`, `redstone_wire` and `chorus_plant` (1,902
@@ -86,9 +122,9 @@ IDs BDS 1.26.52.3 sent to a client.
 
 ## Contributing
 
-See the [contributing guide](https://github.com/helix-bedrock/.github/blob/main/CONTRIBUTING.md).
-AI-assisted contributions follow the
-[AI policy](https://github.com/helix-bedrock/.github/blob/main/AI_POLICY.md).
+- **Found a wrong or missing file?** Open an [issue](https://github.com/helix-bedrock/helix-data/issues)
+- **Want to contribute code?** Read the [contributing guide](https://github.com/helix-bedrock/.github/blob/main/CONTRIBUTING.md)
+  and the [AI policy](https://github.com/helix-bedrock/.github/blob/main/AI_POLICY.md)
 
 ## License
 
