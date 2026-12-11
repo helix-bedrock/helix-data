@@ -23,6 +23,7 @@ go run ./cmd/blockstates items -log <bds console log> -out data/files
 go run ./cmd/entities -bds <bds folder> -out data/files
 go run ./cmd/vanilla -bds <bds folder> -out data/files
 go run ./cmd/joinpackets -capture <join.jsonl> -out data/files/bds/packets
+go generate ./blockname                # rewrite the name packages after data/files changes
 ```
 
 ## Layout
@@ -37,6 +38,7 @@ go run ./cmd/joinpackets -capture <join.jsonl> -out data/files/bds/packets
 - `mcb/`: reads the binary (starting with the bytes 0x7F "MCB") form some item definitions take in `.brarchive` files into their JSON form. Components are named by the FNV-1a hash of their name, with fields in a fixed order; an unknown component fails the run, so add its fields to `components` when BDS adds one.
 - `cmd/joinpackets/`: writes `bds/packets/` from a capture of a real join on BDS: the raw payloads of the registry packets, each checked to decode and encode back byte for byte.
 - `cmd/blockstates/`: command line for the above, plus `experiments` to turn on experiment toggles in a world's level.dat.
+- `cmd/gennames/`: writes `blockname`, `itemname` (items that are not blocks), `entityname` and `statename` (state names and every string state value, `Value...`) from `block_states.nbt`, `items.json` and `entities.json`; run with `go generate ./blockname`. These leaf packages import nothing and are public: the engine, plugin API and script API use them. Never edit their `names.go` by hand.
 - `data/`: the `data` Go package, which embeds the current version's files so the engine can load them.
 - `data/files/`: generated output. Never edit by hand.
 
