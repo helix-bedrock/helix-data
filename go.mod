@@ -12,6 +12,6 @@ require (
 
 require (
 	github.com/golang/snappy v1.0.0 // indirect
-	github.com/helix-bedrock/world v0.0.0-20261209122630-688c938c62ca
+	github.com/helix-bedrock/world v0.0.0-20261211230558-05f433b2e536
 	github.com/klauspost/compress v1.20.3 // indirect
 )

@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"hash/fnv"
 	"sort"
+
+	"github.com/helix-bedrock/world/nbtkey"
 )
 
 // NetworkHash returns the network ID Bedrock uses for s when the server sends
@@ -14,9 +16,9 @@ import (
 func NetworkHash(s State) (uint32, error) {
 	var b []byte
 	b = append(b, tagCompound, 0, 0) // unnamed root compound
-	b = appendString(append(b, tagString), "name")
+	b = appendString(append(b, tagString), nbtkey.BlockName)
 	b = appendString(b, s.Name)
-	b = appendString(append(b, tagCompound), "states")
+	b = appendString(append(b, tagCompound), nbtkey.States)
 
 	names := make([]string, 0, len(s.Properties))
 	for n := range s.Properties {

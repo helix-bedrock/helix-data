@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/helix-bedrock/helix-data/itemname"
 	"github.com/helix-bedrock/protocol"
 	"github.com/helix-bedrock/protocol/packet"
 )
@@ -114,7 +115,7 @@ func shieldID() (int32, error) {
 		return 0, err
 	}
 	for _, it := range items {
-		if it.Name == "minecraft:shield" {
+		if it.Name == itemname.Shield {
 			return int32(it.RuntimeID), nil
 		}
 	}

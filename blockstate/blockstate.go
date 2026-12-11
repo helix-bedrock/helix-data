@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"github.com/helix-bedrock/protocol/nbt"
+	"github.com/helix-bedrock/world/nbtkey"
 )
 
 // State is one block state: a block name and its property values. Values are
@@ -115,9 +116,9 @@ func WriteNBT(w io.Writer, states []VersionedState) error {
 			props = map[string]any{}
 		}
 		b, err := nbt.MarshalEncoding(map[string]any{
-			"name":    s.Name,
-			"states":  props,
-			"version": s.Version,
+			nbtkey.BlockName: s.Name,
+			nbtkey.States:    props,
+			nbtkey.Version:   s.Version,
 		}, nbt.LittleEndian)
 		if err != nil {
 			return fmt.Errorf("blockstate: encode %s: %w", s.Name, err)

@@ -8,6 +8,7 @@ import (
 	"github.com/helix-bedrock/protocol/nbt"
 	"github.com/helix-bedrock/world/leveldb"
 	"github.com/helix-bedrock/world/leveldb/opt"
+	"github.com/helix-bedrock/world/nbtkey"
 )
 
 // subChunkTag is the key byte of a sub chunk record: x, z, optional
@@ -108,12 +109,12 @@ func subChunkPalettes(data []byte) ([]VersionedState, error) {
 			if err := dec.Decode(&m); err != nil {
 				return nil, fmt.Errorf("layer %d palette entry %d: %w", l, i, err)
 			}
-			name, _ := m["name"].(string)
-			props, _ := m["states"].(map[string]any)
+			name, _ := m[nbtkey.BlockName].(string)
+			props, _ := m[nbtkey.States].(map[string]any)
 			if props == nil {
 				props = map[string]any{}
 			}
-			version, _ := m["version"].(int32)
+			version, _ := m[nbtkey.Version].(int32)
 			out = append(out, VersionedState{State{name, props}, version})
 		}
 	}

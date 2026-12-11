@@ -9,6 +9,7 @@ import (
 	"github.com/helix-bedrock/world/leveldb"
 	"github.com/helix-bedrock/world/leveldb/opt"
 	"github.com/helix-bedrock/world/leveldb/util"
+	"github.com/helix-bedrock/world/nbtkey"
 )
 
 // structureKeyPrefix is the LevelDB key prefix BDS uses for structures saved
@@ -51,15 +52,15 @@ func ReadStructures(dbDir, idPrefix string) (map[string][]VersionedState, error)
 		}
 		for i, e := range list {
 			m, _ := e.(map[string]any)
-			name, ok := m["name"].(string)
+			name, ok := m[nbtkey.BlockName].(string)
 			if !ok {
 				return nil, fmt.Errorf("blockstate: structure %s palette entry %d has no name", id, i)
 			}
-			props, _ := m["states"].(map[string]any)
+			props, _ := m[nbtkey.States].(map[string]any)
 			if props == nil {
 				props = map[string]any{}
 			}
-			version, _ := m["version"].(int32)
+			version, _ := m[nbtkey.Version].(int32)
 			out[id] = append(out[id], VersionedState{State{name, props}, version})
 		}
 	}

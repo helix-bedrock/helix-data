@@ -24,6 +24,7 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/helix-bedrock/helix-data/itemname"
 	"github.com/helix-bedrock/protocol"
 	"github.com/helix-bedrock/protocol/packet"
 )
@@ -93,7 +94,7 @@ func run(capture, out string) error {
 	}
 	var shield int32
 	for _, it := range pk.(*packet.ItemRegistry).Items {
-		if it.Name == "minecraft:shield" {
+		if it.Name == itemname.Shield {
 			shield = int32(it.RuntimeID)
 		}
 	}
