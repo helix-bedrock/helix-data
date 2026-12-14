@@ -5,10 +5,9 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
-)
 
-//go:embed files/bds/block_properties.json
-var blockProperties []byte
+	"github.com/helix-bedrock/helix-data/blocktable"
+)
 
 // BlockProperties holds the numbers BDS keeps for every state of one block.
 type BlockProperties struct {
@@ -75,14 +74,11 @@ func AllBlockProperties() (map[string]BlockProperties, error) {
 	var doc struct {
 		Blocks map[string]BlockProperties `json:"blocks"`
 	}
-	if err := json.Unmarshal(blockProperties, &doc); err != nil {
+	if err := blocktable.Decode("block_properties", &doc); err != nil {
 		return nil, fmt.Errorf("data: block properties: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/block_defaults.json
-var blockDefaults []byte
 
 // BlockDefaults returns each block's default state of [Version]: block
 // name to property values. JSON has one number type, so numbers (including
@@ -90,7 +86,7 @@ var blockDefaults []byte
 // copy.
 func BlockDefaults() (map[string]map[string]any, error) {
 	var m map[string]map[string]any
-	if err := json.Unmarshal(blockDefaults, &m); err != nil {
+	if err := blocktable.Decode("block_defaults", &m); err != nil {
 		return nil, fmt.Errorf("data: block defaults: %w", err)
 	}
 	return m, nil
@@ -115,9 +111,6 @@ func AllItemFlags() (ItemFlags, error) {
 	return f, nil
 }
 
-//go:embed files/bds/block_types.json
-var blockTypes []byte
-
 // BlockTranslucency returns each block's translucency of [Version], 0 (opaque) to 1, keyed by
 // block name, as BDS keeps it on the block type (every state shares it). World generation reads
 // it. Each call decodes a fresh copy.
@@ -125,14 +118,11 @@ func BlockTranslucency() (map[string]float32, error) {
 	var doc struct {
 		Translucency map[string]float32 `json:"translucency"`
 	}
-	if err := json.Unmarshal(blockTypes, &doc); err != nil {
+	if err := blocktable.Decode("block_types", &doc); err != nil {
 		return nil, fmt.Errorf("data: block types: %w", err)
 	}
 	return doc.Translucency, nil
 }
-
-//go:embed files/bds/block_type_flags.json
-var blockTypeFlags []byte
 
 // BlockTypeFlags is what BDS keeps on a block type (every state shares it) as flags.
 type BlockTypeFlags struct {
@@ -145,19 +135,28 @@ type BlockTypeFlags struct {
 
 // BlockProperty bits of [BlockTypeFlags.Properties] that Helix reads, BDS's numbering.
 const (
-	BlockPropertyLeaves          = 1 << 5
-	BlockPropertyCubeShaped      = 1 << 18
+	// BlockPropertyLeaves marks leaves.
+	BlockPropertyLeaves = 1 << 5
+	// BlockPropertyCubeShaped marks blocks shaped as a full cube.
+	BlockPropertyCubeShaped = 1 << 18
+	// BlockPropertyPreventsJumping marks blocks a mob cannot jump from.
 	BlockPropertyPreventsJumping = 1 << 30
 )
 
 // Material flag bits of [BlockTypeFlags.MaterialFlags], BDS's order.
 const (
-	MaterialNeverBuildable      = 1 << 0
-	MaterialLiquid              = 1 << 1
-	MaterialBlocksMotion        = 1 << 2
+	// MaterialNeverBuildable marks materials nothing may be built on.
+	MaterialNeverBuildable = 1 << 0
+	// MaterialLiquid marks water and lava.
+	MaterialLiquid = 1 << 1
+	// MaterialBlocksMotion marks materials mobs cannot move through.
+	MaterialBlocksMotion = 1 << 2
+	// MaterialBlocksPrecipitation marks materials rain and snow stop at.
 	MaterialBlocksPrecipitation = 1 << 3
-	MaterialSolid               = 1 << 4
-	MaterialSuperHot            = 1 << 5
+	// MaterialSolid is the material's solid flag.
+	MaterialSolid = 1 << 4
+	// MaterialSuperHot marks materials that set things alight.
+	MaterialSuperHot = 1 << 5
 )
 
 // AllBlockTypeFlags returns each block type's flags of [Version], keyed by block name. Each
@@ -166,14 +165,11 @@ func AllBlockTypeFlags() (map[string]BlockTypeFlags, error) {
 	var doc struct {
 		Blocks map[string]BlockTypeFlags `json:"blocks"`
 	}
-	if err := json.Unmarshal(blockTypeFlags, &doc); err != nil {
+	if err := blocktable.Decode("block_type_flags", &doc); err != nil {
 		return nil, fmt.Errorf("data: block type flags: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/bds/block_path_rules.json
-var blockPathRules []byte
 
 // BlockPathRules returns the rule each block type of [Version] uses to tell a mob's
 // pathfinder whether it may move through the block, keyed by block name: "always",
@@ -185,7 +181,7 @@ func BlockPathRules() (map[string]string, error) {
 	var doc struct {
 		Rules map[string]string `json:"rules"`
 	}
-	if err := json.Unmarshal(blockPathRules, &doc); err != nil {
+	if err := blocktable.Decode("block_path_rules", &doc); err != nil {
 		return nil, fmt.Errorf("data: block path rules: %w", err)
 	}
 	return doc.Rules, nil

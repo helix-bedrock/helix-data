@@ -4,13 +4,9 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+
+	"github.com/helix-bedrock/helix-data/blocktable"
 )
-
-//go:embed files/bds/climbable.json
-var climbable []byte
-
-//go:embed files/bds/block_materials.json
-var blockMaterials []byte
 
 // MaterialWater is BDS's MaterialType of water.
 const MaterialWater = 5
@@ -21,7 +17,7 @@ func Climbable() ([]string, error) {
 	var doc struct {
 		Climbable []string `json:"climbable"`
 	}
-	if err := json.Unmarshal(climbable, &doc); err != nil {
+	if err := blocktable.Decode("climbable", &doc); err != nil {
 		return nil, fmt.Errorf("data: climbable: %w", err)
 	}
 	return doc.Climbable, nil
@@ -33,14 +29,11 @@ func BlockMaterials() (map[string]uint8, error) {
 	var doc struct {
 		Blocks map[string]uint8 `json:"blocks"`
 	}
-	if err := json.Unmarshal(blockMaterials, &doc); err != nil {
+	if err := blocktable.Decode("block_materials", &doc); err != nil {
 		return nil, fmt.Errorf("data: block materials: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/bds/placement.json
-var placement []byte
 
 // PlacementTrait is one of BDS's placement traits on a block: Kind
 // "cardinal" or "facing" (the direction from the player's yaw, turned by
@@ -67,14 +60,11 @@ func PlacementData() (map[string]Placement, error) {
 	var doc struct {
 		Blocks map[string]Placement `json:"blocks"`
 	}
-	if err := json.Unmarshal(placement, &doc); err != nil {
+	if err := blocktable.Decode("placement", &doc); err != nil {
 		return nil, fmt.Errorf("data: placement: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/bds/piston_move.json
-var pistonMove []byte
 
 // PistonMove is what BDS's pistons do with blocks. A block in no list moves
 // normally.
@@ -91,14 +81,11 @@ type PistonMove struct {
 // fresh copy.
 func PistonMoveData() (*PistonMove, error) {
 	var doc PistonMove
-	if err := json.Unmarshal(pistonMove, &doc); err != nil {
+	if err := blocktable.Decode("piston_move", &doc); err != nil {
 		return nil, fmt.Errorf("data: piston move: %w", err)
 	}
 	return &doc, nil
 }
-
-//go:embed files/bds/support.json
-var support []byte
 
 // Support is what BDS lets blocks be attached to. Rules is each block's rule
 // for which faces hold something attached (a block not listed holds nothing),
@@ -113,14 +100,11 @@ type Support struct {
 // SupportData returns BDS's attachment rules.
 func SupportData() (*Support, error) {
 	var doc Support
-	if err := json.Unmarshal(support, &doc); err != nil {
+	if err := blocktable.Decode("support", &doc); err != nil {
 		return nil, fmt.Errorf("data: support: %w", err)
 	}
 	return &doc, nil
 }
-
-//go:embed files/bds/connections.json
-var connections []byte
 
 // Connection is a block's rule for what connects to it: Groups is a bit set of
 // the connecting block's groups, Faces of the sides that accept it (1 << face,
@@ -146,14 +130,11 @@ func ConnectionData() (map[string]Connection, error) {
 	var doc struct {
 		Blocks map[string]Connection `json:"blocks"`
 	}
-	if err := json.Unmarshal(connections, &doc); err != nil {
+	if err := blocktable.Decode("connections", &doc); err != nil {
 		return nil, fmt.Errorf("data: connections: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/bds/liquids.json
-var liquids []byte
 
 // LiquidFacts are how BDS's liquids treat each block: Reaction is what a
 // liquid flowing into the block does ("blocking", "broken": replaced,
@@ -175,14 +156,11 @@ type LiquidFacts struct {
 // fresh copy.
 func Liquids() (LiquidFacts, error) {
 	var doc LiquidFacts
-	if err := json.Unmarshal(liquids, &doc); err != nil {
+	if err := blocktable.Decode("liquids", &doc); err != nil {
 		return doc, fmt.Errorf("data: liquids: %w", err)
 	}
 	return doc, nil
 }
-
-//go:embed files/bds/chest_obstruction.json
-var chestObstruction []byte
 
 // ChestObstruction lists the blocks that do not stop a chest under them opening
 // whatever their shape: Blocks in every state, States in only those states. Any
@@ -196,14 +174,11 @@ type ChestObstruction struct {
 // fresh copy.
 func ChestObstructionData() (ChestObstruction, error) {
 	var doc ChestObstruction
-	if err := json.Unmarshal(chestObstruction, &doc); err != nil {
+	if err := blocktable.Decode("chest_obstruction", &doc); err != nil {
 		return ChestObstruction{}, fmt.Errorf("data: chest obstruction: %w", err)
 	}
 	return doc, nil
 }
-
-//go:embed files/bds/block_drops.json
-var blockDrops []byte
 
 // DropNode is one step of a block's drop rule as BDS 1.26.60 builds it: an item
 // list, a count or a test, by Kind. Which fields are set depends on Kind.
@@ -242,14 +217,11 @@ func BlockDrops() (map[string]BlockDrop, error) {
 	var doc struct {
 		Blocks map[string]BlockDrop `json:"blocks"`
 	}
-	if err := json.Unmarshal(blockDrops, &doc); err != nil {
+	if err := blocktable.Decode("block_drops", &doc); err != nil {
 		return nil, fmt.Errorf("data: block drops: %w", err)
 	}
 	return doc.Blocks, nil
 }
-
-//go:embed files/bds/redstone_conductivity.json
-var redstoneConductivity []byte
 
 // BlockConductivity is what one block does with redstone power: Power is
 // "conductor", "insulator" or empty. A block whose answer depends on its state
@@ -266,14 +238,11 @@ func RedstoneConductivity() (map[string]BlockConductivity, error) {
 	var d struct {
 		Blocks map[string]BlockConductivity `json:"blocks"`
 	}
-	if err := json.Unmarshal(redstoneConductivity, &d); err != nil {
+	if err := blocktable.Decode("redstone_conductivity", &d); err != nil {
 		return nil, fmt.Errorf("data: read redstone conductivity: %w", err)
 	}
 	return d.Blocks, nil
 }
-
-//go:embed files/bds/note_instruments.json
-var noteInstruments []byte
 
 // NoteInstruments is which instrument a note block plays. Above holds the blocks that
 // play on top of it, Below the instrument of the block under it, 0 if not listed.
@@ -286,7 +255,7 @@ type NoteInstruments struct {
 // a fresh copy.
 func NoteInstrumentData() (*NoteInstruments, error) {
 	var doc NoteInstruments
-	if err := json.Unmarshal(noteInstruments, &doc); err != nil {
+	if err := blocktable.Decode("note_instruments", &doc); err != nil {
 		return nil, fmt.Errorf("data: note instruments: %w", err)
 	}
 	return &doc, nil
@@ -315,9 +284,6 @@ func MusicDiscData() (map[string]MusicDisc, error) {
 	return doc, nil
 }
 
-//go:embed files/bds/block_push.json
-var blockPush []byte
-
 // BlockPush is what BDS's push of items and orbs out of blocks reads of a block type:
 // Solid lists those that push and that count as closed sides, Stairs those that push
 // more slowly.
@@ -329,7 +295,7 @@ type BlockPush struct {
 // BlockPushData returns BDS's block facts for pushing out of blocks.
 func BlockPushData() (*BlockPush, error) {
 	var doc BlockPush
-	if err := json.Unmarshal(blockPush, &doc); err != nil {
+	if err := blocktable.Decode("block_push", &doc); err != nil {
 		return nil, fmt.Errorf("data: block push: %w", err)
 	}
 	return &doc, nil
@@ -391,9 +357,6 @@ func BannerData() (*Banner, error) {
 	return &doc, nil
 }
 
-//go:embed files/bds/precipitation.json
-var precipitation []byte
-
 // Precipitation is BDS's precipitation behaviour of a block: what rain and snow do at it.
 type Precipitation uint8
 
@@ -418,7 +381,7 @@ func BlockPrecipitation() (map[string]Precipitation, error) {
 		ObstructRain []string `json:"obstruct_rain"`
 		Snowlogging  []string `json:"snowlogging"`
 	}
-	if err := json.Unmarshal(precipitation, &doc); err != nil {
+	if err := blocktable.Decode("precipitation", &doc); err != nil {
 		return nil, fmt.Errorf("data: precipitation: %w", err)
 	}
 	m := make(map[string]Precipitation, len(doc.None)+len(doc.ObstructRain)+len(doc.Snowlogging))
@@ -434,9 +397,6 @@ func BlockPrecipitation() (map[string]Precipitation, error) {
 	return m, nil
 }
 
-//go:embed files/bds/grass_cover.json
-var grassCover []byte
-
 // GrassCover is what a block above a grass block does to it, as BDS 1.26.60's grass reads it.
 type GrassCover struct {
 	// Smother kills the grass when the light above it is 4 or more.
@@ -451,8 +411,72 @@ type GrassCover struct {
 // GrassCovers returns BDS 1.26.60's grass cover lists.
 func GrassCovers() (GrassCover, error) {
 	var g GrassCover
-	if err := json.Unmarshal(grassCover, &g); err != nil {
+	if err := blocktable.Decode("grass_cover", &g); err != nil {
 		return GrassCover{}, fmt.Errorf("data: grass cover: %w", err)
 	}
 	return g, nil
+}
+
+// Material is one of BDS's material types with its flags.
+type Material struct {
+	// Type is BDS's material type number, the value [BlockMaterials] gives
+	// each block (0 air, 5 water, 6 lava...).
+	Type uint8 `json:"type"`
+	// Name is a label for the material type; BDS itself keeps no name.
+	Name string `json:"name"`
+	// Translucent is set when light and sight pass through the material.
+	Translucent bool `json:"translucent"`
+	// Liquid is set for water and lava.
+	Liquid bool `json:"liquid"`
+	// BlocksMotion is set when the material stops mobs moving through it.
+	BlocksMotion bool `json:"blocks_motion"`
+	// BlocksPrecipitation is set when rain and snow stop at the material.
+	BlocksPrecipitation bool `json:"blocks_precipitation"`
+	// Solid is the material's solid flag.
+	Solid bool `json:"solid"`
+	// SuperHot is set when the material sets things alight (lava, fire).
+	SuperHot bool `json:"super_hot"`
+}
+
+// Materials returns every BDS material type with its flags, in type order.
+// Each call decodes a fresh copy.
+func Materials() ([]Material, error) {
+	var doc struct {
+		// Materials are the material types.
+		Materials []Material `json:"materials"`
+	}
+	if err := blocktable.Decode("block_materials", &doc); err != nil {
+		return nil, fmt.Errorf("data: materials: %w", err)
+	}
+	return doc.Materials, nil
+}
+
+// MapColor is what one block draws on a map, as BDS's map render reads it.
+type MapColor struct {
+	// Colour is the colour, red, green, blue and alpha, 0 to 255. All zero
+	// is BDS's "no colour", which the render looks through.
+	Colour [4]float32 `json:"colour"`
+	// Tint is the biome tint the colour is multiplied by, an index into
+	// the tint methods: 0 none, 1 default foliage, 2 birch foliage, 3
+	// evergreen foliage, 4 dry foliage, 5 grass, 6 water.
+	Tint uint8 `json:"tint"`
+	// Top and Side are set for logs: the colour when the log stands
+	// upright (pillar_axis y) and when it lies on its side.
+	Top  *[4]float32 `json:"top"`
+	Side *[4]float32 `json:"side"`
+	// Bed is set for beds, which take the colour of their block entity.
+	Bed bool `json:"bed"`
+}
+
+// MapColors returns each block's map colour, keyed by block name. Blocks
+// not in it have no colour. Each call decodes a fresh copy.
+func MapColors() (map[string]MapColor, error) {
+	var doc struct {
+		// Blocks are the colours by block name.
+		Blocks map[string]MapColor `json:"blocks"`
+	}
+	if err := blocktable.Decode("map_colors", &doc); err != nil {
+		return nil, fmt.Errorf("data: map colours: %w", err)
+	}
+	return doc.Blocks, nil
 }

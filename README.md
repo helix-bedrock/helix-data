@@ -94,7 +94,8 @@ fsys := data.Files() // every generated file of the current version
    on their own. BDS loads an enabled experiment's pack above every vanilla
    pack, so a reader puts these files over `vanilla/`.
    Go code reads them, and the BDS tables in `data/files/bds/`, through
-   `data.Files()`.
+   `data.Files()`; the per-block tables in `data/files/blocks.json` through
+   the `blocktable` package (and the `data` package's functions).
 
 ### How the block dump works
 

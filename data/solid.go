@@ -1,13 +1,10 @@
 package data
 
 import (
-	_ "embed"
-	"encoding/json"
 	"fmt"
-)
 
-//go:embed files/bds/block_solid.json
-var blockSolid []byte
+	"github.com/helix-bedrock/helix-data/blocktable"
+)
 
 // SolidBlocks returns the block types whose BDS Block solid flag is set: full opaque
 // blocks such as stone, dirt and glowstone, not glass, ice, leaves, slabs or stairs. It is
@@ -17,14 +14,11 @@ func SolidBlocks() ([]string, error) {
 	var doc struct {
 		Solid []string `json:"solid"`
 	}
-	if err := json.Unmarshal(blockSolid, &doc); err != nil {
+	if err := blocktable.Decode("block_solid", &doc); err != nil {
 		return nil, fmt.Errorf("data: block solid: %w", err)
 	}
 	return doc.Solid, nil
 }
-
-//go:embed files/bds/suffocating.json
-var blockSuffocating []byte
 
 // SuffocatingBlocks returns the block types BDS's breathing check calls solid: a mob or
 // player whose breathing point is inside one has no air. They are the SolidBlocks less those
@@ -35,7 +29,7 @@ func SuffocatingBlocks() ([]string, error) {
 	var doc struct {
 		Suffocating []string `json:"suffocating"`
 	}
-	if err := json.Unmarshal(blockSuffocating, &doc); err != nil {
+	if err := blocktable.Decode("suffocating", &doc); err != nil {
 		return nil, fmt.Errorf("data: suffocating blocks: %w", err)
 	}
 	return doc.Suffocating, nil

@@ -1,7 +1,7 @@
 // Command blockstates reads the block states the bds-dump add-on made BDS
 // save and writes them as data files.
 //
-//	blockstates convert -world <bds>/worlds/helixdump -out data/files
+//	blockstates convert -world <bds>/worlds/helixdump -out data/files -tables <dumped tables folder>
 //	blockstates items -log <bds console log> -out data/files
 package main
 
@@ -45,12 +45,13 @@ func run(args []string, out io.Writer) error {
 func convert(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("convert", flag.ContinueOnError)
 	world := fs.String("world", "", "BDS world folder the dump ran in (required)")
-	dir := fs.String("out", "", "output directory (required)")
+	dir := fs.String("out", "", "output directory for block_states.nbt (required)")
+	tables := fs.String("tables", "", "folder of dumped block tables to write block_defaults.json to, merged into blocks.json by cmd/blocktable (required)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
-	if *world == "" || *dir == "" {
-		return errors.New("convert needs -world and -out")
+	if *world == "" || *dir == "" || *tables == "" {
+		return errors.New("convert needs -world, -out and -tables")
 	}
 	d, err := blockstate.FromWorld(filepath.Join(*world, "db"))
 	if err != nil {
@@ -74,7 +75,10 @@ func convert(args []string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	if err := os.WriteFile(filepath.Join(*dir, "block_defaults.json"), def, 0o600); err != nil {
+	if err := os.MkdirAll(*tables, 0o750); err != nil {
+		return err
+	}
+	if err := os.WriteFile(filepath.Join(*tables, "block_defaults.json"), def, 0o600); err != nil {
 		return err
 	}
 	_, err = fmt.Fprintf(out, "%d blocks, %d states\n", len(d.Defaults), len(d.States))

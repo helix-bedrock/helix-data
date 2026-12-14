@@ -1,13 +1,11 @@
 package data
 
 import (
-	_ "embed"
 	"encoding/json"
 	"fmt"
-)
 
-//go:embed files/bds/collision.json
-var collision []byte
+	"github.com/helix-bedrock/helix-data/blocktable"
+)
 
 // Box is a collision box inside the block, min x, y, z then max x, y, z.
 type Box [6]float32
@@ -82,7 +80,7 @@ func (s *CollisionState) UnmarshalJSON(b []byte) error {
 // CollisionData returns the collision table. Each call decodes a fresh copy.
 func CollisionData() (*Collision, error) {
 	var c Collision
-	if err := json.Unmarshal(collision, &c); err != nil {
+	if err := blocktable.Decode("collision", &c); err != nil {
 		return nil, fmt.Errorf("data: collision: %w", err)
 	}
 	return &c, nil

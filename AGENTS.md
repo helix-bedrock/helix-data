@@ -18,7 +18,9 @@ go build ./...
 go vet ./...
 golangci-lint run
 go test -race ./...
-go run ./cmd/blockstates convert -world <bds>/worlds/helixdump -out data/files
+go run ./cmd/blockstates convert -world <bds>/worlds/helixdump -out data/files -tables <tables folder>
+go run ./cmd/blocktable -split <tables folder>                      # every table of blocks.json as its own file
+go run ./cmd/blocktable -in <tables folder> -out data/files/blocks.json   # merge the dumped block tables
 go run ./cmd/blockstates items -log <bds console log> -out data/files
 go run ./cmd/entities -bds <bds folder> -out data/files
 go run ./cmd/vanilla -bds <bds folder> -out data/files
@@ -37,10 +39,12 @@ go generate ./blockname                # rewrite the name packages after data/fi
 - `cmd/entities/`: writes `entities.json`, `entity_loot.json` (loot_tables/entities and loot_tables/gameplay), `spawn_rules.json` and `item_definitions.json` (data-driven item definitions, such as bundles' storage components) from BDS's vanilla behaviour packs.
 - `mcb/`: reads the binary (starting with the bytes 0x7F "MCB") form some item definitions take in `.brarchive` files into their JSON form. Components are named by the FNV-1a hash of their name, with fields in a fixed order; an unknown component fails the run, so add its fields to `components` when BDS adds one.
 - `cmd/joinpackets/`: writes `bds/packets/` from a capture of a real join on BDS: the raw payloads of the registry packets, each checked to decode and encode back byte for byte.
-- `cmd/blockstates/`: command line for the above, plus `experiments` to turn on experiment toggles in a world's level.dat.
+- `cmd/blockstates/`: command line for the above, plus `experiments` to turn on experiment toggles in a world's level.dat. `convert` writes `block_defaults.json` to the dumped tables folder (`-tables`), not to `data/files`.
+- `blocktable/`: reads and writes `data/files/blocks.json`, every per-block table read from BDS in one file (stdlib only, so the world generator uses it too). Each table keeps its name and dumped shape: `Table.Doc`/`Decode` give a table back exactly as dumped. In the file: `sources` (each table's provenance), `tables` (a table's keys that are not per block, such as the material list), `defaults` (a field's value for every block that does not set it), `profiles` (shared sets of the block property fields), `shared` (per-state value lists more than one block has) and `blocks` (per block only the fields that differ; `null` means "no value" where a default exists; `states` holds per-state values, or the name of a `shared` list). Field names and which table each comes from are in `blocktable/spec.go`; add a field there when a dump table gains a key.
+- `cmd/blocktable/`: `-in <folder> -out data/files/blocks.json` merges the dumped block tables (the 24 files `blocktable.Tables` names, `block_defaults.json` among them) and refuses to write unless every table comes back with the same values; `-split <folder>` writes the current tables back out, for a re-dump of some of them or as a dump script's previous table.
 - `cmd/gennames/`: writes `blockname`, `itemname` (items that are not blocks), `entityname` and `statename` (state names and every string state value, `Value...`) from `block_states.nbt`, `items.json` and `entities.json`; run with `go generate ./blockname`. These leaf packages import nothing and are public: the engine, plugin API and script API use them. Never edit their `names.go` by hand.
 - `data/`: the `data` Go package, which embeds the current version's files so the engine can load them.
-- `data/files/`: generated output. Never edit by hand.
+- `data/files/`: generated output. Never edit by hand. Dumped block tables are staged in a folder outside it and merged into `blocks.json`; only the item, jigsaw and world generation tables are still files in `bds/`.
 
 ## Invariants: do not break these
 
@@ -85,13 +89,3 @@ go generate ./blockname                # rewrite the name packages after data/fi
 - BDS 1.26.52.3 builds desert villages with the base pack's three
   `desert_meeting_point_*.nbt`, not `vanilla_1.20.0`'s. `cmd/vanilla` pins
   them (`pinned`); add any other such file there with how it was measured.
-- `bds/top_support.json` (states whose top face is sturdy, read by the
-  world generator) has no tool here: it needs Helix's block shapes. It is
-  every state that is solid (`block_solid.json`) or whose collision boxes
-  cover the whole top face up to at least y = 1 (walls only when connected
-  on all four sides), plus every `border_block` state and
-  `minecraft:unknown` under BDS's hash for it, -2; no glass pane, bars or
-  chorus plant state counts. This reproduces the BDS 1.26.52 list exactly
-  on every state both versions share; 1.26.70 only adds its new blocks.
-  Regenerate with a throwaway test in `helix/registry` that applies this
-  rule to the frozen registry and writes the sorted hashes.

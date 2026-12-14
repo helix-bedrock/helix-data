@@ -1,7 +1,6 @@
 package data
 
 import (
-	"encoding/json"
 	"io/fs"
 	"slices"
 	"testing"
@@ -114,24 +113,19 @@ func TestFilesSpawnRules(t *testing.T) {
 }
 
 func TestFilesBlockMaterials(t *testing.T) {
-	b, err := fs.ReadFile(Files(), "bds/block_materials.json")
+	blocks, err := BlockMaterials()
 	if err != nil {
 		t.Fatal(err)
 	}
-	var m struct {
-		Materials []struct {
-			Type int `json:"type"`
-		} `json:"materials"`
-		Blocks map[string]int `json:"blocks"`
-	}
-	if err := json.Unmarshal(b, &m); err != nil {
+	mats, err := Materials()
+	if err != nil {
 		t.Fatal(err)
 	}
-	if len(m.Blocks) < 1400 || len(m.Materials) == 0 {
-		t.Fatalf("%d blocks, %d materials", len(m.Blocks), len(m.Materials))
+	if len(blocks) < 1400 || len(mats) == 0 {
+		t.Fatalf("%d blocks, %d materials", len(blocks), len(mats))
 	}
-	if m.Blocks["minecraft:water"] != 5 || m.Blocks["minecraft:air"] != 0 {
-		t.Fatalf("water %d, air %d", m.Blocks["minecraft:water"], m.Blocks["minecraft:air"])
+	if blocks["minecraft:water"] != MaterialWater || blocks["minecraft:air"] != 0 {
+		t.Fatalf("water %d, air %d", blocks["minecraft:water"], blocks["minecraft:air"])
 	}
 }
 
