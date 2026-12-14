@@ -2,7 +2,7 @@
 // save and writes them as data files.
 //
 //	blockstates convert -world <bds>/worlds/helixdump -out data/files -tables <dumped tables folder>
-//	blockstates items -log <bds console log> -out data/files
+//	blockstates items -log <bds console log> -out <dumped item tables folder>
 package main
 
 import (
@@ -85,12 +85,13 @@ func convert(args []string, out io.Writer) error {
 	return err
 }
 
-// items writes items.json from the HELIXDUMP-ITEM lines of a BDS console
-// log saved while the dump ran.
+// items writes the item list, items.json, from the HELIXDUMP-ITEM lines of
+// a BDS console log saved while the dump ran, into the folder of dumped
+// item tables that cmd/itemtable merges into data/files/items.json.
 func items(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("items", flag.ContinueOnError)
 	logPath := fs.String("log", "", "BDS console output saved while the dump ran (required)")
-	dir := fs.String("out", "", "output directory (required)")
+	dir := fs.String("out", "", "folder of dumped item tables to write items.json to, merged into data/files/items.json by cmd/itemtable (required)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}

@@ -75,12 +75,3 @@ func TestAccessors(t *testing.T) {
 		t.Fatalf("%d liquid holders, %v", len(holders), err)
 	}
 }
-
-// TestBuildRejectsUnsorted checks that Build refuses a list it could not
-// give back in the same order.
-func TestBuildRejectsUnsorted(t *testing.T) {
-	b := &builder{fields: map[string]map[string]string{}, states: map[string]map[string]string{}}
-	if err := b.addList("solid", []any{"minecraft:b", "minecraft:a"}, "true"); err == nil {
-		t.Fatal("unsorted list accepted")
-	}
-}

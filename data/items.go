@@ -8,6 +8,7 @@ import (
 	"fmt"
 
 	"github.com/helix-bedrock/helix-data/itemname"
+	"github.com/helix-bedrock/helix-data/itemtable"
 	"github.com/helix-bedrock/protocol"
 	"github.com/helix-bedrock/protocol/packet"
 )
@@ -186,9 +187,6 @@ func JigsawStructureData() (*packet.JigsawStructureData, error) {
 	return &pk, nil
 }
 
-//go:embed files/bds/item_equipment.json
-var itemEquipment []byte
-
 // ItemEquipment returns, as BDS checks them, the armour slot of every item
 // a player may wear (0 head, 1 chest, 2 legs, 3 feet) and the items the
 // offhand accepts. Each call decodes a fresh copy.
@@ -197,7 +195,7 @@ func ItemEquipment() (armorSlots map[string]uint8, offhand []string, err error) 
 		ArmorSlots map[string]uint8 `json:"armorSlots"`
 		Offhand    []string         `json:"offhand"`
 	}
-	if err := json.Unmarshal(itemEquipment, &doc); err != nil {
+	if err := itemtable.Decode("item_equipment", &doc); err != nil {
 		return nil, nil, fmt.Errorf("data: item equipment: %w", err)
 	}
 	return doc.ArmorSlots, doc.Offhand, nil
@@ -209,14 +207,11 @@ func BodyArmor() ([]string, error) {
 	var doc struct {
 		BodyArmor []string `json:"bodyArmor"`
 	}
-	if err := json.Unmarshal(itemEquipment, &doc); err != nil {
+	if err := itemtable.Decode("item_equipment", &doc); err != nil {
 		return nil, fmt.Errorf("data: body armour: %w", err)
 	}
 	return doc.BodyArmor, nil
 }
-
-//go:embed files/bds/mining.json
-var mining []byte
 
 // Mining is what BDS's mining speed rules read: the items whose speed BDS
 // works out in code and every block type's tags.
@@ -276,14 +271,11 @@ type MiningBlock struct {
 // MiningData returns the mining table. Each call decodes a fresh copy.
 func MiningData() (*Mining, error) {
 	var m Mining
-	if err := json.Unmarshal(mining, &m); err != nil {
+	if err := itemtable.Decode("mining", &m); err != nil {
 		return nil, fmt.Errorf("data: mining: %w", err)
 	}
 	return &m, nil
 }
-
-//go:embed files/bds/break_place.json
-var breakPlace []byte
 
 // BreakPlace is what BDS reads when a player breaks or places a block: how
 // held items wear and which blocks a placed block may replace.
@@ -311,14 +303,11 @@ type Durability struct {
 // fresh copy.
 func BreakPlaceData() (*BreakPlace, error) {
 	var b BreakPlace
-	if err := json.Unmarshal(breakPlace, &b); err != nil {
+	if err := itemtable.Decode("break_place", &b); err != nil {
 		return nil, fmt.Errorf("data: break and place: %w", err)
 	}
 	return &b, nil
 }
-
-//go:embed files/bds/trim.json
-var trimData []byte
 
 // TrimData returns the armour trim patterns and materials BDS 1.26.70.3 sends.
 func TrimData() (*packet.TrimData, error) {
@@ -333,7 +322,7 @@ func TrimData() (*packet.TrimData, error) {
 			Item   string `json:"item"`
 		} `json:"materials"`
 	}
-	if err := json.Unmarshal(trimData, &doc); err != nil {
+	if err := itemtable.Decode("trim", &doc); err != nil {
 		return nil, fmt.Errorf("data: trim data: %w", err)
 	}
 	pk := &packet.TrimData{}
@@ -345,9 +334,6 @@ func TrimData() (*packet.TrimData, error) {
 	}
 	return pk, nil
 }
-
-//go:embed files/bds/item_combat.json
-var itemCombat []byte
 
 // ArmorValue is what a piece of armour gives its wearer.
 type ArmorValue struct {
@@ -367,16 +353,13 @@ type ItemCombat struct {
 // ItemCombatData returns the item combat table. Each call decodes a fresh copy.
 func ItemCombatData() (*ItemCombat, error) {
 	var c ItemCombat
-	if err := json.Unmarshal(itemCombat, &c); err != nil {
+	if err := itemtable.Decode("item_combat", &c); err != nil {
 		return nil, fmt.Errorf("data: item combat: %w", err)
 	}
 	return &c, nil
 }
 
-//go:embed files/bds/enchantments.json
-var enchantments []byte
-
-// Enchantment is one of BDS's enchantments as bds/enchantments.json holds it. MinCost
+// Enchantment is one of BDS's enchantments as the enchantments table of items.json holds it. MinCost
 // and MaxCost are {a, b}: the cost at level l is a + b*l.
 type Enchantment struct {
 	ID           int16    `json:"id"`
@@ -401,7 +384,7 @@ type EnchantItem struct {
 	Value int32  `json:"value"`
 }
 
-// Enchanting is helix-data's bds/enchantments.json: every enchantment, each item's
+// Enchanting is the enchantments table of helix-data's items.json: every enchantment, each item's
 // enchant slot and value, each item's repair materials, the blocks bookshelf power
 // passes through, and the words of an enchanting table's option names.
 type Enchanting struct {
@@ -416,14 +399,11 @@ type Enchanting struct {
 // EnchantingData returns BDS's enchantment tables.
 func EnchantingData() (*Enchanting, error) {
 	var e Enchanting
-	if err := json.Unmarshal(enchantments, &e); err != nil {
+	if err := itemtable.Decode("enchantments", &e); err != nil {
 		return nil, fmt.Errorf("data: enchanting: %w", err)
 	}
 	return &e, nil
 }
-
-//go:embed files/bds/compost.json
-var compostData []byte
 
 // CompostChances returns BDS 1.26.60's composter table: each item's percent chance that one
 // of it raises a composter's fill level. Items not listed do not compost.
@@ -434,7 +414,7 @@ func CompostChances() (map[string]uint8, error) {
 			Chance uint8  `json:"chance"`
 		} `json:"chances"`
 	}
-	if err := json.Unmarshal(compostData, &doc); err != nil {
+	if err := itemtable.Decode("compost", &doc); err != nil {
 		return nil, fmt.Errorf("data: compost chances: %w", err)
 	}
 	m := make(map[string]uint8, len(doc.Chances))

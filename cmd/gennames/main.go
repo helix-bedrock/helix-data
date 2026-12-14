@@ -21,6 +21,7 @@ import (
 	"unicode"
 
 	"github.com/helix-bedrock/helix-data/blockstate"
+	"github.com/helix-bedrock/helix-data/itemtable"
 )
 
 // main parses the flags, runs gen and prints its error, if any.
@@ -91,7 +92,7 @@ func gen(root string) error {
 	var items []struct {
 		Name string `json:"name"`
 	}
-	if err := readJSON(filepath.Join(files, "items.json"), &items); err != nil {
+	if err := readItems(filepath.Join(files, "items.json"), &items); err != nil {
 		return err
 	}
 	var entities map[string]json.RawMessage
@@ -109,6 +110,20 @@ func gen(root string) error {
 		return err
 	}
 	return writeStates(root, stateNames, values)
+}
+
+// readItems decodes the item list of the items.json at path (see
+// itemtable) into v.
+func readItems(path string, v any) error {
+	b, err := os.ReadFile(path) //nolint:gosec // the path is under the repo root passed on the command line
+	if err != nil {
+		return err
+	}
+	t, err := itemtable.Load(b)
+	if err != nil {
+		return err
+	}
+	return t.Decode("items", v)
 }
 
 // readJSON decodes the JSON file at path into v.

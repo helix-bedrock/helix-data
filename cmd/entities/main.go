@@ -1,9 +1,10 @@
-// Command entities writes entities.json, entity_loot.json (entity and gameplay loot),
-// spawn_rules.json and item_definitions.json from a BDS install: every vanilla entity
+// Command entities writes entities.json, entity_loot.json (entity and gameplay loot)
+// and spawn_rules.json from a BDS install, and item_definitions.json to the folder of
+// dumped item tables that cmd/itemtable merges into items.json: every vanilla entity
 // definition, entity loot table, spawn rule and data-driven item definition, with the
 // vanilla behaviour packs layered the way BDS layers them.
 //
-//	go run ./cmd/entities -bds <bds folder> -out data/files
+//	go run ./cmd/entities -bds <bds folder> -out data/files -tables <dumped item tables folder>
 package main
 
 import (
@@ -26,18 +27,21 @@ import (
 func main() {
 	bds := flag.String("bds", "", "BDS folder")
 	out := flag.String("out", "", "output folder")
+	tables := flag.String("tables", "", "folder of dumped item tables to write item_definitions.json to")
 	flag.Parse()
-	if *bds == "" || *out == "" {
+	if *bds == "" || *out == "" || *tables == "" {
 		flag.Usage()
 		os.Exit(2) //nolint:forbidigo // a command reports failure through its exit status
 	}
-	if err := run(*bds, *out); err != nil {
+	if err := run(*bds, *out, *tables); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1) //nolint:forbidigo // a command reports failure through its exit status
 	}
 }
 
-func run(bds, out string) error {
+// run stacks the vanilla behaviour packs of the BDS install at bds and writes the
+// entity, loot and spawn rule files to out and item_definitions.json to tables.
+func run(bds, out, tables string) error {
 	packs, err := pack.Vanilla(filepath.Join(bds, "behavior_packs"))
 	if err != nil {
 		return err
@@ -67,7 +71,10 @@ func run(bds, out string) error {
 	if err := write(filepath.Join(out, "spawn_rules.json"), spawns); err != nil {
 		return err
 	}
-	if err := write(filepath.Join(out, "item_definitions.json"), items); err != nil {
+	if err := os.MkdirAll(tables, 0o750); err != nil {
+		return fmt.Errorf("make tables folder: %w", err)
+	}
+	if err := write(filepath.Join(tables, "item_definitions.json"), items); err != nil {
 		return err
 	}
 	fmt.Printf("%d entities, %d loot tables, %d spawn rules, %d items from %d packs\n", len(entities), len(loot), len(spawns), len(items), len(packs))

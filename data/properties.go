@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/helix-bedrock/helix-data/blocktable"
+	"github.com/helix-bedrock/helix-data/itemtable"
 )
 
 // BlockProperties holds the numbers BDS keeps for every state of one block.
@@ -92,9 +93,6 @@ func BlockDefaults() (map[string]map[string]any, error) {
 	return m, nil
 }
 
-//go:embed files/bds/item_flags.json
-var itemFlags []byte
-
 // ItemFlags are flags BDS keeps per item.
 type ItemFlags struct {
 	// FireResistant are the items whose dropped item fire and lava do not hurt.
@@ -105,7 +103,7 @@ type ItemFlags struct {
 // copy.
 func AllItemFlags() (ItemFlags, error) {
 	var f ItemFlags
-	if err := json.Unmarshal(itemFlags, &f); err != nil {
+	if err := itemtable.Decode("item_flags", &f); err != nil {
 		return ItemFlags{}, fmt.Errorf("data: item flags: %w", err)
 	}
 	return f, nil

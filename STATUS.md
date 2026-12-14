@@ -5,7 +5,8 @@ Status as of 2026-12-08: in development, moving to BDS 1.26.70.3.
 The `data` package serves `data/files/` (only the newest version is kept). Read from BDS 1.26.70.3:
 
 - 25,047 block states of 1,507 blocks, read from the running server.
-- 1,652 items (`items.json`, from the bds-dump add-on; every stack size checked against BDS memory).
+- 1,652 items (the item list in `items.json`, from the bds-dump add-on; every stack size checked
+  against BDS memory).
   The Script API no longer lists `minecraft:block_actor_dynamic_properties` on items.
 - Every vanilla behaviour pack file Helix reads, stacked as BDS stacks them. 1.26.70 ships no
   experimental packs that Helix reads: Drop 4 of 2026 (ice caves, icicles, ice crystals) is vanilla
@@ -17,7 +18,8 @@ The `data` package serves `data/files/` (only the newest version is kept). Read 
   shapes, 612 computed, every one with its rule) and map_colors (from 1.26.70 every block type
   carries a `minecraft:map_color` component and a block type has no colour of its own; beds take
   theirs from the block entity only).
-- `bds/item_flags.json`, `bds/mining.json` (unchanged rules; only the new blocks added).
+- In `items.json`: item_flags, mining (unchanged rules; only the new blocks added), item_combat,
+  item_equipment, break_place, compost, enchantments, furnace, music_discs, trim and banner.
 
 Still from BDS 1.26.60.6 (or older; each file's `source` says which) until read again from
 1.26.70.3: the registry packets in `bds/packets/` (items with network
@@ -38,12 +40,18 @@ their block entity), placement, block_drops, chest_obstruction, collision (the b
 whose shape is fixed, and for those whose shape BDS computes in code, the rule each follows) and
 connections. Each table's provenance is under `sources` in the file.
 
+Every per-item table is in `items.json` (package `itemtable`, written by `cmd/itemtable` from the
+dumped tables): items (the item list: stack size, tags, components), item_definitions (the
+data-driven item definitions from the behaviour packs), item_flags, item_equipment, item_combat,
+break_place, mining (with every block type's mining tags), enchantments, compost, furnace,
+music_discs, banner and trim. Entries are keyed by identifier, items and the blocks those tables
+name; keys that are not per entry (enchantment definitions, banner and trim patterns, furnace cook
+times, the mining tier tags and sword and shears lists) are kept as dumped. Each table's
+provenance is under `sources`.
+
 | File | What it holds |
 |---|---|
 | `blocks.json` | The per-block tables above, one entry per block: a default for each field, shared profiles of the block property fields, and per block only what differs |
-| `bds/compost.json` | The composter's item chances (BDS's built-in table, read from the running server) |
 | `bds/biome_ids.json` | Every vanilla biome's numeric ID as BDS registers it |
-| `bds/item_equipment.json` | Which items BDS lets a player wear in each armour slot, and which go in the offhand |
-| `bds/mining.json` | What BDS's mining speed rules read: every block type's tags and whether it needs the right tool, each tool's tag and tier, the sword and shears block lists |
-| `bds/break_place.json` | Each item's max damage, how it wears when breaking blocks, and the blocks a placed block may replace |
+| `items.json` | The per-item tables above, one entry per item or block: a default for each field, shared lists and objects, and per entry only what differs |
 | `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |

@@ -2,10 +2,10 @@ package data
 
 import (
 	_ "embed"
-	"encoding/json"
 	"fmt"
 
 	"github.com/helix-bedrock/helix-data/blocktable"
+	"github.com/helix-bedrock/helix-data/itemtable"
 )
 
 // MaterialWater is BDS's MaterialType of water.
@@ -261,9 +261,6 @@ func NoteInstrumentData() (*NoteInstruments, error) {
 	return &doc, nil
 }
 
-//go:embed files/bds/music_discs.json
-var musicDiscs []byte
-
 // MusicDisc is what a disc does in a jukebox.
 type MusicDisc struct {
 	// Sound names the song. The client plays it from the jukebox's block entity.
@@ -278,7 +275,7 @@ type MusicDisc struct {
 // fresh copy.
 func MusicDiscData() (map[string]MusicDisc, error) {
 	var doc map[string]MusicDisc
-	if err := json.Unmarshal(musicDiscs, &doc); err != nil {
+	if err := itemtable.Decode("music_discs", &doc); err != nil {
 		return nil, fmt.Errorf("data: music discs: %w", err)
 	}
 	return doc, nil
@@ -301,9 +298,6 @@ func BlockPushData() (*BlockPush, error) {
 	return &doc, nil
 }
 
-//go:embed files/bds/furnace.json
-var furnaceFacts []byte
-
 // Furnace is what BDS's furnaces, blast furnaces and smokers read of items. Fuel is
 // how many cooks one item burns for, by item name: a furnace burns it for its cook
 // time times that (coal blocks 80, logs and planks 1.5). FuelSeconds are the items
@@ -320,14 +314,11 @@ type Furnace struct {
 // FurnaceData returns BDS's furnace facts. Each call decodes a fresh copy.
 func FurnaceData() (*Furnace, error) {
 	var doc Furnace
-	if err := json.Unmarshal(furnaceFacts, &doc); err != nil {
+	if err := itemtable.Decode("furnace", &doc); err != nil {
 		return nil, fmt.Errorf("data: furnace: %w", err)
 	}
 	return &doc, nil
 }
-
-//go:embed files/bds/banner.json
-var bannerFacts []byte
 
 // BannerPattern is one of BDS's banner patterns: its name, the ID banners save and
 // looms are asked for, and the type of banner pattern item a loom needs for it (-1:
@@ -351,7 +342,7 @@ type Banner struct {
 // BannerData returns BDS's banner facts. Each call decodes a fresh copy.
 func BannerData() (*Banner, error) {
 	var doc Banner
-	if err := json.Unmarshal(bannerFacts, &doc); err != nil {
+	if err := itemtable.Decode("banner", &doc); err != nil {
 		return nil, fmt.Errorf("data: banner: %w", err)
 	}
 	return &doc, nil

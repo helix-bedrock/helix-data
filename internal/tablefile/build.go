@@ -1,4 +1,4 @@
-package blocktable
+package tablefile
 
 import (
 	"bytes"
@@ -10,74 +10,78 @@ import (
 )
 
 // profileMinFields is the fewest fields a profile groups: a single field
-// is as short written on the block as a profile reference.
+// is as short written on the entry as a profile reference.
 const profileMinFields = 2
 
-// builder collects the dumped tables' values per block.
+// builder collects the dumped tables' values per entry.
 type builder struct {
-	// fields are the blocks' field values, by block name then field.
+	// schema is the file's layout.
+	schema *Schema
+	// fields are the entries' field values, by entry name then field.
 	fields map[string]map[string]string
-	// states are the blocks' per-state values, by block name then field.
+	// states are the entries' per-state values, by entry name then field.
 	states map[string]map[string]string
 	// sources are the tables' provenance texts.
 	sources map[string]string
-	// tables are the tables' keys that are not per block.
+	// tables are the tables' keys that are not per entry.
 	tables map[string]map[string]string
 	// fieldOrder and stateOrder are the field names in the order they are
 	// written.
 	fieldOrder, stateOrder []string
+	// share are the fields whose values may be shared, in written order.
+	share []string
 }
 
-// Build makes blocks.json from the dumped tables, keyed by table name
-// (the file name without ".json", see [Tables]). Every table must be
-// there. It checks that [Table.Doc] gives every table back with the same
-// values before it returns.
-func Build(docs map[string][]byte) ([]byte, error) {
+// Build makes a merged file laid out as s says from the dumped tables,
+// keyed by table name (the file name without ".json", see
+// [Schema.Tables]). Every table must be there. It checks that
+// [Table.Doc] gives every table back with the same values before it
+// returns.
+func Build(s *Schema, docs map[string][]byte) ([]byte, error) {
 	b := &builder{
+		schema:  s,
 		fields:  map[string]map[string]string{},
 		states:  map[string]map[string]string{},
 		sources: map[string]string{},
 		tables:  map[string]map[string]string{},
+		share:   s.shareFields(),
 	}
-	b.fieldOrder, b.stateOrder = order()
-	for _, s := range specs() {
-		raw, ok := docs[s.name]
+	b.fieldOrder, b.stateOrder = s.order()
+	for _, ts := range s.Specs {
+		raw, ok := docs[ts.Name]
 		if !ok {
-			return nil, fmt.Errorf("blocktable: no table %q", s.name)
+			return nil, fmt.Errorf("%s: no table %q", s.Name, ts.Name)
 		}
-		if err := b.add(s, raw); err != nil {
-			return nil, fmt.Errorf("blocktable: %s: %w", s.name, err)
+		if err := b.add(ts, raw); err != nil {
+			return nil, fmt.Errorf("%s: %s: %w", s.Name, ts.Name, err)
 		}
 	}
 	out := b.write()
-	if err := check(out, docs); err != nil {
+	if err := check(s, out, docs); err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// order returns the block fields and the per-state fields in the order
+// order returns the entry fields and the per-state fields in the order
 // the specs name them, which is the order they are written in.
-func order() (fields, states []string) {
-	add := func(l *[]string, f string, rule stateRule) {
-		if rule != stateAlways && !slices.Contains(*l, f) {
-			*l = append(*l, f)
+func (s *Schema) order() (fields, states []string) {
+	add := func(f string, rule StateRule) {
+		if rule != StateAlways && !slices.Contains(fields, f) {
+			fields = append(fields, f)
+		}
+		if rule != StateNever && !slices.Contains(states, f) {
+			states = append(states, f)
 		}
 	}
-	for _, s := range specs() {
-		for _, p := range s.parts {
-			if p.kind != partSplit {
-				add(&fields, p.field, p.states)
-				if p.states != stateNever && !slices.Contains(states, p.field) {
-					states = append(states, p.field)
-				}
+	for _, ts := range s.Specs {
+		for _, p := range ts.Parts {
+			if p.Kind != PartSplit && p.Kind != PartRecords {
+				add(p.Field, p.States)
 				continue
 			}
-			for _, sb := range p.subs {
-				add(&fields, sb.field, sb.states)
-				if sb.states != stateNever && !slices.Contains(states, sb.field) {
-					states = append(states, sb.field)
-				}
+			for _, sb := range p.Subs {
+				add(sb.Field, sb.States)
 			}
 		}
 	}
@@ -85,29 +89,82 @@ func order() (fields, states []string) {
 }
 
 // check loads out and compares every table it gives back with docs.
-func check(out []byte, docs map[string][]byte) error {
-	t, err := Load(out)
+func check(s *Schema, out []byte, docs map[string][]byte) error {
+	t, err := Load(s, out)
 	if err != nil {
 		return err
 	}
-	for _, s := range specs() {
-		got, err := t.Doc(s.name)
+	for _, ts := range s.Specs {
+		got, err := t.Doc(ts.Name)
 		if err != nil {
 			return err
 		}
-		a, err := decode(docs[s.name])
+		a, err := decode(docs[ts.Name])
 		if err != nil {
-			return fmt.Errorf("blocktable: %s: %w", s.name, err)
+			return fmt.Errorf("%s: %s: %w", s.Name, ts.Name, err)
 		}
+		ts.sortRecords(a)
 		g, err := decode(got)
 		if err != nil {
-			return fmt.Errorf("blocktable: %s: %w", s.name, err)
+			return fmt.Errorf("%s: %s: %w", s.Name, ts.Name, err)
 		}
 		if !reflect.DeepEqual(a, g) {
-			return fmt.Errorf("blocktable: %s does not come back unchanged", s.name)
+			return fmt.Errorf("%s: %s does not come back unchanged", s.Name, ts.Name)
 		}
 	}
 	return nil
+}
+
+// Equal reports whether a dumped table's document and the one [Table.Doc]
+// gives back hold the same values, numbers compared as their text. A
+// records list whose order means nothing (AnyOrder) is compared sorted.
+func (s *Schema) Equal(name string, dumped, got []byte) (bool, error) {
+	ts, ok := s.spec(name)
+	if !ok {
+		return false, fmt.Errorf("%s: no table %q", s.Name, name)
+	}
+	a, err := decode(dumped)
+	if err != nil {
+		return false, err
+	}
+	ts.sortRecords(a)
+	g, err := decode(got)
+	if err != nil {
+		return false, err
+	}
+	return reflect.DeepEqual(a, g), nil
+}
+
+// sortRecords sorts, by name, the lists of the AnyOrder records parts of
+// a decoded document.
+func (ts Spec) sortRecords(doc any) {
+	for _, p := range ts.Parts {
+		if p.Kind != PartRecords || !p.AnyOrder {
+			continue
+		}
+		node := doc
+		if !p.root() {
+			obj, ok := doc.(map[string]any)
+			if !ok {
+				continue
+			}
+			node = obj[p.Key]
+		}
+		l, ok := node.([]any)
+		if !ok {
+			continue
+		}
+		slices.SortStableFunc(l, func(x, y any) int {
+			return strings.Compare(recordID(x, p.ID), recordID(y, p.ID))
+		})
+	}
+}
+
+// recordID returns the name a decoded record holds under id, "" if none.
+func recordID(r any, id string) string {
+	o, _ := r.(map[string]any)
+	s, _ := o[id].(string)
+	return s
 }
 
 // decode decodes JSON keeping numbers as their text.
@@ -133,7 +190,7 @@ func canon(v any) (string, error) {
 	return strings.TrimSuffix(buf.String(), "\n"), nil
 }
 
-// set records a block's value of field.
+// set records an entry's value of field.
 func (b *builder) set(name, field, v string, inStates bool) error {
 	m := b.fields
 	if inStates {
@@ -150,36 +207,39 @@ func (b *builder) set(name, field, v string, inStates bool) error {
 }
 
 // add records one dumped table.
-func (b *builder) add(s tableSpec, raw []byte) error {
+func (b *builder) add(s Spec, raw []byte) error {
 	doc, err := decode(raw)
 	if err != nil {
 		return err
 	}
-	if len(s.parts) == 1 && s.parts[0].root() {
-		return b.addPart(s.parts[0], doc)
+	if s.Source != "" {
+		b.sources[s.Name] = s.Source
+	}
+	if len(s.Parts) == 1 && s.Parts[0].root() {
+		return b.addPart(s.Parts[0], doc)
 	}
 	obj, ok := doc.(map[string]any)
 	if !ok {
 		return fmt.Errorf("document is not an object")
 	}
 	used := map[string]bool{"source": true}
-	for _, p := range s.parts {
-		if p.kind == partEnum {
-			for _, k := range p.keys {
+	for _, p := range s.Parts {
+		if p.Kind == PartEnum {
+			for _, k := range p.Keys {
 				used[k] = true
-				if err := b.addList(p.field, obj[k], quote(k)); err != nil {
+				if err := b.addList(p.Field, obj[k], quote(k)); err != nil {
 					return fmt.Errorf("%s: %w", k, err)
 				}
 			}
 			continue
 		}
-		used[p.key] = true
-		node, ok := obj[p.key]
+		used[p.Key] = true
+		node, ok := obj[p.Key]
 		if !ok {
-			return fmt.Errorf("no key %q", p.key)
+			return fmt.Errorf("no key %q", p.Key)
 		}
 		if err := b.addPart(p, node); err != nil {
-			return fmt.Errorf("%s: %w", p.key, err)
+			return fmt.Errorf("%s: %w", p.Key, err)
 		}
 	}
 	if src, ok := obj["source"]; ok {
@@ -187,7 +247,10 @@ func (b *builder) add(s tableSpec, raw []byte) error {
 		if !ok {
 			return fmt.Errorf("source is not a string")
 		}
-		b.sources[s.name] = text
+		if s.Source != "" {
+			return fmt.Errorf("has a source and the spec gives one")
+		}
+		b.sources[s.Name] = text
 	}
 	for k, v := range obj {
 		if used[k] {
@@ -197,10 +260,10 @@ func (b *builder) add(s tableSpec, raw []byte) error {
 		if err != nil {
 			return err
 		}
-		if b.tables[s.name] == nil {
-			b.tables[s.name] = map[string]string{}
+		if b.tables[s.Name] == nil {
+			b.tables[s.Name] = map[string]string{}
 		}
-		b.tables[s.name][k] = c
+		b.tables[s.Name][k] = c
 	}
 	return nil
 }
@@ -214,7 +277,7 @@ func quote(s string) string {
 	return c
 }
 
-// addList records a list of block names, setting field to v on each. The
+// addList records a list of entry names, setting field to v on each. The
 // list must be sorted with no name twice, as it is rebuilt sorted.
 func (b *builder) addList(field string, node any, v string) error {
 	l, ok := node.([]any)
@@ -225,7 +288,7 @@ func (b *builder) addList(field string, node any, v string) error {
 	for i, e := range l {
 		n, ok := e.(string)
 		if !ok {
-			return fmt.Errorf("entry %d is not a block name", i)
+			return fmt.Errorf("entry %d is not a name", i)
 		}
 		if i > 0 && n <= prev {
 			return fmt.Errorf("list not sorted at %s", n)
@@ -239,32 +302,34 @@ func (b *builder) addList(field string, node any, v string) error {
 }
 
 // addPart records one part of a table.
-func (b *builder) addPart(p part, node any) error {
-	switch p.kind {
-	case partList:
-		return b.addList(p.field, node, "true")
-	case partEnumMap:
+func (b *builder) addPart(p Part, node any) error {
+	switch p.Kind {
+	case PartList:
+		return b.addList(p.Field, node, "true")
+	case PartEnumMap:
 		m, ok := node.(map[string]any)
 		if !ok {
 			return fmt.Errorf("not an object")
 		}
 		for k, l := range m {
-			if err := b.addList(p.field, l, quote(k)); err != nil {
+			if err := b.addList(p.Field, l, quote(k)); err != nil {
 				return fmt.Errorf("%s: %w", k, err)
 			}
 		}
 		return nil
-	case partMap, partSplit:
+	case PartRecords:
+		return b.addRecords(p, node)
+	case PartMap, PartSplit:
 	default:
-		return fmt.Errorf("unknown part kind %d", p.kind)
+		return fmt.Errorf("unknown part kind %d", p.Kind)
 	}
 	m, ok := node.(map[string]any)
 	if !ok {
 		return fmt.Errorf("not an object")
 	}
 	for name, v := range m {
-		if p.kind == partMap {
-			if err := b.setValue(name, p.field, v, p.states); err != nil {
+		if p.Kind == PartMap {
+			if err := b.setValue(name, p.Field, v, p.States, p.Share); err != nil {
 				return err
 			}
 			continue
@@ -273,33 +338,84 @@ func (b *builder) addPart(p part, node any) error {
 		if !ok || len(o) == 0 {
 			return fmt.Errorf("%s: not an object with keys", name)
 		}
-		for k, sv := range o {
-			i := slices.IndexFunc(p.subs, func(s sub) bool { return s.key == k })
-			if i < 0 {
-				return fmt.Errorf("%s: unknown key %q", name, k)
-			}
-			if err := b.setValue(name, p.subs[i].field, sv, p.subs[i].states); err != nil {
-				return err
-			}
+		if err := b.addObject(name, p.Subs, o); err != nil {
+			return err
 		}
 	}
 	return nil
 }
 
-// setValue records a decoded value of a block's field.
-func (b *builder) setValue(name, field string, v any, rule stateRule) error {
+// addObject records the keys of one entry's object as the fields subs
+// name.
+func (b *builder) addObject(name string, subs []Sub, o map[string]any) error {
+	for k, sv := range o {
+		i := slices.IndexFunc(subs, func(s Sub) bool { return s.Key == k })
+		if i < 0 {
+			return fmt.Errorf("%s: unknown key %q", name, k)
+		}
+		if err := b.setValue(name, subs[i].Field, sv, subs[i].States, subs[i].Share); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// addRecords records a list of objects that each name their entry under
+// p.ID. Unless p.AnyOrder the list must be sorted by name, as it is
+// rebuilt sorted; no name may come twice.
+func (b *builder) addRecords(p Part, node any) error {
+	l, ok := node.([]any)
+	if !ok {
+		return fmt.Errorf("not a list")
+	}
+	seen := map[string]bool{}
+	prev := ""
+	for i, r := range l {
+		o, ok := r.(map[string]any)
+		if !ok {
+			return fmt.Errorf("record %d is not an object", i)
+		}
+		name, ok := o[p.ID].(string)
+		if !ok {
+			return fmt.Errorf("record %d has no %q name", i, p.ID)
+		}
+		if seen[name] || !p.AnyOrder && i > 0 && name <= prev {
+			return fmt.Errorf("records not sorted or %s twice", name)
+		}
+		seen[name], prev = true, name
+		rest := make(map[string]any, len(o)-1)
+		for k, v := range o {
+			if k != p.ID {
+				rest[k] = v
+			}
+		}
+		if len(rest) == 0 {
+			return fmt.Errorf("%s: record holds only its name", name)
+		}
+		if err := b.addObject(name, p.Subs, rest); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// setValue records a decoded value of an entry's field.
+func (b *builder) setValue(name, field string, v any, rule StateRule, share bool) error {
 	if v == nil {
 		return fmt.Errorf("%s: %s is null", name, field)
+	}
+	if _, isString := v.(string); isString && share {
+		return fmt.Errorf("%s: %s is a string, which a shared field cannot hold", name, field)
 	}
 	c, err := canon(v)
 	if err != nil {
 		return err
 	}
 	_, array := v.([]any)
-	return b.set(name, field, c, rule == stateAlways || rule == stateIfArray && array)
+	return b.set(name, field, c, rule == StateAlways || rule == StateIfArray && array)
 }
 
-// names returns every block name the tables hold, sorted.
+// names returns every entry name the tables hold, sorted.
 func (b *builder) names() []string {
 	seen := map[string]bool{}
 	for n := range b.fields {
@@ -317,7 +433,7 @@ func (b *builder) names() []string {
 }
 
 // defaults picks each field's default: its most common value, when more
-// blocks have it than have no value at all. Blocks whose value is under
+// entries have it than have no value at all. Entries whose value is under
 // "states" are not counted.
 func (b *builder) defaults(names []string) map[string]string {
 	out := map[string]string{}
@@ -347,7 +463,7 @@ func (b *builder) defaults(names []string) map[string]string {
 	return out
 }
 
-// residual returns a block's fields that differ from the defaults: its
+// residual returns an entry's fields that differ from the defaults: its
 // value, or null where a field with a default has none.
 func (b *builder) residual(name string, defaults map[string]string) map[string]string {
 	out := map[string]string{}
@@ -368,12 +484,12 @@ func (b *builder) residual(name string, defaults map[string]string) map[string]s
 	return out
 }
 
-// profileKey is the text of a block's profile fields, "" if it has fewer
+// profileKey is the text of an entry's profile fields, "" if it has fewer
 // than profileMinFields.
-func profileKey(res map[string]string) string {
+func (b *builder) profileKey(res map[string]string) string {
 	var sb strings.Builder
 	n := 0
-	for _, f := range profileFields {
+	for _, f := range b.schema.ProfileFields {
 		if v, ok := res[f]; ok {
 			sb.WriteString(f + "=" + v + ";")
 			n++
@@ -385,13 +501,13 @@ func profileKey(res map[string]string) string {
 	return sb.String()
 }
 
-// profiles groups blocks with the same profile fields: every set shared
-// by two or more blocks becomes a profile named after its shortest block
-// name. It returns each block's profile name and the profiles.
-func profiles(names []string, res map[string]map[string]string) (map[string]string, map[string]map[string]string) {
+// profiles groups entries with the same profile fields: every set shared
+// by two or more entries becomes a profile named after its shortest entry
+// name. It returns each entry's profile name and the profiles.
+func (b *builder) profiles(names []string, res map[string]map[string]string) (map[string]string, map[string]map[string]string) {
 	users := map[string][]string{}
 	for _, n := range names {
-		if k := profileKey(res[n]); k != "" {
+		if k := b.profileKey(res[n]); k != "" {
 			users[k] = append(users[k], n)
 		}
 	}
@@ -404,7 +520,7 @@ func profiles(names []string, res map[string]map[string]string) (map[string]stri
 		first := shortest(us)
 		p := strings.TrimPrefix(first, "minecraft:")
 		fields := map[string]string{}
-		for _, f := range profileFields {
+		for _, f := range b.schema.ProfileFields {
 			if v, ok := res[first][f]; ok {
 				fields[f] = v
 			}
@@ -417,27 +533,40 @@ func profiles(names []string, res map[string]map[string]string) (map[string]stri
 	return of, out
 }
 
-// shared finds the per-state values two or more blocks have: by field,
-// the values by name (the shortest block name that has it), and the name
-// of each value.
-func (b *builder) shared(names []string) (map[string]map[string]string, map[string]map[string]string) {
+// shared finds the per-state values, and the values of shared fields
+// (those of res, after defaults), two or more entries have and that are
+// longer than a reference to them: by field, the values by name (the
+// shortest entry name that has it), and the name of each value.
+func (b *builder) shared(names []string, res map[string]map[string]string) (map[string]map[string]string, map[string]map[string]string) {
 	users := map[string]map[string][]string{}
+	note := func(n, f, v string) {
+		if users[f] == nil {
+			users[f] = map[string][]string{}
+		}
+		users[f][v] = append(users[f][v], n)
+	}
 	for _, n := range names {
 		for f, v := range b.states[n] {
-			if users[f] == nil {
-				users[f] = map[string][]string{}
+			note(n, f, v)
+		}
+		for _, f := range b.share {
+			if v, ok := res[n][f]; ok && v != string(null) {
+				note(n, f, v)
 			}
-			users[f][v] = append(users[f][v], n)
 		}
 	}
 	out := map[string]map[string]string{}
 	ref := map[string]map[string]string{}
 	for f, byValue := range users {
+		inStates := slices.Contains(b.stateOrder, f)
 		for v, us := range byValue {
 			if len(us) < 2 {
 				continue
 			}
 			name := strings.TrimPrefix(shortest(us), "minecraft:")
+			if !inStates && len(v) <= len(quote(name)) {
+				continue
+			}
 			if out[f] == nil {
 				out[f], ref[f] = map[string]string{}, map[string]string{}
 			}
@@ -457,8 +586,8 @@ func shortest(names []string) string {
 	})
 }
 
-// write writes blocks.json: one line per source, table, default, profile
-// and block.
+// write writes the merged file: one line per source, table, default,
+// profile and entry.
 func (b *builder) write() []byte {
 	names := b.names()
 	defs := b.defaults(names)
@@ -466,8 +595,9 @@ func (b *builder) write() []byte {
 	for _, n := range names {
 		res[n] = b.residual(n, defs)
 	}
-	of, profs := profiles(names, res)
-	shared, ref := b.shared(names)
+	of, profs := b.profiles(names, res)
+	shared, ref := b.shared(names, res)
+	pf := b.schema.ProfileFields
 
 	var w bytes.Buffer
 	w.WriteString("{\n")
@@ -485,15 +615,14 @@ func (b *builder) write() []byte {
 		}
 		w.WriteString("\n")
 	}
-	tableNames := Tables()
-	section("sources", false, sortedIn(tableNames, b.sources), func(k string) string { return quote(b.sources[k]) })
-	section("tables", false, sortedIn(tableNames, b.tables), func(k string) string {
+	tableNames := b.schema.Tables()
+	section(keySources, false, sortedIn(tableNames, b.sources), func(k string) string { return quote(b.sources[k]) })
+	section(keyTables, false, sortedIn(tableNames, b.tables), func(k string) string {
 		return object(sortedKeys(b.tables[k]), b.tables[k])
 	})
-	section("defaults", false, sortedIn(b.fieldOrder, defs), func(k string) string { return defs[k] })
-	pnames := sortedKeys(profs)
-	section("profiles", false, pnames, func(k string) string { return object(profileFields, profs[k]) })
-	section("shared", false, sortedIn(b.stateOrder, shared), func(f string) string {
+	section(keyDefaults, false, sortedIn(b.fieldOrder, defs), func(k string) string { return defs[k] })
+	section(keyProfiles, false, sortedKeys(profs), func(k string) string { return object(pf, profs[k]) })
+	section(keyShared, false, sortedIn(append(slices.Clone(b.stateOrder), b.share...), shared), func(f string) string {
 		var sb strings.Builder
 		sb.WriteString("{")
 		for i, name := range sortedKeys(shared[f]) {
@@ -505,7 +634,7 @@ func (b *builder) write() []byte {
 		sb.WriteString("\n  }")
 		return sb.String()
 	})
-	section("blocks", true, names, func(n string) string {
+	section(b.schema.Entries, true, names, func(n string) string {
 		e := map[string]string{}
 		keys := []string{}
 		if p, ok := of[n]; ok {
@@ -517,8 +646,11 @@ func (b *builder) write() []byte {
 			if !ok {
 				continue
 			}
-			if p, ok := of[n]; ok && slices.Contains(profileFields, f) && profs[p][f] == v {
+			if p, ok := of[n]; ok && slices.Contains(pf, f) && profs[p][f] == v {
 				continue
+			}
+			if r, ok := ref[f][v]; ok && slices.Contains(b.share, f) {
+				v = quote(r)
 			}
 			keys = append(keys, f)
 			e[f] = v

@@ -16,76 +16,7 @@
 // read it without the rest of helix-data's dependencies.
 package blocktable
 
-// partKind is how one part of a table's document maps onto block fields.
-type partKind uint8
-
-const (
-	// partMap is an object keyed by block name whose value is one field.
-	partMap partKind = iota
-	// partSplit is an object keyed by block name whose value is an object;
-	// each of its keys is a field of its own (subs).
-	partSplit
-	// partList is a list of block names; each listed block has the field
-	// set to true.
-	partList
-	// partEnum is one list of block names under each of keys; a listed
-	// block has the field set to the key it is listed under.
-	partEnum
-	// partEnumMap is an object of block name lists keyed by value; a listed
-	// block has the field set to that key.
-	partEnumMap
-)
-
-// stateRule says where a split part's value goes in a block's entry.
-type stateRule uint8
-
-const (
-	// stateNever keeps the value among the block's fields.
-	stateNever stateRule = iota
-	// stateAlways puts the value under the block's "states": it is a list
-	// of per-state values.
-	stateAlways
-	// stateIfArray puts the value under "states" when it is an array (one
-	// value per state in block_states.nbt order), else among the fields.
-	stateIfArray
-)
-
-// sub is one key of a split part's per-block object.
-type sub struct {
-	// key is the key in the table's per-block object.
-	key string
-	// field is the field name in blocks.json.
-	field string
-	// states says whether the value goes under "states".
-	states stateRule
-}
-
-// part is one key of a table's document that holds per-block values.
-type part struct {
-	// key is the key in the table's document, or "" when the document
-	// itself is the object or list.
-	key string
-	// kind is how the part maps onto fields.
-	kind partKind
-	// field is the field the part sets (every kind but partSplit).
-	field string
-	// subs are the keys of a partSplit's per-block objects.
-	subs []sub
-	// keys are a partEnum's list keys, in the document's order.
-	keys []string
-	// states says whether a partMap's value goes under "states".
-	states stateRule
-}
-
-// tableSpec is one dumped table: its name (the file it was dumped to,
-// without ".json") and the parts of it that hold per-block values. Any
-// other key of the document but "source" is kept as it is under "tables".
-type tableSpec struct {
-	// name is the table's name.
-	name string
-	// parts are the document's per-block parts.
-	parts []part
-}
+import "github.com/helix-bedrock/helix-data/internal/tablefile"
 
 // profileFields are the fields shared profiles group: the block property
 // fields BDS keeps on every block (light, fire, explosion resistance,
@@ -95,92 +26,100 @@ var profileFields = []string{
 	"explosion_resistance", "friction", "destroy_time", "lava_flammable",
 }
 
+// schema is blocks.json's layout.
+var schema = &tablefile.Schema{
+	Name:          "blocktable",
+	Entries:       "blocks",
+	Specs:         specs(),
+	ProfileFields: profileFields,
+}
+
 // specs are the tables blocks.json holds, in the order their fields are
 // written.
-func specs() []tableSpec {
-	props := make([]sub, len(profileFields))
+func specs() []tablefile.Spec {
+	props := make([]tablefile.Sub, len(profileFields))
 	for i, f := range profileFields {
-		props[i] = sub{key: f, field: f, states: stateIfArray}
+		props[i] = tablefile.Sub{Key: f, Field: f, States: tablefile.StateIfArray}
 	}
-	return []tableSpec{
-		{name: "block_defaults", parts: []part{{kind: partMap, field: "default"}}},
-		{name: "block_materials", parts: []part{{key: "blocks", kind: partMap, field: "material"}}},
-		{name: "block_properties", parts: []part{{key: "blocks", kind: partSplit, subs: props}}},
-		{name: "block_types", parts: []part{{key: "translucency", kind: partMap, field: "translucency"}}},
-		{name: "block_type_flags", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "properties", field: "type_properties"},
-			{key: "material_flags", field: "material_flags"},
+	return []tablefile.Spec{
+		{Name: "block_defaults", Parts: []tablefile.Part{{Kind: tablefile.PartMap, Field: "default"}}},
+		{Name: "block_materials", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartMap, Field: "material"}}},
+		{Name: "block_properties", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: props}}},
+		{Name: "block_types", Parts: []tablefile.Part{{Key: "translucency", Kind: tablefile.PartMap, Field: "translucency"}}},
+		{Name: "block_type_flags", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "properties", Field: "type_properties"},
+			{Key: "material_flags", Field: "material_flags"},
 		}}}},
-		{name: "block_solid", parts: []part{{key: "solid", kind: partList, field: "solid"}}},
-		{name: "suffocating", parts: []part{{key: "suffocating", kind: partList, field: "suffocating"}}},
-		{name: "climbable", parts: []part{{key: "climbable", kind: partList, field: "climbable"}}},
-		{name: "block_push", parts: []part{
-			{key: "solid", kind: partList, field: "push_solid"},
-			{key: "stairs", kind: partList, field: "push_stairs"},
+		{Name: "block_solid", Parts: []tablefile.Part{{Key: "solid", Kind: tablefile.PartList, Field: "solid"}}},
+		{Name: "suffocating", Parts: []tablefile.Part{{Key: "suffocating", Kind: tablefile.PartList, Field: "suffocating"}}},
+		{Name: "climbable", Parts: []tablefile.Part{{Key: "climbable", Kind: tablefile.PartList, Field: "climbable"}}},
+		{Name: "block_push", Parts: []tablefile.Part{
+			{Key: "solid", Kind: tablefile.PartList, Field: "push_solid"},
+			{Key: "stairs", Kind: tablefile.PartList, Field: "push_stairs"},
 		}},
-		{name: "block_path_rules", parts: []part{{key: "rules", kind: partMap, field: "path_rule"}}},
-		{name: "precipitation", parts: []part{{kind: partEnum, field: "precipitation",
-			keys: []string{"none", "obstruct_rain", "snowlogging"}}}},
-		{name: "liquids", parts: []part{
-			{key: "reaction", kind: partEnumMap, field: "liquid_reaction"},
-			{key: "can_contain", kind: partList, field: "liquid_holder"},
-			{key: "solid", kind: partList, field: "liquid_solid"},
-			{key: "flow_by_shape", kind: partList, field: "liquid_flow_by_shape"},
-			{key: "lava_blocking", kind: partList, field: "lava_blocking"},
+		{Name: "block_path_rules", Parts: []tablefile.Part{{Key: "rules", Kind: tablefile.PartMap, Field: "path_rule"}}},
+		{Name: "precipitation", Parts: []tablefile.Part{{Kind: tablefile.PartEnum, Field: "precipitation",
+			Keys: []string{"none", "obstruct_rain", "snowlogging"}}}},
+		{Name: "liquids", Parts: []tablefile.Part{
+			{Key: "reaction", Kind: tablefile.PartEnumMap, Field: "liquid_reaction"},
+			{Key: "can_contain", Kind: tablefile.PartList, Field: "liquid_holder"},
+			{Key: "solid", Kind: tablefile.PartList, Field: "liquid_solid"},
+			{Key: "flow_by_shape", Kind: tablefile.PartList, Field: "liquid_flow_by_shape"},
+			{Key: "lava_blocking", Kind: tablefile.PartList, Field: "lava_blocking"},
 		}},
-		{name: "liquid_holders", parts: []part{{kind: partList, field: "liquid_holder"}}},
-		{name: "piston_move", parts: []part{{kind: partEnum, field: "piston",
-			keys: []string{"immovable", "breaks", "no_pull", "sticky"}}}},
-		{name: "support", parts: []part{
-			{key: "rules", kind: partMap, field: "support"},
-			{key: "hang_from", kind: partList, field: "lantern_hang_from"},
-			{key: "solid", kind: partList, field: "ladder_solid"},
+		{Name: "liquid_holders", Parts: []tablefile.Part{{Kind: tablefile.PartList, Field: "liquid_holder"}}},
+		{Name: "piston_move", Parts: []tablefile.Part{{Kind: tablefile.PartEnum, Field: "piston",
+			Keys: []string{"immovable", "breaks", "no_pull", "sticky"}}}},
+		{Name: "support", Parts: []tablefile.Part{
+			{Key: "rules", Kind: tablefile.PartMap, Field: "support"},
+			{Key: "hang_from", Kind: tablefile.PartList, Field: "lantern_hang_from"},
+			{Key: "solid", Kind: tablefile.PartList, Field: "ladder_solid"},
 		}},
-		{name: "grass_cover", parts: []part{
-			{key: "smother", kind: partList, field: "grass_smother"},
-			{key: "dark_dies", kind: partList, field: "grass_dark_dies"},
-			{key: "stairs", kind: partList, field: "grass_stairs"},
-			{key: "slabs", kind: partList, field: "grass_slabs"},
+		{Name: "grass_cover", Parts: []tablefile.Part{
+			{Key: "smother", Kind: tablefile.PartList, Field: "grass_smother"},
+			{Key: "dark_dies", Kind: tablefile.PartList, Field: "grass_dark_dies"},
+			{Key: "stairs", Kind: tablefile.PartList, Field: "grass_stairs"},
+			{Key: "slabs", Kind: tablefile.PartList, Field: "grass_slabs"},
 		}},
-		{name: "note_instruments", parts: []part{
-			{key: "above", kind: partMap, field: "note_above"},
-			{key: "below", kind: partMap, field: "note_below"},
+		{Name: "note_instruments", Parts: []tablefile.Part{
+			{Key: "above", Kind: tablefile.PartMap, Field: "note_above"},
+			{Key: "below", Kind: tablefile.PartMap, Field: "note_below"},
 		}},
-		{name: "redstone_conductivity", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "power", field: "redstone"},
-			{key: "state", field: "redstone_state"},
-			{key: "values", field: "redstone_values"},
+		{Name: "redstone_conductivity", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "power", Field: "redstone"},
+			{Key: "state", Field: "redstone_state"},
+			{Key: "values", Field: "redstone_values"},
 		}}}},
-		{name: "map_colors", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "colour", field: "map_colour"},
-			{key: "tint", field: "map_tint"},
-			{key: "top", field: "map_top"},
-			{key: "side", field: "map_side"},
-			{key: "bed", field: "map_bed"},
+		{Name: "map_colors", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "colour", Field: "map_colour"},
+			{Key: "tint", Field: "map_tint"},
+			{Key: "top", Field: "map_top"},
+			{Key: "side", Field: "map_side"},
+			{Key: "bed", Field: "map_bed"},
 		}}}},
-		{name: "placement", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "rule", field: "place_rule"},
-			{key: "traits", field: "place_traits"},
+		{Name: "placement", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "rule", Field: "place_rule"},
+			{Key: "traits", Field: "place_traits"},
 		}}}},
-		{name: "block_drops", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "xp", field: "xp"},
-			{key: "drops", field: "drops"},
+		{Name: "block_drops", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "xp", Field: "xp"},
+			{Key: "drops", Field: "drops"},
 		}}}},
-		{name: "chest_obstruction", parts: []part{
-			{key: "blocks", kind: partList, field: "chest_obstruction"},
-			{key: "states", kind: partMap, field: "chest_obstruction", states: stateAlways},
+		{Name: "chest_obstruction", Parts: []tablefile.Part{
+			{Key: "blocks", Kind: tablefile.PartList, Field: "chest_obstruction"},
+			{Key: "states", Kind: tablefile.PartMap, Field: "chest_obstruction", States: tablefile.StateAlways},
 		}},
-		{name: "collision", parts: []part{
-			{key: "blocks", kind: partSplit, subs: []sub{
-				{key: "boxes", field: "collision"},
-				{key: "states", field: "collision", states: stateAlways},
+		{Name: "collision", Parts: []tablefile.Part{
+			{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+				{Key: "boxes", Field: "collision"},
+				{Key: "states", Field: "collision", States: tablefile.StateAlways},
 			}},
-			{key: "computed", kind: partMap, field: "collision_computed"},
+			{Key: "computed", Kind: tablefile.PartMap, Field: "collision_computed"},
 		}},
-		{name: "connections", parts: []part{{key: "blocks", kind: partSplit, subs: []sub{
-			{key: "faces", field: "connect_faces"},
-			{key: "groups", field: "connect_groups"},
-			{key: "states", field: "connections", states: stateAlways},
+		{Name: "connections", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
+			{Key: "faces", Field: "connect_faces"},
+			{Key: "groups", Field: "connect_groups"},
+			{Key: "states", Field: "connections", States: tablefile.StateAlways},
 		}}}},
 	}
 }

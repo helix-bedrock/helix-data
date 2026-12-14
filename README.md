@@ -45,11 +45,15 @@ fsys := data.Files() // every generated file of the current version
 |---|---|
 | [`data`](data) | Embeds the generated files and reads them (`data.Files()`) |
 | [`blockstate`](blockstate) | Reads the block states BDS saved for the dump; network hashes |
-| [`item`](item) | Reads the item types the dump printed; `items.json` |
+| [`item`](item) | Reads the item types the dump printed (the item list in `items.json`) |
+| [`blocktable`](blocktable) | Reads and writes `blocks.json`, every per-block BDS table in one file |
+| [`itemtable`](itemtable) | Reads and writes `items.json`, every per-item BDS table in one file |
 | [`pack`](pack) | Stacks BDS's vanilla behaviour packs the way BDS does |
 | [`brarchive`](brarchive) | Reads the `.brarchive` files BDS packs folders into |
 | [`mcb`](mcb) | Reads the binary form some item definitions take |
-| [`cmd/blockstates`](cmd/blockstates) | Writes `block_states.nbt` and `items.json` from the dump |
+| [`cmd/blockstates`](cmd/blockstates) | Writes `block_states.nbt`, `block_defaults.json` and the item list from the dump |
+| [`cmd/blocktable`](cmd/blocktable) | Merges the dumped block tables into `blocks.json`, or splits it back out |
+| [`cmd/itemtable`](cmd/itemtable) | Merges the dumped item tables into `items.json`, or splits it back out |
 | [`cmd/entities`](cmd/entities) | Writes entities, their loot, spawn rules and item definitions |
 | [`cmd/vanilla`](cmd/vanilla) | Writes the stacked vanilla behaviour pack files |
 | [`cmd/joinpackets`](cmd/joinpackets) | Writes the registry packets of a captured BDS join |
@@ -69,17 +73,21 @@ fsys := data.Files() // every generated file of the current version
    `stop` so the world is written to disk.
 6. Convert it:
    ```bash
-   go run ./cmd/blockstates convert -world <bds>/worlds/helixdump -out data/files
+   go run ./cmd/blockstates convert -world <bds>/worlds/helixdump -out data/files -tables <block tables folder>
+   go run ./cmd/blocktable -in <block tables folder> -out data/files/blocks.json
    ```
 7. For items, save the BDS console output while the dump runs (for example
    `bedrock_server > out.log`) and convert it:
    ```bash
-   go run ./cmd/blockstates items -log out.log -out data/files
+   go run ./cmd/itemtable -split <item tables folder>   # the current item tables, as files
+   go run ./cmd/blockstates items -log out.log -out <item tables folder>
    ```
-8. Entities, their loot tables and spawn rules need no dump: they are read straight from
-   the BDS folder.
+8. Entities, their loot tables, spawn rules and data-driven item definitions need no dump:
+   they are read straight from the BDS folder. The item definitions go to the item tables
+   folder; merge that folder into `items.json` once every item table in it is current:
    ```bash
-   go run ./cmd/entities -bds <bds folder> -out data/files
+   go run ./cmd/entities -bds <bds folder> -out data/files -tables <item tables folder>
+   go run ./cmd/itemtable -in <item tables folder> -out data/files/items.json
    ```
 9. The vanilla behaviour pack files (biomes, features, feature rules, all
    loot tables, recipes, spawn groups, structures, trading and jigsaw
@@ -95,7 +103,8 @@ fsys := data.Files() // every generated file of the current version
    pack, so a reader puts these files over `vanilla/`.
    Go code reads them, and the BDS tables in `data/files/bds/`, through
    `data.Files()`; the per-block tables in `data/files/blocks.json` through
-   the `blocktable` package (and the `data` package's functions).
+   the `blocktable` package, and the per-item tables in `data/files/items.json`
+   through the `itemtable` package (and the `data` package's functions).
 
 ### How the block dump works
 

@@ -11,6 +11,7 @@ import (
 	"github.com/helix-bedrock/helix-data/blockstate"
 	files "github.com/helix-bedrock/helix-data/data/files"
 	"github.com/helix-bedrock/helix-data/item"
+	"github.com/helix-bedrock/helix-data/itemtable"
 )
 
 // Version is the Minecraft version the data is from.
@@ -29,21 +30,15 @@ func BlockStates() ([]blockstate.VersionedState, error) {
 	return states, nil
 }
 
-//go:embed files/items.json
-var items []byte
-
 // Items returns every item type of [Version] with its stack size, as BDS
 // reports it, sorted by name. Each call decodes a fresh copy.
 func Items() ([]item.Item, error) {
-	list, err := item.ReadJSON(bytes.NewReader(items))
-	if err != nil {
+	var list []item.Item
+	if err := itemtable.Decode("items", &list); err != nil {
 		return nil, fmt.Errorf("data: items: %w", err)
 	}
 	return list, nil
 }
-
-//go:embed files/item_definitions.json
-var itemDefinitions []byte
 
 // ItemDefinitions returns every data-driven vanilla item definition of [Version], keyed
 // by identifier such as "minecraft:bundle". Each value is the definition file BDS uses
@@ -52,7 +47,7 @@ var itemDefinitions []byte
 // them. Items BDS defines in code are not here. Each call decodes a fresh copy.
 func ItemDefinitions() (map[string]json.RawMessage, error) {
 	var m map[string]json.RawMessage
-	if err := json.Unmarshal(itemDefinitions, &m); err != nil {
+	if err := itemtable.Decode("item_definitions", &m); err != nil {
 		return nil, fmt.Errorf("data: item definitions: %w", err)
 	}
 	return m, nil

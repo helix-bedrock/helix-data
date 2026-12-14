@@ -12,7 +12,7 @@ import (
 	"io/fs"
 )
 
-//go:embed vanilla experiments bds spawn_rules.json blocks.json
+//go:embed vanilla experiments bds spawn_rules.json blocks.json items.json
 var tree embed.FS
 
 // FS is the read-only file tree: "vanilla/..." holds the vanilla behaviour
@@ -22,7 +22,8 @@ var tree embed.FS
 // its own (such as "y_2026_drop_4"; a world with the experiment on reads
 // them over vanilla/), "bds/..." the tables extracted from BDS's code,
 // blocks.json every per-block table extracted from BDS (read it through
-// the blocktable package), and spawn_rules.json every entity's spawn rules
+// the blocktable package), items.json every per-item table (read it
+// through the itemtable package), and spawn_rules.json every entity's spawn rules
 // file keyed by identifier.
 // Files whose name starts with "_" or "." (such as _provenance.tsv) are not
 // embedded.
