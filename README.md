@@ -25,7 +25,7 @@ for the newest Minecraft version, in one place, so the engine and the libraries 
 ## How it is checked
 
 Every file comes from BDS itself: block states and items from a dump the server makes of itself,
-the behaviour pack files stacked the way BDS stacks them, and the `bds/` tables read out of the
+the behaviour pack files stacked the way BDS stacks them, and the tables read out of the
 running server. Nothing is written by hand. What `data/files/` holds now, file by file:
 [STATUS.md](STATUS.md).
 
@@ -48,13 +48,18 @@ fsys := data.Files() // every generated file of the current version
 | [`item`](item) | Reads the item types the dump printed (the item list in `items.json`) |
 | [`blocktable`](blocktable) | Reads and writes `blocks.json`, every per-block BDS table in one file |
 | [`itemtable`](itemtable) | Reads and writes `items.json`, every per-item BDS table in one file |
+| [`entitytable`](entitytable) | Reads and writes `entities.json`: entity definitions, spawn rules and entity loot tables |
+| [`jigsawtable`](jigsawtable) | Reads and writes `jigsaw.json`: the village, ancient city, bastion and trial chamber jigsaw tables |
+| [`worldgentable`](worldgentable) | Reads and writes `worldgen.json`: biome IDs and the feature rule order |
 | [`pack`](pack) | Stacks BDS's vanilla behaviour packs the way BDS does |
 | [`brarchive`](brarchive) | Reads the `.brarchive` files BDS packs folders into |
 | [`mcb`](mcb) | Reads the binary form some item definitions take |
 | [`cmd/blockstates`](cmd/blockstates) | Writes `block_states.nbt`, `block_defaults.json` and the item list from the dump |
 | [`cmd/blocktable`](cmd/blocktable) | Merges the dumped block tables into `blocks.json`, or splits it back out |
 | [`cmd/itemtable`](cmd/itemtable) | Merges the dumped item tables into `items.json`, or splits it back out |
-| [`cmd/entities`](cmd/entities) | Writes entities, their loot, spawn rules and item definitions |
+| [`cmd/jigsawtable`](cmd/jigsawtable) | Merges the dumped jigsaw tables into `jigsaw.json`, or splits it back out |
+| [`cmd/worldgentable`](cmd/worldgentable) | Merges the dumped world generation tables into `worldgen.json`, or splits it back out |
+| [`cmd/entities`](cmd/entities) | Writes `entities.json` (entities, their loot, spawn rules) and the item definitions |
 | [`cmd/vanilla`](cmd/vanilla) | Writes the stacked vanilla behaviour pack files |
 | [`cmd/joinpackets`](cmd/joinpackets) | Writes the registry packets of a captured BDS join |
 | [`bds-dump`](bds-dump) | The BDS behaviour pack that dumps block states and items |
@@ -101,10 +106,27 @@ fsys := data.Files() // every generated file of the current version
    experimental pack (`experimental_y_2026_drop_4` becomes `y_2026_drop_4`)
    on their own. BDS loads an enabled experiment's pack above every vanilla
    pack, so a reader puts these files over `vanilla/`.
-   Go code reads them, and the BDS tables in `data/files/bds/`, through
-   `data.Files()`; the per-block tables in `data/files/blocks.json` through
-   the `blocktable` package, and the per-item tables in `data/files/items.json`
-   through the `itemtable` package (and the `data` package's functions).
+   Go code reads them, and the command list and join packets in
+   `data/files/bds/`, through `data.Files()`; the per-block tables in
+   `data/files/blocks.json` through the `blocktable` package, the per-item
+   tables in `data/files/items.json` through `itemtable`, entities, spawn
+   rules and entity loot in `data/files/entities.json` through `entitytable`,
+   the jigsaw tables in `data/files/jigsaw.json` through `jigsawtable` and
+   the biome IDs and feature rule order in `data/files/worldgen.json` through
+   `worldgentable` (and the `data` package's functions).
+10. The jigsaw and world generation tables are read out of the running
+   server with the workspace's dump scripts, one file per table
+   (`villages.json`, `ancient_city.json`, `bastion.json`,
+   `trial_chambers.json`; `biome_ids.json`, `feature_rule_order.json`).
+   Split the current file into a folder, replace the tables read again and
+   merge it back; the merge refuses unless every table comes back with the
+   same values:
+   ```bash
+   go run ./cmd/jigsawtable -split <jigsaw tables folder>
+   go run ./cmd/jigsawtable -in <jigsaw tables folder> -out data/files/jigsaw.json
+   go run ./cmd/worldgentable -split <worldgen tables folder>
+   go run ./cmd/worldgentable -in <worldgen tables folder> -out data/files/worldgen.json
+   ```
 
 ### How the block dump works
 

@@ -24,7 +24,8 @@ The `data` package serves `data/files/` (only the newest version is kept). Read 
 Still from BDS 1.26.60.6 (or older; each file's `source` says which) until read again from
 1.26.70.3: the registry packets in `bds/packets/` (items with network
 IDs, creative inventory, crafting, biomes, entity identifiers, block definitions, voxel shapes,
-jigsaw data), every other `bds/` table and every other table in `blocks.json`. New 1.26.70 blocks
+jigsaw data), the tables in `jigsaw.json` and `worldgen.json` and every other table in
+`blocks.json` (each table's `source` says which). New 1.26.70 blocks
 and items are missing from those.
 
 ## BDS tables
@@ -52,6 +53,9 @@ provenance is under `sources`.
 | File | What it holds |
 |---|---|
 | `blocks.json` | The per-block tables above, one entry per block: a default for each field, shared profiles of the block property fields, and per block only what differs |
-| `bds/biome_ids.json` | Every vanilla biome's numeric ID as BDS registers it |
+| `entities.json` | Every vanilla entity definition with its spawn rules file, one entry per entity, and every loot table an entity names (loot_tables/entities and loot_tables/gameplay) by path, each pack file kept as it is (package `entitytable`, written by `cmd/entities`) |
+| `jigsaw.json` | The jigsaw tables BDS registers for villages, ancient cities, bastions and trial chambers, one section per structure: pools, elements, block rules and sets, processors (package `jigsawtable`, merged by `cmd/jigsawtable`) |
+| `worldgen.json` | Every vanilla biome's numeric ID as BDS registers it (`biome_ids`) and the order feature rules run in within a pass (`feature_rule_order`) (package `worldgentable`, merged by `cmd/worldgentable`) |
+| `bds/commands.json` | The command list BDS sends |
 | `items.json` | The per-item tables above, one entry per item or block: a default for each field, shared lists and objects, and per entry only what differs |
 | `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |

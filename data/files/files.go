@@ -12,7 +12,7 @@ import (
 	"io/fs"
 )
 
-//go:embed vanilla experiments bds spawn_rules.json blocks.json items.json
+//go:embed vanilla experiments bds blocks.json items.json entities.json jigsaw.json worldgen.json
 var tree embed.FS
 
 // FS is the read-only file tree: "vanilla/..." holds the vanilla behaviour
@@ -20,11 +20,14 @@ var tree embed.FS
 // spawn_groups, structures, trading, worldgen) as BDS stacks them,
 // "experiments/<name>/..." the same folders of each experimental pack on
 // its own (such as "y_2026_drop_4"; a world with the experiment on reads
-// them over vanilla/), "bds/..." the tables extracted from BDS's code,
-// blocks.json every per-block table extracted from BDS (read it through
-// the blocktable package), items.json every per-item table (read it
-// through the itemtable package), and spawn_rules.json every entity's spawn rules
-// file keyed by identifier.
+// them over vanilla/), "bds/..." the command list and the join packets
+// read out of BDS, and one file per group of tables extracted from BDS:
+// blocks.json every per-block table (read it through the blocktable
+// package), items.json every per-item table (itemtable), entities.json
+// every entity definition, entity loot table and spawn rules file
+// (entitytable), jigsaw.json the jigsaw tables of villages, ancient cities,
+// bastions and trial chambers (jigsawtable), and worldgen.json the biome IDs
+// and feature rule order (worldgentable).
 // Files whose name starts with "_" or "." (such as _provenance.tsv) are not
 // embedded.
 type FS struct{}

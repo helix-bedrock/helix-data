@@ -78,7 +78,7 @@ func TestSpawnRules(t *testing.T) {
 
 func TestFiles(t *testing.T) {
 	f := Files()
-	for _, p := range []string{"vanilla/biomes/plains.biome.json", "vanilla/trading/librarian_trades.json", "bds/villages.json"} {
+	for _, p := range []string{"vanilla/biomes/plains.biome.json", "vanilla/trading/librarian_trades.json", "jigsaw.json", "worldgen.json", "entities.json"} {
 		b, err := f.ReadFile(p)
 		if err != nil || len(b) == 0 {
 			t.Errorf("%s: %d bytes, %v", p, len(b), err)
@@ -99,16 +99,6 @@ func TestFiles(t *testing.T) {
 	}
 	if _, err := f.Open("../vanilla.go"); err == nil {
 		t.Error("opened a path outside the tree")
-	}
-}
-
-func TestFilesSpawnRules(t *testing.T) {
-	b, err := fs.ReadFile(Files(), "spawn_rules.json")
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(b) == 0 {
-		t.Fatal("empty spawn_rules.json")
 	}
 }
 

@@ -1,6 +1,6 @@
-// Package tablecmd is the command line cmd/blocktable and cmd/itemtable
-// share: merge a folder of dumped tables into one file, or split the
-// embedded file back into its tables.
+// Package tablecmd is the command line cmd/blocktable, cmd/itemtable,
+// cmd/jigsawtable and cmd/worldgentable share: merge a folder of dumped
+// tables into one file, or split the embedded file back into its tables.
 package tablecmd
 
 import (

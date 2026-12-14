@@ -1,8 +1,10 @@
-// Command entities writes entities.json, entity_loot.json (entity and gameplay loot)
-// and spawn_rules.json from a BDS install, and item_definitions.json to the folder of
-// dumped item tables that cmd/itemtable merges into items.json: every vanilla entity
-// definition, entity loot table, spawn rule and data-driven item definition, with the
-// vanilla behaviour packs layered the way BDS layers them.
+// Command entities writes data/files/entities.json from a BDS install, and
+// item_definitions.json to the folder of dumped item tables that cmd/itemtable
+// merges into items.json: every vanilla entity definition, entity loot table
+// (entity and gameplay loot), spawn rule and data-driven item definition, with
+// the vanilla behaviour packs layered the way BDS layers them. entities.json is
+// written through entitytable.Build, which refuses unless every table comes
+// back with the same values.
 //
 //	go run ./cmd/entities -bds <bds folder> -out data/files -tables <dumped item tables folder>
 package main
@@ -20,6 +22,7 @@ import (
 	"strings"
 
 	"github.com/helix-bedrock/helix-data/brarchive"
+	"github.com/helix-bedrock/helix-data/entitytable"
 	"github.com/helix-bedrock/helix-data/mcb"
 	"github.com/helix-bedrock/helix-data/pack"
 )
@@ -39,8 +42,8 @@ func main() {
 	}
 }
 
-// run stacks the vanilla behaviour packs of the BDS install at bds and writes the
-// entity, loot and spawn rule files to out and item_definitions.json to tables.
+// run stacks the vanilla behaviour packs of the BDS install at bds and writes
+// entities.json to out and item_definitions.json to tables.
 func run(bds, out, tables string) error {
 	packs, err := pack.Vanilla(filepath.Join(bds, "behavior_packs"))
 	if err != nil {
@@ -62,14 +65,24 @@ func run(bds, out, tables string) error {
 			return err
 		}
 	}
-	if err := write(filepath.Join(out, "entities.json"), entities); err != nil {
+	docs := map[string][]byte{}
+	for name, m := range map[string]map[string]json.RawMessage{
+		entitytable.TableEntities: entities, entitytable.TableLoot: loot, entitytable.TableSpawnRules: spawns,
+	} {
+		var b bytes.Buffer
+		e := json.NewEncoder(&b)
+		e.SetEscapeHTML(false) // keep the pack files' text as it is
+		if err := e.Encode(m); err != nil {
+			return fmt.Errorf("%s: %w", name, err)
+		}
+		docs[name] = b.Bytes()
+	}
+	merged, err := entitytable.Build(docs)
+	if err != nil {
 		return err
 	}
-	if err := write(filepath.Join(out, "entity_loot.json"), loot); err != nil {
-		return err
-	}
-	if err := write(filepath.Join(out, "spawn_rules.json"), spawns); err != nil {
-		return err
+	if err := os.WriteFile(filepath.Join(out, entitytable.File), merged, 0o644); err != nil { //nolint:gosec // generated data files are committed and must be readable
+		return fmt.Errorf("write %s: %w", entitytable.File, err)
 	}
 	if err := os.MkdirAll(tables, 0o750); err != nil {
 		return fmt.Errorf("make tables folder: %w", err)

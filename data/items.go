@@ -3,12 +3,12 @@ package data
 import (
 	"bytes"
 	_ "embed"
-	"encoding/json"
 	"errors"
 	"fmt"
 
 	"github.com/helix-bedrock/helix-data/itemname"
 	"github.com/helix-bedrock/helix-data/itemtable"
+	"github.com/helix-bedrock/helix-data/worldgentable"
 	"github.com/helix-bedrock/protocol"
 	"github.com/helix-bedrock/protocol/packet"
 )
@@ -43,16 +43,14 @@ func BiomeDefinitions() (*packet.BiomeDefinitionList, error) {
 	return &pk, nil
 }
 
-//go:embed files/bds/biome_ids.json
-var biomeIDs []byte
-
 // BiomeIDs returns the numeric ID of every vanilla biome of [Version], the
-// ID chunks store, as BDS registers them. Each call decodes a fresh copy.
+// ID chunks store, as BDS registers them (the biome_ids table of
+// worldgen.json). Each call decodes a fresh copy.
 func BiomeIDs() (map[string]int16, error) {
 	var doc struct {
 		Biomes map[string]int16 `json:"biomes"`
 	}
-	if err := json.Unmarshal(biomeIDs, &doc); err != nil {
+	if err := worldgentable.Decode(worldgentable.TableBiomeIDs, &doc); err != nil {
 		return nil, fmt.Errorf("data: biome IDs: %w", err)
 	}
 	return doc.Biomes, nil

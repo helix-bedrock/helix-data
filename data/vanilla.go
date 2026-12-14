@@ -10,6 +10,7 @@ import (
 
 	"github.com/helix-bedrock/helix-data/blockstate"
 	files "github.com/helix-bedrock/helix-data/data/files"
+	"github.com/helix-bedrock/helix-data/entitytable"
 	"github.com/helix-bedrock/helix-data/item"
 	"github.com/helix-bedrock/helix-data/itemtable"
 )
@@ -53,23 +54,17 @@ func ItemDefinitions() (map[string]json.RawMessage, error) {
 	return m, nil
 }
 
-//go:embed files/entities.json
-var entities []byte
-
 // Entities returns every vanilla entity definition of [Version], keyed by
 // identifier such as "minecraft:zombie". Each value is the definition file
-// BDS uses, with the vanilla behaviour packs layered as BDS layers them.
-// Each call decodes a fresh copy.
+// BDS uses, with the vanilla behaviour packs layered as BDS layers them (the
+// entities table of entities.json). Each call decodes a fresh copy.
 func Entities() (map[string]json.RawMessage, error) {
 	var m map[string]json.RawMessage
-	if err := json.Unmarshal(entities, &m); err != nil {
+	if err := entitytable.Decode(entitytable.TableEntities, &m); err != nil {
 		return nil, fmt.Errorf("data: entities: %w", err)
 	}
 	return m, nil
 }
-
-//go:embed files/entity_loot.json
-var entityLoot []byte
 
 // EntityLoot returns every loot table an entity names, keyed by the path
 // entity definitions name them by, such as "loot_tables/entities/zombie.json":
@@ -77,21 +72,18 @@ var entityLoot []byte
 // "loot_tables/gameplay/fishing.json"). Each call decodes a fresh copy.
 func EntityLoot() (map[string]json.RawMessage, error) {
 	var m map[string]json.RawMessage
-	if err := json.Unmarshal(entityLoot, &m); err != nil {
+	if err := entitytable.Decode(entitytable.TableLoot, &m); err != nil {
 		return nil, fmt.Errorf("data: entity loot: %w", err)
 	}
 	return m, nil
 }
-
-//go:embed files/spawn_rules.json
-var spawnRules []byte
 
 // SpawnRules returns every vanilla spawn rule of [Version], keyed by entity
 // identifier such as "minecraft:zombie". Each value is the spawn rule file
 // BDS uses. Each call decodes a fresh copy.
 func SpawnRules() (map[string]json.RawMessage, error) {
 	var m map[string]json.RawMessage
-	if err := json.Unmarshal(spawnRules, &m); err != nil {
+	if err := entitytable.Decode(entitytable.TableSpawnRules, &m); err != nil {
 		return nil, fmt.Errorf("data: spawn rules: %w", err)
 	}
 	return m, nil

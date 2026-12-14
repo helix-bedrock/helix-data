@@ -21,6 +21,7 @@ import (
 	"unicode"
 
 	"github.com/helix-bedrock/helix-data/blockstate"
+	"github.com/helix-bedrock/helix-data/entitytable"
 	"github.com/helix-bedrock/helix-data/itemtable"
 )
 
@@ -96,7 +97,7 @@ func gen(root string) error {
 		return err
 	}
 	var entities map[string]json.RawMessage
-	if err := readJSON(filepath.Join(files, "entities.json"), &entities); err != nil {
+	if err := readEntities(filepath.Join(files, "entities.json"), &entities); err != nil {
 		return err
 	}
 
@@ -126,16 +127,18 @@ func readItems(path string, v any) error {
 	return t.Decode("items", v)
 }
 
-// readJSON decodes the JSON file at path into v.
-func readJSON(path string, v any) error {
+// readEntities decodes the entity definitions of the entities.json at path
+// (see entitytable), keyed by identifier, into v.
+func readEntities(path string, v any) error {
 	b, err := os.ReadFile(path) //nolint:gosec // the path is under the repo root passed on the command line
 	if err != nil {
 		return err
 	}
-	if err := json.Unmarshal(b, v); err != nil {
-		return fmt.Errorf("decode %s: %w", path, err)
+	t, err := entitytable.Load(b)
+	if err != nil {
+		return err
 	}
-	return nil
+	return t.Decode(entitytable.TableEntities, v)
 }
 
 // header starts every generated file.
