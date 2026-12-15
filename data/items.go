@@ -335,8 +335,13 @@ func TrimData() (*packet.TrimData, error) {
 
 // ArmorValue is what a piece of armour gives its wearer.
 type ArmorValue struct {
+	// Protection is the armour points the piece gives.
 	Protection int32 `json:"protection"`
-	Toughness  int32 `json:"toughness"`
+	// Toughness is the armour toughness the piece gives.
+	Toughness int32 `json:"toughness"`
+	// Knockback is the knockback resistance the piece adds while worn (0 to 1, a share of
+	// every push taken away); 0 for most pieces, 0.1 for netherite.
+	Knockback float32 `json:"knockback"`
 }
 
 // ItemCombat is what BDS's items do in a fight: Damage is each item's melee

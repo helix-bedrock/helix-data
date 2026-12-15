@@ -63,6 +63,7 @@ func specs() []tablefile.Spec {
 			{Key: "armor", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
 				{Key: "protection", Field: "armor_protection"},
 				{Key: "toughness", Field: "armor_toughness"},
+				{Key: "knockback", Field: "armor_knockback"},
 			}},
 			{Key: "hit_wear_one", Kind: tablefile.PartList, Field: "hit_wear_one"},
 		}},
