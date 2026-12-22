@@ -52,6 +52,7 @@ func specs() []tablefile.Spec {
 		},
 		{Name: "item_flags", Parts: []tablefile.Part{
 			{Key: "fire_resistant", Kind: tablefile.PartList, Field: "fire_resistant"},
+			{Key: "hand_equipped", Kind: tablefile.PartList, Field: "hand_equipped"},
 		}},
 		{Name: "item_equipment", Parts: []tablefile.Part{
 			{Key: "armorSlots", Kind: tablefile.PartMap, Field: "armor_slot"},

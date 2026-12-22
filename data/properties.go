@@ -97,6 +97,9 @@ func BlockDefaults() (map[string]map[string]any, error) {
 type ItemFlags struct {
 	// FireResistant are the items whose dropped item fire and lava do not hurt.
 	FireResistant []string `json:"fire_resistant"`
+	// HandEquipped are the items held like a tool or weapon: swords, tools, spears, the mace,
+	// shield and crossbow, rods, sticks and bones. A bow and a trident are not among them.
+	HandEquipped []string `json:"hand_equipped"`
 }
 
 // AllItemFlags returns the flags BDS keeps per item of [Version]. Each call decodes a fresh
