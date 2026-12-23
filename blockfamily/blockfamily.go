@@ -68,6 +68,10 @@ const (
 	GlazedTerracotta Family = "_glazed_terracotta"
 	// Leaves is the leaves.
 	Leaves Family = "_leaves"
+	// Log is the overworld's logs, stripped or not.
+	Log Family = "_log"
+	// Wood is the overworld's wood blocks, bark on every side, stripped or not.
+	Wood Family = "_wood"
 	// Carpet is the carpets, the moss ones too.
 	Carpet Family = "carpet"
 )
