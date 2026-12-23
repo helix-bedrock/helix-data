@@ -87,8 +87,22 @@ const (
 )
 
 // Values are the enum's words in BDS's order, names with their namespace. It fails for an enum the
-// command list does not have or leaves to the engine. Each call decodes a fresh copy.
+// command list does not have or leaves to the engine. Each call decodes a fresh copy; a program
+// that wants several takes CommandEnums.
 func (e CommandEnum) Values() ([]string, error) {
+	enums, err := CommandEnums()
+	if err != nil {
+		return nil, err
+	}
+	if words, ok := enums[e]; ok {
+		return words, nil
+	}
+	return nil, fmt.Errorf("data: commands: enum %q has no values", e)
+}
+
+// CommandEnums are the words of every enum of the command list, soft ones too, in BDS's order. The
+// ones left to the engine are not in it. Each call decodes a fresh copy.
+func CommandEnums() (map[CommandEnum][]string, error) {
 	var doc struct {
 		Enums     map[CommandEnum][]string `json:"enums"`
 		SoftEnums map[CommandEnum][]string `json:"soft_enums"`
@@ -96,10 +110,13 @@ func (e CommandEnum) Values() ([]string, error) {
 	if err := json.Unmarshal(commands, &doc); err != nil {
 		return nil, fmt.Errorf("data: commands: %w", err)
 	}
+	enums := make(map[CommandEnum][]string, len(doc.Enums)+len(doc.SoftEnums))
 	for _, list := range []map[CommandEnum][]string{doc.Enums, doc.SoftEnums} {
-		if len(list[e]) != 0 {
-			return list[e], nil
+		for e, words := range list {
+			if len(words) != 0 {
+				enums[e] = words
+			}
 		}
 	}
-	return nil, fmt.Errorf("data: commands: enum %q has no values", e)
+	return enums, nil
 }
