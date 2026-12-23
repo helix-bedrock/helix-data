@@ -1,0 +1,41 @@
+package data_test
+
+import (
+	"slices"
+	"testing"
+
+	"github.com/helix-bedrock/helix-data/blockname"
+	"github.com/helix-bedrock/helix-data/data"
+)
+
+func TestLangKeys(t *testing.T) {
+	keys, err := data.LangKeys()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for block, want := range map[string]string{
+		blockname.OakLog: "tile.log.oak.name", blockname.Stone: "tile.stone.stone.name",
+		blockname.DiamondOre: "tile.diamond_ore.name", "my:lamp": "tile.my:lamp.name",
+	} {
+		if got := keys.Of(block); got != want {
+			t.Errorf("%s: %s, want %s", block, got, want)
+		}
+	}
+}
+
+func TestCommandEnums(t *testing.T) {
+	for enum, one := range map[data.CommandEnum]string{
+		data.EnumFeatures: "minecraft:oak_tree_feature", data.EnumFeatureRules: "minecraft:birch_forest_before_surface_wildflowers_feature_rules",
+	} {
+		got, err := enum.Values()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.Contains(got, one) {
+			t.Errorf("%s: no %s in %d values", enum, one, len(got))
+		}
+	}
+	if _, err := data.CommandEnum("Block").Values(); err == nil {
+		t.Error("Block, which the engine fills, has values")
+	}
+}

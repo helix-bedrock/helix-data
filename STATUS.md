@@ -38,8 +38,8 @@ block_push, block_path_rules, precipitation (what rain and snow do at each block
 liquid_holders, piston_move, support, grass_cover, note_instruments, redstone_conductivity,
 map_colors (the map_color component's colour and tint method; log top and side colours; beds from
 their block entity), placement, block_drops, chest_obstruction, collision (the boxes of the blocks
-whose shape is fixed, and for those whose shape BDS computes in code, the rule each follows) and
-connections. Each table's provenance is under `sources` in the file.
+whose shape is fixed, and for those whose shape BDS computes in code, the rule each follows) connections
+and lang_keys (the text clients name a block by, where it does not follow the name). Each table's provenance is under `sources` in the file.
 
 Every per-item table is in `items.json` (package `itemtable`, written by `cmd/itemtable` from the
 dumped tables): items (the item list: stack size, tags, components), item_definitions (the

@@ -116,6 +116,7 @@ func specs() []tablefile.Spec {
 			}},
 			{Key: "computed", Kind: tablefile.PartMap, Field: "collision_computed"},
 		}},
+		{Name: "lang_keys", Parts: []tablefile.Part{{Key: "keys", Kind: tablefile.PartMap, Field: "lang_key"}}},
 		{Name: "connections", Parts: []tablefile.Part{{Key: "blocks", Kind: tablefile.PartSplit, Subs: []tablefile.Sub{
 			{Key: "faces", Field: "connect_faces"},
 			{Key: "groups", Field: "connect_groups"},
