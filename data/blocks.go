@@ -236,13 +236,24 @@ func BlockDrops() (map[string]BlockDrop, error) {
 	return doc.Blocks, nil
 }
 
-// BlockConductivity is what one block does with redstone power: Power is
-// "conductor", "insulator" or empty. A block whose answer depends on its state
-// names that State, with the answer per state value in Values.
+// Conductivity is what a block does with redstone power, empty for a block that takes no part.
+type Conductivity string
+
+const (
+	// Conductor is a block power goes through and that ends a wire's way up.
+	Conductor Conductivity = "conductor"
+	// Insulator is a block power does not go through.
+	Insulator Conductivity = "insulator"
+)
+
+// BlockConductivity is what one block does with redstone power.
 type BlockConductivity struct {
-	Power  string            `json:"power,omitempty"`
-	State  string            `json:"state,omitempty"`
-	Values map[string]string `json:"values,omitempty"`
+	// Power is the answer of every state of the block, unless State is set.
+	Power Conductivity `json:"power,omitempty"`
+	// State is the state the answer depends on, empty for none.
+	State string `json:"state,omitempty"`
+	// Values is the answer by the value of State.
+	Values map[string]Conductivity `json:"values,omitempty"`
 }
 
 // RedstoneConductivity returns BDS's redstone conductivity by block name. Blocks
