@@ -140,6 +140,8 @@ const (
 	BlockPropertyHalfSlab = 1 << 1
 	// BlockPropertyLeaves marks leaves.
 	BlockPropertyLeaves = 1 << 5
+	// BlockPropertySolidTop marks blocks that are solid seen from above: hopper, dirt path, farmland...
+	BlockPropertySolidTop = 1 << 17
 	// BlockPropertyCubeShaped marks blocks shaped as a full cube.
 	BlockPropertyCubeShaped = 1 << 18
 	// BlockPropertyPreventsJumping marks blocks a mob cannot jump from.
