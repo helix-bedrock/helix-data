@@ -43,7 +43,7 @@ var (
 	// nameText matches a text that looks like a name: words joined by : . / or -.
 	nameText = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*([:./-][A-Za-z0-9_]+)*[:.]?$`)
 	// textCall are callees whose string arguments are texts or formats, not names.
-	textCall = regexp.MustCompile(`^(errors\.New|fmt\..*|log\..*|slog\..*|panic|print(ln)?|.*\.(Errorf?|Fatalf?|Logf?|Skipf?|Infof?|Warnf?|Debugf?|Printf?|Println|ErrorContext|InfoContext|WarnContext|DebugContext|LogAttrs|With|WithGroup|Wrapf?|Errorw))$`)
+	textCall = regexp.MustCompile(`^(errors\.New|fmt\..*|log\..*|slog\..*|panic|print(ln)?|.*\.(Errorf?|Fatalf?|Logf?|Skipf?|Infof?|Warnf?|Debugf?|Printf?|Println|ErrorContext|InfoContext|WarnContext|DebugContext|LogAttrs|With|WithGroup|Wrapf?|Errorw|Note))$`)
 	// textFunc are own helpers that build an error or a text; names end so in the Helix repos.
 	textFunc = regexp.MustCompile(`(?i)(err|error|errorf|wrap|fail|usage|logf?|warnf?|debugf?|checkRemaining|readArrayBytes|skipBytes|InvalidValue|.no|audit\w*)$`)
 	// ownWords are standard library calls whose words belong to the call: a command line flag is
