@@ -55,4 +55,15 @@ func TestCommandList(t *testing.T) {
 	if me := list[commandname.Me]; !me.WithoutCheats() || me.Permission != 0 || me.OtherNames() != nil {
 		t.Errorf("me: %+v", me)
 	}
+	enums, err := data.CommandEnums()
+	if err != nil {
+		t.Fatal(err)
+	}
+	set := list[commandname.Time].FixedWords(enums)[commandword.Set]
+	if want := (data.CommandArgument{Name: "mode", Enum: commandenum.TimeModeSet}); set != want {
+		t.Errorf("/time set: %+v, want %+v", set, want)
+	}
+	if as, ok := list[commandname.Execute].FixedWords(enums)[commandword.As]; ok {
+		t.Errorf("as of /execute stands for two arguments, got %+v", as)
+	}
 }

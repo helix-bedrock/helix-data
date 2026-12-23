@@ -34,6 +34,23 @@ type Command struct {
 	Flags uint16 `json:"flags"`
 	// Aliases are all names the command goes by, its own among them, nil when it has one.
 	Aliases []string `json:"aliases"`
+	// Overloads are the ways to call it, in BDS's order.
+	Overloads []CommandOverload `json:"overloads"`
+}
+
+// CommandOverload is one way to call a command.
+type CommandOverload struct {
+	// Arguments are what is typed after the command's name, in order.
+	Arguments []CommandArgument `json:"params"`
+}
+
+// CommandArgument is one argument of a command as clients are sent it.
+type CommandArgument struct {
+	// Name is what the client calls the argument, such as mode.
+	Name string `json:"name"`
+	// Enum is the list its words come from, one of package commandenum; empty for an argument
+	// that is no word of a list.
+	Enum CommandEnum `json:"enum"`
 }
 
 // flagWithoutCheats marks a command that works while the world's cheats are off.
@@ -51,6 +68,29 @@ func (c Command) OtherNames() []string {
 		}
 	}
 	return out
+}
+
+// FixedWords are the arguments of the command that take one word only, by that word: "add" of /time
+// is the argument mode with the list TimeModeAdd. enums are the lists of [CommandEnums]. A word
+// that stands for different arguments in different overloads is left out.
+func (c Command) FixedWords(enums map[CommandEnum][]string) map[string]CommandArgument {
+	fixed, several := map[string]CommandArgument{}, map[string]bool{}
+	for _, o := range c.Overloads {
+		for _, a := range o.Arguments {
+			words := enums[a.Enum]
+			if len(words) != 1 {
+				continue
+			}
+			if old, ok := fixed[words[0]]; ok && old != a {
+				several[words[0]] = true
+			}
+			fixed[words[0]] = a
+		}
+	}
+	for word := range several {
+		delete(fixed, word)
+	}
+	return fixed
 }
 
 // CommandList is what BDS says about each of its commands, by name. Each call decodes a fresh copy.
