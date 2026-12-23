@@ -118,5 +118,14 @@ func specs() []tablefile.Spec {
 			{Key: "pattern_items", Kind: tablefile.PartMap, Field: "banner_pattern"},
 		}},
 		{Name: "trim"},
+		{
+			Name: "shown_names",
+			Source: "the answers of BDS's commands (/give, /kill): the name shown for each item and entity type, " +
+				"listed where it does not follow the identifier",
+			Parts: []tablefile.Part{
+				{Key: "items", Kind: tablefile.PartMap, Field: "shown_name"},
+				{Key: "by_aux", Kind: tablefile.PartMap, Field: "shown_by_aux"},
+			},
+		},
 	}
 }

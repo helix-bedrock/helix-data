@@ -45,7 +45,7 @@ Every per-item table is in `items.json` (package `itemtable`, written by `cmd/it
 dumped tables): items (the item list: stack size, tags, components), item_definitions (the
 data-driven item definitions from the behaviour packs), item_flags, item_equipment, item_combat,
 break_place, mining (with every block type's mining tags), enchantments, compost, furnace,
-music_discs, banner and trim. Entries are keyed by identifier, items and the blocks those tables
+music_discs, banner, trim and shown_names (the names of items and entity types in command answers). Entries are keyed by identifier, items and the blocks those tables
 name; keys that are not per entry (enchantment definitions, banner and trim patterns, furnace cook
 times, the mining tier tags and sword and shears lists) are kept as dumped. Each table's
 provenance is under `sources`.
