@@ -16,6 +16,8 @@ const (
 	Food = "minecraft:food"
 	// UseDurationComponent is how long using the item takes, in ticks, the number itself.
 	UseDurationComponent = "minecraft:use_duration"
+	// UseModifiers is how using the item is limited and what it does to the player's speed.
+	UseModifiers = "minecraft:use_modifiers"
 	// Repairable says what repairs the item.
 	Repairable = "minecraft:repairable"
 	// Durability is how much the item can take.
@@ -61,6 +63,14 @@ const (
 	EffectDuration = "duration"
 	// EffectChance is how likely an effect is, from 0 to 1.
 	EffectChance = "chance"
+)
+
+// Fields of UseModifiers.
+const (
+	// StartUsing says when a player may start using the item: StartUsingAlways, or by the rules of what it does.
+	StartUsing = "start_using"
+	// StartUsingAlways lets a player use it at any time, so a food when not hungry.
+	StartUsingAlways = "always"
 )
 
 // Fields of Repairable.

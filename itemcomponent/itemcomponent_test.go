@@ -14,9 +14,10 @@ func TestNames(t *testing.T) {
 		t.Fatal(err)
 	}
 	fields := map[string][]string{
-		itemcomponent.Properties: {itemcomponent.UseDuration},
-		itemcomponent.Durability: {itemcomponent.MaxDurability},
-		itemcomponent.Repairable: {itemcomponent.RepairItems},
+		itemcomponent.Properties:   {itemcomponent.UseDuration},
+		itemcomponent.Durability:   {itemcomponent.MaxDurability},
+		itemcomponent.Repairable:   {itemcomponent.RepairItems},
+		itemcomponent.UseModifiers: {itemcomponent.StartUsing},
 		itemcomponent.Food: {
 			itemcomponent.Nutrition, itemcomponent.SaturationModifier, itemcomponent.CanAlwaysEat, itemcomponent.UsingConvertsTo,
 			itemcomponent.RemoveEffects, itemcomponent.OnUseAction, itemcomponent.OnUseRange, itemcomponent.CooldownType,
