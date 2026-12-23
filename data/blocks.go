@@ -136,18 +136,31 @@ func ConnectionData() (map[string]Connection, error) {
 	return doc.Blocks, nil
 }
 
+// LiquidReaction names what a liquid flowing into a block does, as BDS names it.
+type LiquidReaction string
+
+// The liquid reactions.
+const (
+	// ReactionBroken: the liquid replaces the block.
+	ReactionBroken LiquidReaction = "broken"
+	// ReactionPopped: the liquid replaces the block, which drops.
+	ReactionPopped LiquidReaction = "popped"
+	// ReactionBlocking: the liquid cannot flow into the block.
+	ReactionBlocking LiquidReaction = "blocking"
+	// ReactionNone: the liquid goes in the block's second layer.
+	ReactionNone LiquidReaction = "no_reaction"
+)
+
 // LiquidFacts are how BDS's liquids treat each block: Reaction is what a
-// liquid flowing into the block does ("blocking", "broken": replaced,
-// "popped": replaced and the block drops, "no_reaction": the liquid goes
-// in the block's second layer), CanContain lists the blocks that can hold
+// liquid flowing into the block does, CanContain lists the blocks that can hold
 // a liquid in their second layer, Solid the blocks whose material is
 // solid, and FlowByShape the blocks whose own shape decides where a liquid
 // in them may flow.
 type LiquidFacts struct {
-	Reaction    map[string][]string `json:"reaction"`
-	CanContain  []string            `json:"can_contain"`
-	Solid       []string            `json:"solid"`
-	FlowByShape []string            `json:"flow_by_shape"`
+	Reaction    map[LiquidReaction][]string `json:"reaction"`
+	CanContain  []string                    `json:"can_contain"`
+	Solid       []string                    `json:"solid"`
+	FlowByShape []string                    `json:"flow_by_shape"`
 	// LavaBlocking lists the blocks that stop lava flowing into them.
 	LavaBlocking []string `json:"lava_blocking"`
 }

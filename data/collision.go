@@ -28,7 +28,7 @@ type ComputedCollision struct {
 	// Rule names the shape rule the block follows (blocks sharing BDS's
 	// function share a rule), or is empty while that function is not
 	// read yet.
-	Rule string `json:"rule"`
+	Rule ShapeRule `json:"rule"`
 }
 
 // CollisionBlock is one block's collision: Boxes for every state, or, when
