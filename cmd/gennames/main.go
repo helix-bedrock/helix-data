@@ -1,9 +1,9 @@
 // Command gennames writes the name packages blockname, itemname, entityname,
-// statename, biomename, effectname, enchantname, featurename, commandname,
-// commandenum, commandword and messagekey from the vanilla tables in
+// statename, biomename, effectname, enchantname, featurename, structurename,
+// commandname, commandenum, commandword and messagekey from the vanilla tables in
 // data/files: every block, item (that is not also a block), entity type and
 // block state name of the current version, plus every string a block state
-// takes, every biome, effect, enchantment and world generation feature, every
+// takes, every biome, effect, enchantment, world generation feature and structure, every
 // command with the lists and words it takes, and the keys of the lines
 // clients show in their own language, as documented constants.
 //
@@ -123,7 +123,7 @@ func gen(root string) error {
 }
 
 // writeWords writes the packages of names that come from lists of words: biomename from the biome
-// ID table, effectname, enchantname and featurename from the lists the commands take, and
+// ID table, effectname, enchantname, featurename and structurename from the lists the commands take, and
 // what writeCommands and writeMessages write.
 func writeWords(root, files string) error {
 	b, err := os.ReadFile(filepath.Join(files, "worldgen.json")) //nolint:gosec // under the repo root passed on the command line
@@ -163,6 +163,9 @@ func writeWords(root, files string) error {
 	if err := writeNames(root, "featurename", "world generation feature", fullName, commands.Enums[enumFeatures]); err != nil {
 		return err
 	}
+	if err := writeNames(root, "structurename", "structure", fullName, commands.SoftEnums[enumStructures]); err != nil {
+		return err
+	}
 	if err := writeCommands(root, commands); err != nil {
 		return err
 	}
@@ -187,6 +190,8 @@ const (
 	enumEffect   = "Effect"
 	enumEnchant  = "Enchant"
 	enumFeatures = "features"
+	// enumStructures are the structures /locate finds, all with a namespace.
+	enumStructures = "StructureFeature"
 )
 
 // writeCommands writes commandname, commandenum and commandword: the commands, their lists of
