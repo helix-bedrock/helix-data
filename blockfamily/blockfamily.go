@@ -22,6 +22,8 @@ const (
 	Button Family = "_button"
 	// PressurePlate is the pressure plates, weighted ones too.
 	PressurePlate Family = "_pressure_plate"
+	// Coral is the coral plants, live and dead, without the fans and the blocks of coral.
+	Coral Family = "_coral"
 	// CoralWallFan is the coral fans on a wall, live and dead.
 	CoralWallFan Family = "_coral_wall_fan"
 	// CoralFan is the coral fans on the ground, live and dead.
@@ -60,6 +62,10 @@ const (
 	CandleCake Family = "candle_cake"
 	// ConcretePowder is the concrete powder.
 	ConcretePowder Family = "_concrete_powder"
+	// Terracotta is the dyed terracotta, plain and glazed: GlazedTerracotta tells the two apart.
+	Terracotta Family = "_terracotta"
+	// GlazedTerracotta is the glazed terracotta.
+	GlazedTerracotta Family = "_glazed_terracotta"
 	// Leaves is the leaves.
 	Leaves Family = "_leaves"
 	// Carpet is the carpets, the moss ones too.

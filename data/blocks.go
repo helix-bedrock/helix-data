@@ -92,9 +92,9 @@ func PistonMoveData() (*PistonMove, error) {
 // HangFrom the blocks a lantern may also hang from, Solid the blocks a ladder
 // may lean on.
 type Support struct {
-	Rules    map[string]string `json:"rules"`
-	HangFrom []string          `json:"hang_from"`
-	Solid    []string          `json:"solid"`
+	Rules    map[string]SupportRule `json:"rules"`
+	HangFrom []string               `json:"hang_from"`
+	Solid    []string               `json:"solid"`
 }
 
 // SupportData returns BDS's attachment rules.

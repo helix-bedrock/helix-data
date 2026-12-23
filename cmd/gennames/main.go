@@ -1,8 +1,8 @@
 // Command gennames writes the name packages blockname, itemname, entityname,
-// statename, biomename, effectname and enchantname from the vanilla tables in data/files: every block, item
+// statename, biomename, effectname, enchantname and featurename from the vanilla tables in data/files: every block, item
 // (that is not also a block), entity type and block state name of the
 // current version, plus every string a block state takes and every biome,
-// effect and enchantment, as documented constants.
+// effect, enchantment and world generation feature, as documented constants.
 //
 // Run it with go generate ./... from the repo root after the tables change.
 package main
@@ -119,8 +119,8 @@ func gen(root string) error {
 	return writeWords(root, files)
 }
 
-// writeWords writes the packages of names the game writes without a namespace: biomename from the
-// biome ID table, effectname and enchantname from the lists the commands take.
+// writeWords writes the packages of names that come from lists of words: biomename from the biome
+// ID table, effectname, enchantname and featurename from the lists the commands take.
 func writeWords(root, files string) error {
 	b, err := os.ReadFile(filepath.Join(files, "worldgen.json")) //nolint:gosec // under the repo root passed on the command line
 	if err != nil {
@@ -140,7 +140,7 @@ func writeWords(root, files string) error {
 	for name := range ids.Biomes {
 		biomes = append(biomes, identifier.Short(name))
 	}
-	if err := writeNames(root, "biomename", "biome", biomes); err != nil {
+	if err := writeNames(root, "biomename", "biome", bareName, biomes); err != nil {
 		return err
 	}
 	if b, err = os.ReadFile(filepath.Join(files, "bds", "commands.json")); err != nil { //nolint:gosec // as above
@@ -152,14 +152,25 @@ func writeWords(root, files string) error {
 	if err := json.Unmarshal(b, &commands); err != nil {
 		return fmt.Errorf("commands.json: %w", err)
 	}
-	if err := writeNames(root, "effectname", "effect", commands.Enums["Effect"]); err != nil {
+	if err := writeNames(root, "effectname", "effect", bareName, commands.Enums["Effect"]); err != nil {
 		return err
 	}
-	return writeNames(root, "enchantname", "enchantment", commands.Enums["Enchant"])
+	if err := writeNames(root, "enchantname", "enchantment", bareName, commands.Enums["Enchant"]); err != nil {
+		return err
+	}
+	return writeNames(root, "featurename", "world generation feature", fullName, commands.Enums["features"])
 }
 
-// writeNames writes a package with one constant per name of a kind of thing.
-func writeNames(root, pkg, kind string, names []string) error {
+// How a package's constants are written, for its doc comment.
+const (
+	// bareName is a name as the game's files and commands write it.
+	bareName = "its name without a namespace"
+	// fullName is a name with its namespace.
+	fullName = "its full name"
+)
+
+// writeNames writes a package with one constant per name of a kind of thing, written as by says.
+func writeNames(root, pkg, kind, by string, names []string) error {
 	if len(names) == 0 {
 		return fmt.Errorf("%s: no names", pkg)
 	}
@@ -171,7 +182,7 @@ func writeNames(root, pkg, kind string, names []string) error {
 		}
 		entries = append(entries, entry{id, name, []string{fmt.Sprintf("%s is the %s %s.", id, kind, name)}})
 	}
-	return writeFile(root, pkg, fmt.Sprintf("Every %s of the current version, by its name without a namespace.", kind), entries)
+	return writeFile(root, pkg, fmt.Sprintf("Every %s of the current version, by %s.", kind, by), entries)
 }
 
 // readItems decodes the item list of the items.json at path (see
