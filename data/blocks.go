@@ -44,12 +44,11 @@ type PlacementTrait struct {
 	Offset float32 `json:"offset"`
 }
 
-// Placement is how BDS picks a block's state when a player places it: the
-// rule its own code follows ("stairs", "pillar", "torch"...; "pending"
-// when the rule needs the world and is not ported) and the traits it
-// applies.
+// Placement is how BDS picks a block's state when a player places it.
 type Placement struct {
-	Rule   string           `json:"rule"`
+	// Rule is the rule the block's own code follows, PlaceStairs and so on, empty for none.
+	Rule string `json:"rule"`
+	// Traits are the traits applied before it.
 	Traits []PlacementTrait `json:"traits"`
 }
 
