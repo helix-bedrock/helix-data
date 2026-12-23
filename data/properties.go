@@ -136,6 +136,8 @@ type BlockTypeFlags struct {
 
 // BlockProperty bits of [BlockTypeFlags.Properties] that Helix reads, BDS's numbering.
 const (
+	// BlockPropertyHalfSlab marks single slabs; the double ones, full blocks, do not have it.
+	BlockPropertyHalfSlab = 1 << 1
 	// BlockPropertyLeaves marks leaves.
 	BlockPropertyLeaves = 1 << 5
 	// BlockPropertyCubeShaped marks blocks shaped as a full cube.

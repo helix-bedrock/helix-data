@@ -28,12 +28,8 @@ const (
 	CoralFan Family = "_coral_fan"
 	// Sapling is the saplings, the bamboo one too.
 	Sapling Family = "_sapling"
-	// Slab is the slabs, single and double.
+	// Slab is the slabs, single and double: data.BlockPropertyHalfSlab tells the two apart.
 	Slab Family = "_slab"
-	// DoubleSlab is the double slabs but the ones of cut copper (DoubleCutCopperSlab).
-	DoubleSlab Family = "_double_slab"
-	// DoubleCutCopperSlab is the double cut copper slabs of every age, waxed or not.
-	DoubleCutCopperSlab Family = "double_cut_copper_slab"
 	// Fence is the fences.
 	Fence Family = "_fence"
 	// Wall is the walls.
