@@ -230,6 +230,18 @@ type Mining struct {
 	Blocks map[string]MiningBlock `json:"blocks"`
 }
 
+// The rules of tools: how fast one breaks a block and how it wears.
+const (
+	// ToolDigger is a tool for blocks of one tag: a pickaxe, an axe, a shovel or a hoe.
+	ToolDigger = "digger"
+	// ToolSword is a sword.
+	ToolSword = "sword"
+	// ToolShears is shears.
+	ToolShears = "shears"
+	// ToolMace is a mace.
+	ToolMace = "mace"
+)
+
 // MiningItem is a tool: Rule is "digger", "sword", "shears" or "mace". A
 // digger mines blocks with Tag at Speed and counts as the right tool for
 // blocks whose tier tag asks for at most Tier.
