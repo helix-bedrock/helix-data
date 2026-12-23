@@ -47,6 +47,7 @@ fsys := data.Files() // every generated file of the current version
 | [`blockstate`](blockstate) | Reads the block states BDS saved for the dump; network hashes |
 | [`item`](item) | Reads the item types the dump printed (the item list in `items.json`) |
 | [`blocktable`](blocktable) | Reads and writes `blocks.json`, every per-block BDS table in one file |
+| [`blockfamily`](blockfamily) | The groups of blocks that only their name tells apart, such as every button |
 | [`itemtable`](itemtable) | Reads and writes `items.json`, every per-item BDS table in one file |
 | [`entitytable`](entitytable) | Reads and writes `entities.json`: entity definitions, spawn rules and entity loot tables |
 | [`jigsawtable`](jigsawtable) | Reads and writes `jigsaw.json`: the village, ancient city, bastion and trial chamber jigsaw tables |
