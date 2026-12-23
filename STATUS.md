@@ -63,5 +63,6 @@ provenance is under `sources`.
 | `bds/explorer_maps.json` | Where explorer maps lead: structure, biome tag, marker and reach of each |
 | `bds/trial_spawner_configs.json` | What the trial spawners of trial chambers spawn, how fast and what they give |
 | `bds/poi_types.json` | The points of interest of villagers: blocks, capacity, weight, sound and events of each |
+| `bds/poi_blocks.json` | The points of interest the world keeps by position (`/locate poi`): blocks, tickets, range and tags of each |
 | `items.json` | The per-item tables above, one entry per item or block: a default for each field, shared lists and objects, and per entry only what differs |
 | `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |

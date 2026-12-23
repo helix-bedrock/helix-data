@@ -1,5 +1,6 @@
 // Package mcb reads the binary form ("\x7fMCB") some vanilla item definitions take in
-// BDS's .brarchive files, and turns them into the JSON definition they stand for.
+// BDS's .brarchive files, and turns them into the JSON definition they stand for. It also reads
+// the definitions of points of interest, which take that form only (DecodePOIBlock, DecodePOITag).
 //
 // The layout, read from BDS 1.26.60's own files: the magic, a uint16 version (1), a
 // uint16 and a uint32 BDS uses for its own versioning, then the root ("minecraft:item"),
@@ -116,16 +117,10 @@ func hash(s string) uint32 {
 // Decode turns a binary item definition into its JSON definition:
 // {"minecraft:item": {"description": {...}, "components": {...}}}.
 func Decode(b []byte) (json.RawMessage, error) {
-	if !bytes.HasPrefix(b, Magic) {
-		return nil, errors.New("mcb: not a binary definition")
+	r, root, err := open(b)
+	if err != nil {
+		return nil, err
 	}
-	r := &reader{r: bytes.NewReader(b[len(Magic):])}
-	if v := r.u16(); v != 1 {
-		return nil, fmt.Errorf("mcb: version %d", v)
-	}
-	r.u16()
-	r.u32()
-	root := r.str()
 	desc := map[string]any{"identifier": r.str()}
 	category := map[string]any{"category": r.str()}
 	if group := r.str(); group != "" {
@@ -151,6 +146,20 @@ func Decode(b []byte) (json.RawMessage, error) {
 		return nil, fmt.Errorf("mcb: %v: %d bytes left over", desc["identifier"], r.r.Len())
 	}
 	return json.Marshal(map[string]any{root: map[string]any{"description": desc, "components": comps}})
+}
+
+// open reads what every definition starts with and returns the reader of the rest and the root.
+func open(b []byte) (r *reader, root string, err error) {
+	if !bytes.HasPrefix(b, Magic) {
+		return nil, "", errors.New("mcb: not a binary definition")
+	}
+	r = &reader{r: bytes.NewReader(b[len(Magic):])}
+	if v := r.u16(); v != 1 {
+		return nil, "", fmt.Errorf("mcb: version %d", v)
+	}
+	r.u16()
+	r.u32()
+	return r, r.str(), nil
 }
 
 // reader reads fields, keeping the first error.

@@ -1,0 +1,229 @@
+{
+ "note": "The types of points of interest the world keeps by position (the poi.<dimension>.regions keys and /locate poi), in the order of the ids a new world gives them. tickets is how many mobs one can take in at once, range how near counts as there, tags the groups a type is in, those a group takes in from another included. Villages claim theirs by poi_types.json.",
+ "version": "1.26.70",
+ "types": [
+  {
+   "name": "minecraft:toolsmith",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:smithing_table"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:weaponsmith",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:grindstone"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:shepherd",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:loom"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:mason",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:stonecutter_block"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:lodestone",
+   "tickets": 0,
+   "range": 1,
+   "blocks": [
+    "minecraft:lodestone"
+   ]
+  },
+  {
+   "name": "minecraft:meeting",
+   "tickets": 32,
+   "range": 6,
+   "blocks": [
+    "minecraft:bell"
+   ],
+   "tags": [
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:lightning_rod",
+   "tickets": 0,
+   "range": 1,
+   "blocks": [
+    "minecraft:lightning_rod",
+    "minecraft:exposed_lightning_rod",
+    "minecraft:oxidized_lightning_rod",
+    "minecraft:weathered_lightning_rod",
+    "minecraft:waxed_lightning_rod",
+    "minecraft:waxed_exposed_lightning_rod",
+    "minecraft:waxed_oxidized_lightning_rod",
+    "minecraft:waxed_weathered_lightning_rod"
+   ]
+  },
+  {
+   "name": "minecraft:librarian",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:lectern"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:leatherworker",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:cauldron"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:fisherman",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:barrel"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:armorer",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:blast_furnace"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:cleric",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:brewing_stand"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:farmer",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:composter"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:fletcher",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:fletching_table"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:home",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:bed"
+   ],
+   "tags": [
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:butcher",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:smoker"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:cartographer",
+   "tickets": 1,
+   "range": 1,
+   "blocks": [
+    "minecraft:cartography_table"
+   ],
+   "tags": [
+    "minecraft:acquirable_job_site",
+    "minecraft:village"
+   ]
+  },
+  {
+   "name": "minecraft:beehive",
+   "tickets": 0,
+   "range": 1,
+   "blocks": [
+    "minecraft:beehive"
+   ],
+   "tags": [
+    "minecraft:bee_home"
+   ]
+  },
+  {
+   "name": "minecraft:bee_nest",
+   "tickets": 0,
+   "range": 1,
+   "blocks": [
+    "minecraft:bee_nest"
+   ],
+   "tags": [
+    "minecraft:bee_home"
+   ]
+  }
+ ]
+}

@@ -11,6 +11,9 @@ const (
 	Separator = ":"
 	// Prefix is what a full identifier of Mojang's starts with.
 	Prefix = Namespace + Separator
+	// TagPrefix marks a group of things instead of one, before the group's identifier, as in
+	// "#minecraft:village".
+	TagPrefix = "#"
 )
 
 // Full returns name with a namespace: Mojang's when it has none, as the game reads a bare name.
