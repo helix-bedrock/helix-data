@@ -27,19 +27,28 @@ const (
 	EnumFeatures CommandEnum = "features"
 	// EnumFeatureRules are the feature rules /place featurerule takes.
 	EnumFeatureRules CommandEnum = "featureRules"
+	// EnumDamageCauses are the causes /damage takes.
+	EnumDamageCauses CommandEnum = "DamageCause"
+	// EnumInputPermissions are the inputs /inputpermission locks.
+	EnumInputPermissions CommandEnum = "permission"
+	// EnumStructures are the structures /locate structure finds, a soft enum.
+	EnumStructures CommandEnum = "StructureFeature"
 )
 
 // Values are the enum's words in BDS's order, names with their namespace. It fails for an enum the
 // command list does not have or leaves to the engine. Each call decodes a fresh copy.
 func (e CommandEnum) Values() ([]string, error) {
 	var doc struct {
-		Enums map[CommandEnum][]string `json:"enums"`
+		Enums     map[CommandEnum][]string `json:"enums"`
+		SoftEnums map[CommandEnum][]string `json:"soft_enums"`
 	}
 	if err := json.Unmarshal(commands, &doc); err != nil {
 		return nil, fmt.Errorf("data: commands: %w", err)
 	}
-	if len(doc.Enums[e]) == 0 {
-		return nil, fmt.Errorf("data: commands: enum %q has no values", e)
+	for _, list := range []map[CommandEnum][]string{doc.Enums, doc.SoftEnums} {
+		if len(list[e]) != 0 {
+			return list[e], nil
+		}
 	}
-	return doc.Enums[e], nil
+	return nil, fmt.Errorf("data: commands: enum %q has no values", e)
 }

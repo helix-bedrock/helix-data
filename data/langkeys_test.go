@@ -25,6 +25,7 @@ func TestLangKeys(t *testing.T) {
 
 func TestCommandEnums(t *testing.T) {
 	for enum, one := range map[data.CommandEnum]string{
+		data.EnumDamageCauses: "entity_attack", data.EnumInputPermissions: "lateral_movement", data.EnumStructures: "minecraft:end_city",
 		data.EnumFeatures: "minecraft:oak_tree_feature", data.EnumFeatureRules: "minecraft:birch_forest_before_surface_wildflowers_feature_rules",
 	} {
 		got, err := enum.Values()
