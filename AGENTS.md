@@ -58,6 +58,14 @@ go generate ./blockname                # rewrite the name packages after data/fi
 - `data/`: the `data` Go package, which embeds the current version's files so the engine can load them.
 - `data/files/`: generated output. Never edit by hand. Dumped block tables are staged in a folder outside it and merged into `blocks.json`; dumped item tables likewise into `items.json`; the jigsaw and world generation tables into `jigsaw.json` and `worldgen.json`. `bds/` holds only `commands.json` and the join packets (`packets/`).
 
+## No hard-coded values (strict)
+
+No raw strings, keys, IDs or numbers for things that have a name: use typed values, or one named
+constant in the package that owns them. Values belong to their type as fields and methods, come from
+the game data or a rule, and have one source; no copied code and no special cases. What a server
+owner may want to change goes in the config. Never add a new one, fix what you touch. Full rule:
+"No hard-coded values" in `../.github/AGENT_RULES.md`.
+
 ## Invariants: do not break these
 
 1. Every file in `data/` comes from BDS, made by a tool in this repo or,
