@@ -1,8 +1,8 @@
-// Command gennames writes the name packages blockname, itemname, entityname
-// and statename from the vanilla tables in data/files: every block, item
+// Command gennames writes the name packages blockname, itemname, entityname,
+// statename, biomename, effectname and enchantname from the vanilla tables in data/files: every block, item
 // (that is not also a block), entity type and block state name of the
-// current version, plus every string a block state takes, as documented
-// constants.
+// current version, plus every string a block state takes and every biome,
+// effect and enchantment, as documented constants.
 //
 // Run it with go generate ./... from the repo root after the tables change.
 package main
@@ -19,6 +19,9 @@ import (
 	"sort"
 	"strings"
 	"unicode"
+
+	"github.com/helix-bedrock/helix-data/identifier"
+	"github.com/helix-bedrock/helix-data/worldgentable"
 
 	"github.com/helix-bedrock/helix-data/blockstate"
 	"github.com/helix-bedrock/helix-data/entitytable"
@@ -110,7 +113,65 @@ func gen(root string) error {
 	if err := writeEntities(root, entities); err != nil {
 		return err
 	}
-	return writeStates(root, stateNames, values)
+	if err := writeStates(root, stateNames, values); err != nil {
+		return err
+	}
+	return writeWords(root, files)
+}
+
+// writeWords writes the packages of names the game writes without a namespace: biomename from the
+// biome ID table, effectname and enchantname from the lists the commands take.
+func writeWords(root, files string) error {
+	b, err := os.ReadFile(filepath.Join(files, "worldgen.json")) //nolint:gosec // under the repo root passed on the command line
+	if err != nil {
+		return err
+	}
+	t, err := worldgentable.Load(b)
+	if err != nil {
+		return err
+	}
+	var ids struct {
+		Biomes map[string]int `json:"biomes"`
+	}
+	if err := t.Decode("biome_ids", &ids); err != nil {
+		return err
+	}
+	biomes := make([]string, 0, len(ids.Biomes))
+	for name := range ids.Biomes {
+		biomes = append(biomes, identifier.Short(name))
+	}
+	if err := writeNames(root, "biomename", "biome", biomes); err != nil {
+		return err
+	}
+	if b, err = os.ReadFile(filepath.Join(files, "bds", "commands.json")); err != nil { //nolint:gosec // as above
+		return err
+	}
+	var commands struct {
+		Enums map[string][]string `json:"enums"`
+	}
+	if err := json.Unmarshal(b, &commands); err != nil {
+		return fmt.Errorf("commands.json: %w", err)
+	}
+	if err := writeNames(root, "effectname", "effect", commands.Enums["Effect"]); err != nil {
+		return err
+	}
+	return writeNames(root, "enchantname", "enchantment", commands.Enums["Enchant"])
+}
+
+// writeNames writes a package with one constant per name of a kind of thing.
+func writeNames(root, pkg, kind string, names []string) error {
+	if len(names) == 0 {
+		return fmt.Errorf("%s: no names", pkg)
+	}
+	entries := make([]entry, 0, len(names))
+	for _, name := range names {
+		id, err := goName(name)
+		if err != nil {
+			return err
+		}
+		entries = append(entries, entry{id, name, []string{fmt.Sprintf("%s is the %s %s.", id, kind, name)}})
+	}
+	return writeFile(root, pkg, fmt.Sprintf("Every %s of the current version, by its name without a namespace.", kind), entries)
 }
 
 // readItems decodes the item list of the items.json at path (see
