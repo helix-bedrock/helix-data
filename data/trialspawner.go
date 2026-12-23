@@ -38,8 +38,9 @@ type TrialSpawnerConfig struct {
 type TrialSpawnerMob struct {
 	// Entity is its type, a constant of package entityname.
 	Entity string `json:"entity"`
-	// Event is the entity event it spawns with, empty for none.
-	Event string `json:"event"`
+	// Size is the size the config gives a slime, nil for none. BDS saves and sends it, but it changes
+	// nothing: a slime of a trial spawner has a random size.
+	Size *int32 `json:"size"`
 	// Baby makes it a baby.
 	Baby bool `json:"baby"`
 	// Equipment is the loot table of what it wears and holds, empty for its own.
