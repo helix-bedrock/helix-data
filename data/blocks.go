@@ -196,7 +196,7 @@ func ChestObstructionData() (ChestObstruction, error) {
 // DropNode is one step of a block's drop rule as BDS 1.26.60 builds it: an item
 // list, a count or a test, by Kind. Which fields are set depends on Kind.
 type DropNode struct {
-	Kind    string    `json:"kind"`
+	Kind    DropKind  `json:"kind"`
 	Name    string    `json:"name,omitempty"`
 	State   string    `json:"state,omitempty"`
 	States  []string  `json:"states,omitempty"`
