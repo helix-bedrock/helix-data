@@ -1,0 +1,21 @@
+{
+ "note": "The points of interest villagers claim. kind is bed, meeting (bells) or job. capacity is how many villagers may own one, weight the job site's weight when a villager without a job picks one, radius how near counts as there (use_box: near the block's box instead), sound the sound of working there. init_event runs on the villager that claims it, end_event on one that loses it and may change its job; the spelling become_sheperd is the game's.",
+ "version": "1.26.70",
+ "types": [
+  {"name": "villager", "kind": "bed", "blocks": ["minecraft:bed"], "capacity": 1, "weight": 1, "radius": 0.75, "use_box": true},
+  {"name": "villager", "kind": "meeting", "blocks": ["minecraft:bell"], "capacity": 20, "weight": 1, "radius": 7},
+  {"name": "armorer", "kind": "job", "blocks": ["minecraft:blast_furnace", "minecraft:lit_blast_furnace"], "capacity": 1, "weight": 5, "radius": 2, "sound": "block.blastfurnace.fire_crackle", "init_event": "minecraft:become_armorer", "end_event": "minecraft:become_unskilled"},
+  {"name": "butcher", "kind": "job", "blocks": ["minecraft:smoker", "minecraft:lit_smoker"], "capacity": 1, "weight": 5, "radius": 2, "sound": "block.smoker.smoke", "init_event": "minecraft:become_butcher", "end_event": "minecraft:become_unskilled"},
+  {"name": "farmer", "kind": "job", "blocks": ["minecraft:composter"], "capacity": 1, "weight": 1, "radius": 2, "sound": "block.composter.fill", "init_event": "minecraft:become_farmer", "end_event": "minecraft:become_unskilled"},
+  {"name": "librarian", "kind": "job", "blocks": ["minecraft:lectern"], "capacity": 1, "weight": 8, "radius": 2, "sound": "item.book.put", "init_event": "minecraft:become_librarian", "end_event": "minecraft:become_unskilled"},
+  {"name": "weaponsmith", "kind": "job", "blocks": ["minecraft:grindstone"], "capacity": 1, "weight": 5, "radius": 2, "sound": "block.grindstone.use", "init_event": "minecraft:become_weaponsmith", "end_event": "minecraft:become_unskilled"},
+  {"name": "fletcher", "kind": "job", "blocks": ["minecraft:fletching_table"], "capacity": 1, "weight": 5, "radius": 2, "sound": "block.fletching_table.use", "init_event": "minecraft:become_fletcher", "end_event": "minecraft:become_unskilled"},
+  {"name": "cartographer", "kind": "job", "blocks": ["minecraft:cartography_table"], "capacity": 1, "weight": 6, "radius": 2, "sound": "block.cartography_table.use", "init_event": "minecraft:become_cartographer", "end_event": "minecraft:become_unskilled"},
+  {"name": "cleric", "kind": "job", "blocks": ["minecraft:brewing_stand"], "capacity": 1, "weight": 8, "radius": 2, "sound": "potion.brewed", "init_event": "minecraft:become_cleric", "end_event": "minecraft:become_unskilled"},
+  {"name": "toolsmith", "kind": "job", "blocks": ["minecraft:smithing_table"], "capacity": 1, "weight": 5, "radius": 2, "sound": "block.smithing_table.use", "init_event": "minecraft:become_toolsmith", "end_event": "minecraft:become_unskilled"},
+  {"name": "leatherworker", "kind": "job", "blocks": ["minecraft:cauldron"], "capacity": 1, "weight": 5, "radius": 2, "sound": "bucket.fill.water", "init_event": "minecraft:become_leatherworker", "end_event": "minecraft:become_unskilled"},
+  {"name": "fisherman", "kind": "job", "blocks": ["minecraft:barrel"], "capacity": 1, "weight": 3, "radius": 2, "sound": "block.barrel.open", "init_event": "minecraft:become_fisherman", "end_event": "minecraft:become_unskilled"},
+  {"name": "shepherd", "kind": "job", "blocks": ["minecraft:loom"], "capacity": 1, "weight": 3, "radius": 2, "sound": "block.loom.use", "init_event": "minecraft:become_sheperd", "end_event": "minecraft:become_unskilled"},
+  {"name": "mason", "kind": "job", "blocks": ["minecraft:stonecutter_block"], "capacity": 1, "weight": 3, "radius": 2, "sound": "block.stonecutter.use", "init_event": "minecraft:become_mason", "end_event": "minecraft:become_unskilled"}
+ ]
+}
