@@ -1,0 +1,29 @@
+{
+ "note": "Where explorer maps lead: the destinations of the loot function exploration_map, by the data value of the map item. marker is the decoration type of the target, biome_tag a tag the biome the structure starts in must have, new_chunks says structures in chunks the world already has are passed over, radius is how many placement cells out the search goes.",
+ "version": "1.26.70",
+ "maps": [
+  {"name": "monument", "meta": 3, "marker": 15, "structure": "minecraft:monument", "new_chunks": true, "radius": 100},
+  {"name": "mansion", "meta": 4, "marker": 14, "structure": "minecraft:mansion", "new_chunks": true, "radius": 100},
+  {"name": "buried_treasure", "old_name": "buriedtreasure", "meta": 5, "marker": 4, "structure": "minecraft:buried_treasure", "new_chunks": true, "radius": 100},
+  {"name": "village_snowy", "meta": 7, "marker": 20, "structure": "minecraft:village", "biome_tag": "frozen", "new_chunks": false, "radius": 100},
+  {"name": "village_taiga", "meta": 8, "marker": 21, "structure": "minecraft:village", "biome_tag": "taiga", "new_chunks": false, "radius": 100},
+  {"name": "village_plains", "meta": 9, "marker": 18, "structure": "minecraft:village", "biome_tag": "plains", "new_chunks": false, "radius": 100},
+  {"name": "village_savanna", "meta": 10, "marker": 19, "structure": "minecraft:village", "biome_tag": "savanna", "new_chunks": false, "radius": 100},
+  {"name": "village_desert", "meta": 11, "marker": 17, "structure": "minecraft:village", "biome_tag": "desert", "new_chunks": false, "radius": 100},
+  {"name": "jungle_temple", "meta": 12, "marker": 22, "structure": "minecraft:temple", "biome_tag": "jungle", "new_chunks": false, "radius": 100},
+  {"name": "swamp_hut", "meta": 13, "marker": 23, "structure": "minecraft:temple", "biome_tag": "swamp", "new_chunks": false, "radius": 100},
+  {"name": "trial_chambers", "meta": 14, "marker": 24, "structure": "minecraft:trial_chambers", "new_chunks": true, "radius": 100},
+  {"name": "abandoned_camp_bamboo_jungle", "meta": 15, "marker": 25, "structure": "minecraft:abandoned_camp_bamboo_jungle", "biome_tag": "bamboo", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_birch_forest", "meta": 16, "marker": 25, "structure": "minecraft:abandoned_camp_birch_forest", "biome_tag": "birch", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_cherry_grove", "meta": 17, "marker": 25, "structure": "minecraft:abandoned_camp_cherry_grove", "biome_tag": "cherry_grove", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_dappled_forest", "meta": 18, "marker": 25, "structure": "minecraft:abandoned_camp_dappled_forest", "biome_tag": "dappled_forest", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_extreme_hills_plus_trees", "meta": 19, "marker": 25, "structure": "minecraft:abandoned_camp_extreme_hills_plus_trees", "biome_tag": "extreme_hills", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_flower_forest", "meta": 20, "marker": 25, "structure": "minecraft:abandoned_camp_flower_forest", "biome_tag": "flower_forest", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_pale_garden", "meta": 21, "marker": 25, "structure": "minecraft:abandoned_camp_pale_garden", "biome_tag": "pale_garden", "new_chunks": true, "radius": 50},
+  {"name": "abandoned_camp_swampland", "meta": 22, "marker": 25, "structure": "minecraft:abandoned_camp_swampland", "biome_tag": "swamp", "new_chunks": true, "radius": 50},
+  {"name": "buried_ancient_city", "meta": 23, "marker": 26, "structure": "minecraft:ancient_city", "new_chunks": true, "radius": 100},
+  {"name": "buried_mineshaft", "meta": 24, "marker": 27, "structure": "minecraft:mineshaft", "new_chunks": true, "radius": 100},
+  {"name": "desert_pyramid", "meta": 25, "marker": 28, "structure": "minecraft:temple", "biome_tag": "desert", "new_chunks": true, "radius": 100},
+  {"name": "warm_ocean_ruins", "meta": 26, "marker": 29, "structure": "minecraft:ruins", "biome_tag": "temperate_ocean", "new_chunks": true, "radius": 100}
+ ]
+}
