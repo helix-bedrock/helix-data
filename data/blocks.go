@@ -327,6 +327,12 @@ type BannerPattern struct {
 	Name     string `json:"name"`
 	ID       string `json:"id"`
 	ItemType int16  `json:"item_type"`
+	// Shape is where a crafting table takes the dye to draw the pattern, three rows of
+	// three with # for a dye; empty for a pattern no shape draws.
+	Shape []string `json:"shape,omitempty"`
+	// Ingredient is the item a crafting grid takes with one dye to draw the pattern, empty
+	// for none.
+	Ingredient string `json:"ingredient,omitempty"`
 }
 
 // Banner is what BDS's banners and looms read: the patterns in BDS's order, how many
