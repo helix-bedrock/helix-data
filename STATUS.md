@@ -57,5 +57,6 @@ provenance is under `sources`.
 | `jigsaw.json` | The jigsaw tables BDS registers for villages, ancient cities, bastions and trial chambers, one section per structure: pools, elements, block rules and sets, processors (package `jigsawtable`, merged by `cmd/jigsawtable`) |
 | `worldgen.json` | Every vanilla biome's numeric ID as BDS registers it (`biome_ids`) and the order feature rules run in within a pass (`feature_rule_order`) (package `worldgentable`, merged by `cmd/worldgentable`) |
 | `bds/commands.json` | The command list BDS sends |
+| `bds/message_keys.json` | Keys of the lines clients show in their own language |
 | `items.json` | The per-item tables above, one entry per item or block: a default for each field, shared lists and objects, and per entry only what differs |
 | `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |

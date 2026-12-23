@@ -1,8 +1,11 @@
 // Command gennames writes the name packages blockname, itemname, entityname,
-// statename, biomename, effectname, enchantname and featurename from the vanilla tables in data/files: every block, item
-// (that is not also a block), entity type and block state name of the
-// current version, plus every string a block state takes and every biome,
-// effect, enchantment and world generation feature, as documented constants.
+// statename, biomename, effectname, enchantname, featurename, commandname,
+// commandenum, commandword and messagekey from the vanilla tables in
+// data/files: every block, item (that is not also a block), entity type and
+// block state name of the current version, plus every string a block state
+// takes, every biome, effect, enchantment and world generation feature, every
+// command with the lists and words it takes, and the keys of the lines
+// clients show in their own language, as documented constants.
 //
 // Run it with go generate ./... from the repo root after the tables change.
 package main
@@ -49,7 +52,7 @@ type stateInfo struct {
 	blocks map[string]bool
 }
 
-// gen reads the tables under root/data/files and writes the four packages.
+// gen reads the tables under root/data/files and writes the packages.
 func gen(root string) error {
 	files := filepath.Join(root, "data", "files")
 	f, err := os.Open(filepath.Join(files, "block_states.nbt")) //nolint:gosec // the path is the repo root passed on the command line
@@ -120,7 +123,8 @@ func gen(root string) error {
 }
 
 // writeWords writes the packages of names that come from lists of words: biomename from the biome
-// ID table, effectname, enchantname and featurename from the lists the commands take.
+// ID table, effectname, enchantname and featurename from the lists the commands take, and
+// what writeCommands and writeMessages write.
 func writeWords(root, files string) error {
 	b, err := os.ReadFile(filepath.Join(files, "worldgen.json")) //nolint:gosec // under the repo root passed on the command line
 	if err != nil {
@@ -146,19 +150,104 @@ func writeWords(root, files string) error {
 	if b, err = os.ReadFile(filepath.Join(files, "bds", "commands.json")); err != nil { //nolint:gosec // as above
 		return err
 	}
-	var commands struct {
-		Enums map[string][]string `json:"enums"`
-	}
+	var commands commandList
 	if err := json.Unmarshal(b, &commands); err != nil {
 		return fmt.Errorf("commands.json: %w", err)
 	}
-	if err := writeNames(root, "effectname", "effect", bareName, commands.Enums["Effect"]); err != nil {
+	if err := writeNames(root, "effectname", "effect", bareName, commands.Enums[enumEffect]); err != nil {
 		return err
 	}
-	if err := writeNames(root, "enchantname", "enchantment", bareName, commands.Enums["Enchant"]); err != nil {
+	if err := writeNames(root, "enchantname", "enchantment", bareName, commands.Enums[enumEnchant]); err != nil {
 		return err
 	}
-	return writeNames(root, "featurename", "world generation feature", fullName, commands.Enums["features"])
+	if err := writeNames(root, "featurename", "world generation feature", fullName, commands.Enums[enumFeatures]); err != nil {
+		return err
+	}
+	if err := writeCommands(root, commands); err != nil {
+		return err
+	}
+	return writeMessages(root, filepath.Join(files, "bds", "message_keys.json"))
+}
+
+// commandList is what the generator reads of commands.json.
+type commandList struct {
+	// Commands are the commands BDS has.
+	Commands []struct {
+		// Name is what is typed after the slash.
+		Name string `json:"name"`
+	} `json:"commands"`
+	// Enums are the words of each fixed list, by the list's name.
+	Enums map[string][]string `json:"enums"`
+	// SoftEnums are the words of each list that can change while the server runs.
+	SoftEnums map[string][]string `json:"soft_enums"`
+}
+
+// The lists of the command list whose words have a package of their own.
+const (
+	enumEffect   = "Effect"
+	enumEnchant  = "Enchant"
+	enumFeatures = "features"
+)
+
+// writeCommands writes commandname, commandenum and commandword: the commands, their lists of
+// words, and every word without a namespace, with the lists that take it.
+func writeCommands(root string, c commandList) error {
+	names := make([]string, 0, len(c.Commands))
+	for _, one := range c.Commands {
+		names = append(names, one.Name)
+	}
+	if err := writeNames(root, "commandname", "command", "what is typed after the slash", names); err != nil {
+		return err
+	}
+	lists := map[string]bool{}
+	taken := map[string]map[string]bool{} // word -> lists that take it
+	for _, enums := range []map[string][]string{c.Enums, c.SoftEnums} {
+		for list, words := range enums {
+			// A fixed word of a syntax is sent as a list of its own name with that word alone.
+			if !slices.Equal(words, []string{list}) {
+				lists[list] = true
+			}
+			if list == enumEffect || list == enumEnchant || list == enumFeatures {
+				continue
+			}
+			for _, w := range words {
+				if strings.Contains(w, ":") {
+					continue
+				}
+				if taken[w] == nil {
+					taken[w] = map[string]bool{}
+				}
+				taken[w][list] = true
+			}
+		}
+	}
+	if err := writeNames(root, "commandenum", "list of command words", "the name clients are sent", sortedKeys(lists)); err != nil {
+		return err
+	}
+	entries := make([]entry, 0, len(taken))
+	for w, of := range taken {
+		id, err := goName(w)
+		if err != nil {
+			return err
+		}
+		entries = append(entries, entry{id, w, wrap(fmt.Sprintf("%s is the word %q, taken by %s.", id, w, strings.Join(sortedKeys(of), ", ")))})
+	}
+	return writeFile(root, "commandword", "Every word without a namespace that a command of the current version takes.", entries)
+}
+
+// writeMessages writes messagekey from the key list at path.
+func writeMessages(root, path string) error {
+	b, err := os.ReadFile(path) //nolint:gosec // under the repo root passed on the command line
+	if err != nil {
+		return err
+	}
+	var doc struct {
+		Keys []string `json:"keys"`
+	}
+	if err := json.Unmarshal(b, &doc); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return writeNames(root, "messagekey", "message", "its key in the client's language files", doc.Keys)
 }
 
 // How a package's constants are written, for its doc comment.

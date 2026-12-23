@@ -5,7 +5,9 @@ import (
 	"testing"
 
 	"github.com/helix-bedrock/helix-data/blockname"
+	"github.com/helix-bedrock/helix-data/commandname"
 	"github.com/helix-bedrock/helix-data/data"
+	"github.com/helix-bedrock/helix-data/messagekey"
 )
 
 func TestLangKeys(t *testing.T) {
@@ -38,5 +40,19 @@ func TestCommandEnums(t *testing.T) {
 	}
 	if _, err := data.CommandEnum("Block").Values(); err == nil {
 		t.Error("Block, which the engine fills, has values")
+	}
+}
+
+func TestCommandList(t *testing.T) {
+	list, err := data.CommandList()
+	if err != nil {
+		t.Fatal(err)
+	}
+	tp := list[commandname.Teleport]
+	if tp.Description != messagekey.CommandsTpDescription || tp.WithoutCheats() || !slices.Equal(tp.OtherNames(), []string{"tp"}) {
+		t.Errorf("teleport: %+v", tp)
+	}
+	if me := list[commandname.Me]; !me.WithoutCheats() || me.Permission != 0 || me.OtherNames() != nil {
+		t.Errorf("me: %+v", me)
 	}
 }
