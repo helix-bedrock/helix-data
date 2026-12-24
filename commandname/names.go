@@ -56,6 +56,8 @@ const (
 	Gametest = "gametest"
 	// Give is the command give.
 	Give = "give"
+	// Help is the command help.
+	Help = "help"
 	// Hud is the command hud.
 	Hud = "hud"
 	// Inputpermission is the command inputpermission.

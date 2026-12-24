@@ -56,6 +56,8 @@ const (
 	ClockTimeQuery = "ClockTimeQuery"
 	// CloneMode is the list of command words CloneMode.
 	CloneMode = "CloneMode"
+	// CommandName is the list of command words CommandName.
+	CommandName = "CommandName"
 	// Controlscheme is the list of command words controlscheme.
 	Controlscheme = "controlscheme"
 	// DamageCause is the list of command words DamageCause.

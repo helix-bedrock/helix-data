@@ -34,6 +34,8 @@ type Command struct {
 	Flags uint16 `json:"flags"`
 	// Aliases are all names the command goes by, its own among them, nil when it has one.
 	Aliases []string `json:"aliases"`
+	// OfClient is a command clients have themselves: BDS runs it but does not list it (/help).
+	OfClient bool `json:"client"`
 	// Overloads are the ways to call it, in BDS's order.
 	Overloads []CommandOverload `json:"overloads"`
 }
@@ -51,7 +53,16 @@ type CommandArgument struct {
 	// Enum is the list its words come from, one of package commandenum; empty for an argument
 	// that is no word of a list.
 	Enum CommandEnum `json:"enum"`
+	// Options are the argument's options as clients are sent them; see ShownByWords.
+	Options uint8 `json:"options"`
 }
+
+// optionShownByWords marks an argument that clients show by the words it takes, not by its name.
+const optionShownByWords = 1 << 0
+
+// ShownByWords reports whether clients show the argument by the words it takes, such as
+// <eyes|feet>, and not by its name and its list's.
+func (a CommandArgument) ShownByWords() bool { return a.Options&optionShownByWords != 0 }
 
 // flagWithoutCheats marks a command that works while the world's cheats are off.
 const flagWithoutCheats = 1 << 7
@@ -106,6 +117,37 @@ func CommandList() (map[string]Command, error) {
 		list[c.Name] = c
 	}
 	return list, nil
+}
+
+// CommandNames is how the names a command takes differ from the names of the game's things.
+type CommandNames struct {
+	// Unlisted are the names BDS takes but has clients leave out of their suggestions, such as an
+	// item's old names. BDS leaves out every name with its namespace as well.
+	Unlisted []string
+	// Withheld are the full names of the things the command does not take.
+	Withheld []string
+}
+
+// CommandNameLists are the CommandNames of the lists the engine fills, by the list: blocks, items,
+// entity types and biomes. Each call decodes a fresh copy.
+func CommandNameLists() (map[CommandEnum]CommandNames, error) {
+	var doc struct {
+		Unlisted map[CommandEnum][]string `json:"unlisted"`
+		Withheld map[CommandEnum][]string `json:"withheld"`
+	}
+	if err := json.Unmarshal(commands, &doc); err != nil {
+		return nil, fmt.Errorf("data: commands: %w", err)
+	}
+	lists := map[CommandEnum]CommandNames{}
+	for enum, words := range doc.Unlisted {
+		lists[enum] = CommandNames{Unlisted: words}
+	}
+	for enum, words := range doc.Withheld {
+		l := lists[enum]
+		l.Withheld = words
+		lists[enum] = l
+	}
+	return lists, nil
 }
 
 // CommandEnum names an enum of BDS's command list, the words one kind of argument takes: one of
