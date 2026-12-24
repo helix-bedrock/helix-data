@@ -138,8 +138,12 @@ type BlockTypeFlags struct {
 const (
 	// BlockPropertyHalfSlab marks single slabs; the double ones, full blocks, do not have it.
 	BlockPropertyHalfSlab = 1 << 1
+	// BlockPropertyFenceGate marks fence gates.
+	BlockPropertyFenceGate = 1 << 4
 	// BlockPropertyLeaves marks leaves.
 	BlockPropertyLeaves = 1 << 5
+	// BlockPropertyDoor marks doors, not trapdoors.
+	BlockPropertyDoor = 1 << 9
 	// BlockPropertySolidTop marks blocks that are solid seen from above: hopper, dirt path, farmland...
 	BlockPropertySolidTop = 1 << 17
 	// BlockPropertyCubeShaped marks blocks shaped as a full cube.
