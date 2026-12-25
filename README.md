@@ -49,7 +49,6 @@ fsys := data.Files() // every generated file of the current version
 | [`blocktable`](blocktable) | Reads and writes `blocks.json`, every per-block BDS table in one file |
 | [`blockfamily`](blockfamily) | The groups of blocks that only their name tells apart, such as every button |
 | [`itemtable`](itemtable) | Reads and writes `items.json`, every per-item BDS table in one file |
-| [`olditem`](olditem) | The items that go by another name than they once did: what a template, loot table or trade calls them, what they are called now |
 | [`entitytable`](entitytable) | Reads and writes `entities.json`: entity definitions, spawn rules and entity loot tables |
 | [`jigsawtable`](jigsawtable) | Reads and writes `jigsaw.json`: the village, ancient city, bastion and trial chamber jigsaw tables |
 | [`worldgentable`](worldgentable) | Reads and writes `worldgen.json`: biome IDs and the feature rule order |
