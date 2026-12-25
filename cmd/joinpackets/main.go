@@ -1,14 +1,16 @@
 // Command joinpackets writes the registry packets BDS sends every joining
 // player (item registry, creative content, crafting data, biome
-// definitions, actor identifiers, and the voxel shapes and jigsaw
-// structure data sent before StartGame) as their raw payloads, and StartGame's
+// definitions, actor identifiers, camera presets, aim assist presets and
+// splines, and the voxel shapes and jigsaw structure data sent before
+// StartGame) as their raw payloads, and StartGame's
 // block definitions (the data-driven vanilla blocks), from a capture of
 // a real join: a JSON-lines file with one {"p": packet class, "hex":
 // header and payload} row per packet sent, in order.
 //
 // Each packet must decode with helix-bedrock/protocol, use every byte, and
 // encode back to the same bytes, so the files are exactly what BDS sends
-// and Helix can read them.
+// and Helix can read them. A packet whose bytes the capture lacks keeps the
+// file it has.
 //
 //	go run ./cmd/joinpackets -capture <join.jsonl> -out data/files/bds/packets
 package main
@@ -39,6 +41,9 @@ var files = map[string]string{
 	"StartGamePacket":                 "start_game_blocks.bin",
 	"VoxelShapesPacket":               "voxel_shapes.bin",
 	"JigsawStructureDataPacket":       "jigsaw_structure_data.bin",
+	"CameraPresetsPacket":             "camera_presets.bin",
+	"CameraAimAssistPresetsPacket":    "camera_aim_assist_presets.bin",
+	"CameraSplinePacket":              "camera_splines.bin",
 }
 
 func main() {
@@ -82,21 +87,9 @@ func run(capture, out string) error {
 	if err := sc.Err(); err != nil {
 		return err
 	}
-	// Item stacks in the other packets name the shield by its ID, so the
-	// item registry is read first.
-	items, ok := raw["ItemRegistryPacket"]
-	if !ok {
-		return errors.New("no ItemRegistryPacket in the capture")
-	}
-	pk, _, err := decode(items, 0)
+	shield, err := shieldID(raw["ItemRegistryPacket"])
 	if err != nil {
-		return fmt.Errorf("ItemRegistryPacket: %w", err)
-	}
-	var shield int32
-	for _, it := range pk.(*packet.ItemRegistry).Items {
-		if it.Name == itemname.Shield {
-			shield = int32(it.RuntimeID)
-		}
+		return err
 	}
 	if err := os.MkdirAll(out, 0o755); err != nil { //nolint:gosec // data folders are meant to be readable
 		return err
@@ -104,7 +97,8 @@ func run(capture, out string) error {
 	for class, name := range files {
 		b, ok := raw[class]
 		if !ok {
-			return fmt.Errorf("no %s in the capture", class)
+			fmt.Printf("%s: kept, no %s in the capture\n", name, class)
+			continue
 		}
 		pk, payload, err := decode(b, shield)
 		if err != nil {
@@ -123,6 +117,24 @@ func run(capture, out string) error {
 		fmt.Printf("%s: %d bytes\n", name, len(payload))
 	}
 	return nil
+}
+
+// shieldID is the shield's ID in the captured item registry, 0 without one: item stacks in the
+// other packets name the shield by it, so the registry is read first.
+func shieldID(registry []byte) (int32, error) {
+	if registry == nil {
+		return 0, nil
+	}
+	pk, _, err := decode(registry, 0)
+	if err != nil {
+		return 0, fmt.Errorf("ItemRegistryPacket: %w", err)
+	}
+	for _, it := range pk.(*packet.ItemRegistry).Items {
+		if it.Name == itemname.Shield {
+			return int32(it.RuntimeID), nil
+		}
+	}
+	return 0, nil
 }
 
 // decode reads one packet (header and payload), checks that it uses every

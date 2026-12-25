@@ -65,4 +65,4 @@ provenance is under `sources`.
 | `bds/poi_types.json` | The points of interest of villagers: blocks, capacity, weight, sound and events of each |
 | `bds/poi_blocks.json` | The points of interest the world keeps by position (`/locate poi`): blocks, tickets, range and tags of each |
 | `items.json` | The per-item tables above, one entry per item or block: a default for each field, shared lists and objects, and per entry only what differs |
-| `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, and the voxel shapes and jigsaw structure data sent before it |
+| `bds/packets/` | The registry packets BDS sends every joining player: items with their network IDs, creative inventory, crafting, biomes, entity identifiers, the data-driven block definitions from StartGame, the camera presets, aim assist presets and splines, and the voxel shapes and jigsaw structure data sent before it |
