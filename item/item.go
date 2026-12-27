@@ -23,6 +23,9 @@ type Item struct {
 	// Components are the type IDs of the components the Script API exposes
 	// for the item (ItemStack.getComponents()).
 	Components []string `json:"components,omitempty"`
+	// Hidden is set for an item commands do not know by its name. It comes from the
+	// creative inventory or by an old name and data value (spawn_egg 51 is the NPC's egg).
+	Hidden bool `json:"hidden,omitempty"`
 }
 
 // logPrefix starts every item line the add-on prints.
@@ -69,6 +72,9 @@ var pinned = []Item{
 	// and adds minecraft:lectern_books; registerItems adds minecraft:bookshelf_books.
 	// The book and quill's constructor beside it sets 1, as its dump line says.
 	{Name: "minecraft:written_book", MaxStack: 16, Tags: []string{"minecraft:bookshelf_books", "minecraft:lectern_books"}},
+	// The two spawn eggs commands do not know (measured on BDS 1.26.70).
+	{Name: "minecraft:agent_spawn_egg", MaxStack: 64, Tags: []string{"minecraft:spawn_egg"}, Hidden: true},
+	{Name: "minecraft:npc_spawn_egg", MaxStack: 64, Tags: []string{"minecraft:spawn_egg"}, Hidden: true},
 }
 
 // AddPinned adds the pinned items missing from items and sorts them by name.

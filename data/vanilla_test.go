@@ -31,8 +31,8 @@ func TestItems(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(items) != 1652 {
-		t.Fatalf("got %d items, want 1652", len(items))
+	if len(items) != 1654 {
+		t.Fatalf("got %d items, want 1654", len(items))
 	}
 	want := map[string]int{"minecraft:stone": 64, "minecraft:ender_pearl": 16, "minecraft:diamond_sword": 1}
 	for _, it := range items {

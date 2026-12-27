@@ -42,6 +42,7 @@ func specs() []tablefile.Spec {
 				{Key: "maxStack", Field: "max_stack"},
 				{Key: "tags", Field: "tags", Share: true},
 				{Key: "components", Field: "components", Share: true},
+				{Key: "hidden", Field: "hidden"},
 			}}},
 		},
 		{
