@@ -1411,7 +1411,7 @@
   "minecraft:normal_stone_slab": {"mining_block":"tuff","enchant_transmit":true,"shown_name":"Stone Slab"},
   "minecraft:normal_stone_stairs": {"mining_block":"tuff_stairs","shown_name":"Stone Stairs"},
   "minecraft:noteblock": {"mining_block":"loom","fuel":1.5,"shown_name":"Note Block"},
-  "minecraft:npc_spawn_egg": {"tags":"bat_spawn_egg","hidden":true},
+  "minecraft:npc_spawn_egg": {"tags":"bat_spawn_egg","hidden":true,"shown_name":"NPC Spawn Egg"},
   "minecraft:oak_boat": {"max_stack":1,"tags":"oak_boat","fuel":6.0},
   "minecraft:oak_chest_boat": {"max_stack":1,"tags":"oak_boat","fuel":6.0,"shown_name":"Oak Boat with Chest"},
   "minecraft:oak_double_slab": {"max_stack":null,"mining_block":"barrel","enchant_transmit":true,"fuel":1.5},
