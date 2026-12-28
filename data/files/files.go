@@ -20,7 +20,7 @@ var tree embed.FS
 // spawn_groups, structures, trading, worldgen) as BDS stacks them,
 // "experiments/<name>/..." the same folders of each experimental pack on
 // its own (such as "y_2026_drop_4"; a world with the experiment on reads
-// them over vanilla/), "bds/..." the command list and the join packets
+// them over vanilla/), "bds/..." the command list, the join packets, the goal order
 // read out of BDS, and one file per group of tables extracted from BDS:
 // blocks.json every per-block table (read it through the blocktable
 // package), items.json every per-item table (itemtable), entities.json
