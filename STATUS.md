@@ -19,7 +19,7 @@ The `data` package serves `data/files/` (only the newest version is kept). Read 
   carries a `minecraft:map_color` component and a block type has no colour of its own; beds take
   theirs from the block entity only).
 - In `items.json`: item_flags, mining (unchanged rules; only the new blocks added), item_combat,
-  item_equipment, break_place, compost, enchantments, furnace, music_discs, trim and banner.
+  item_equipment, break_place, compost, enchantments, furnace, music_discs, damage_absorption, trim and banner.
 
 Still from BDS 1.26.60.6 (or older; each file's `source` says which) until read again from
 1.26.70.3: the registry packets in `bds/packets/` (items with network
@@ -45,7 +45,7 @@ Every per-item table is in `items.json` (package `itemtable`, written by `cmd/it
 dumped tables): items (the item list: stack size, tags, components), item_definitions (the
 data-driven item definitions from the behaviour packs), item_flags, item_equipment, item_combat,
 break_place, mining (with every block type's mining tags), enchantments, compost, furnace,
-music_discs, banner, trim and shown_names (the names of items and entity types in command answers). Entries are keyed by identifier, items and the blocks those tables
+music_discs, damage_absorption (worn items that take their wearer's hits), banner, trim and shown_names (the names of items and entity types in command answers). Entries are keyed by identifier, items and the blocks those tables
 name; keys that are not per entry (enchantment definitions, banner and trim patterns, furnace cook
 times, the mining tier tags and sword and shears lists) are kept as dumped. Each table's
 provenance is under `sources`.

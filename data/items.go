@@ -366,6 +366,31 @@ func ItemCombatData() (*ItemCombat, error) {
 	return &c, nil
 }
 
+// DamageAbsorption is what a worn item that takes hits in place of its wearer does (wolf armour).
+type DamageAbsorption struct {
+	// Causes names the damage causes it takes whole; any other goes past it to the wearer.
+	Causes []string `json:"causes"`
+	// Cracks are the points of durability left, falling, at which it shows a crack. Breaking shows
+	// one too.
+	Cracks []int32 `json:"cracks"`
+	// CrackSound is the level sound of a crack.
+	CrackSound string `json:"crack_sound"`
+	// CrackParticle is the particle type of a crack, as [ParticleTypes] names it.
+	CrackParticle string `json:"crack_particle"`
+	// BreakSound is the level sound it breaks with.
+	BreakSound string `json:"break_sound"`
+}
+
+// DamageAbsorptionData returns the items that take hits for their wearer, by name. Each call
+// decodes a fresh copy.
+func DamageAbsorptionData() (map[string]DamageAbsorption, error) {
+	var doc map[string]DamageAbsorption
+	if err := itemtable.Decode("damage_absorption", &doc); err != nil {
+		return nil, fmt.Errorf("data: damage absorption: %w", err)
+	}
+	return doc, nil
+}
+
 // Enchantment is one of BDS's enchantments as the enchantments table of items.json holds it. MinCost
 // and MaxCost are {a, b}: the cost at level l is a + b*l.
 type Enchantment struct {

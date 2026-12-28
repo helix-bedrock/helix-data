@@ -114,6 +114,12 @@ func specs() []tablefile.Spec {
 				{Key: "signal", Field: "disc_signal"},
 			}}},
 		},
+		{
+			Name: "damage_absorption",
+			Source: "BDS 1.26.70.3 Linux, measured on the wire: every damage cause of /damage once on a wolf in armour, " +
+				"then hits of 1 until it broke",
+			Parts: []tablefile.Part{{Kind: tablefile.PartMap, Field: "absorption"}},
+		},
 		{Name: "banner", Parts: []tablefile.Part{
 			{Key: "dyes", Kind: tablefile.PartMap, Field: "dye_colour"},
 			{Key: "pattern_items", Kind: tablefile.PartMap, Field: "banner_pattern"},

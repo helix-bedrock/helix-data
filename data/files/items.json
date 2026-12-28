@@ -11,6 +11,7 @@
   "compost": "BDS 1.26.70.3 Linux, read at runtime under gdb (bds-runtime-dump skill) once the server started: the composter's built-in table of item chances (item name to the percent chance one item raises the fill level), in the order BDS builds it. An item's own minecraft:compostable component, when it carries a chance, wins over this table in BDS.",
   "furnace": "BDS 1.26.70.3 Linux, read at runtime under gdb once the server started: for every item, the furnace's own fuel check (a minecraft:fuel component in seconds, otherwise the base burn function's multiplier of the 200-tick unit) and the result slot's XP rule (the item's XP value, replaced by fixed values for some blocks)",
   "music_discs": "BDS 1.26.70.3 Linux, read at runtime under gdb: each music disc's record component (sound event, seconds it plays, comparator signal)",
+  "damage_absorption": "BDS 1.26.70.3 Linux, measured on the wire: every damage cause of /damage once on a wolf in armour, then hits of 1 until it broke",
   "banner": "BDS 1.26.70.3 (Linux): the banner pattern registry and each item's dye flag, dye colour and banner pattern type, read at runtime; the pattern limit is the loom's and the banner block actor's",
   "trim": "BDS 1.26.70.3 Linux: the trim patterns and trim materials BDS sends in its trim data packet when a player joins, in the order it sends them",
   "shown_names": "the answers of BDS's commands (/give, /kill): the name shown for each item and entity type, listed where it does not follow the identifier"
@@ -2162,7 +2163,7 @@
   "minecraft:wither_skeleton_skull": {"components":"book","armor_slot":0,"mining_block":{},"enchant_slot":262144,"enchant_value":0},
   "minecraft:wither_skeleton_spawn_egg": {"tags":"bat_spawn_egg"},
   "minecraft:wither_spawn_egg": {"tags":"bat_spawn_egg"},
-  "minecraft:wolf_armor": {"max_stack":1,"components":["minecraft:durability","minecraft:dyeable"],"body_armor":true,"armor_protection":11,"armor_toughness":0,"max_damage":64,"wear_rule":"component","repair_with":["minecraft:armadillo_scute"]},
+  "minecraft:wolf_armor": {"max_stack":1,"components":["minecraft:durability","minecraft:dyeable"],"body_armor":true,"armor_protection":11,"armor_toughness":0,"max_damage":64,"wear_rule":"component","repair_with":["minecraft:armadillo_scute"],"absorption":{"break_sound":"armor.break_wolf","causes":["contact","entity_attack","projectile","fall","fire","fire_tick","lava","block_explosion","entity_explosion","anvil","falling_block","fly_into_wall","magma","fireworks","lightning","charging","stalactite","stalagmite","ram_attack","sonic_boom","campfire","soul_campfire"],"crack_particle":"wolfarmorcrack","crack_sound":"armor.crack_wolf","cracks":[60,44,20]}},
   "minecraft:wolf_spawn_egg": {"tags":"bat_spawn_egg"},
   "minecraft:wooden_axe": {"max_stack":1,"tags":["minecraft:digger","minecraft:is_axe","minecraft:is_tool","minecraft:wooden_tier"],"components":"bow","hand_equipped":true,"damage":3,"max_damage":59,"wear_rule":"digger","mining_rule":"digger","mining_tag":"minecraft:is_axe_item_destructible","mining_tier":0,"mining_speed":2.0,"enchant_slot":512,"enchant_value":15,"repair_with":"shield","fuel":1.0},
   "minecraft:wooden_button": {"mining_block":"barrel","fuel":0.5,"shown_name":"Oak Button"},
