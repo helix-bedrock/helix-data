@@ -31,13 +31,13 @@ func TestOldItemNames(t *testing.T) {
 	}
 }
 
-// TestParticleTypes checks numbers seen on the wire on both sides of the type without a name.
+// TestParticleTypes checks numbers seen on the wire on both sides of the types without a name.
 func TestParticleTypes(t *testing.T) {
 	types, err := data.ParticleTypes()
 	if err != nil {
 		t.Fatal(err)
 	}
-	for name, want := range map[string]int32{"none": 0, "portal": 23, "watersplash": 25, "mobspellambient": 35, "dragonbreath": 49} {
+	for name, want := range map[string]int32{"none": 0, "portal": 23, "watersplash": 25, "mobspellambient": 35, "dragonbreath": 49, "wolfarmorcrack": 92, "pausemobgrowth": 99, "resetmobgrowth": 100} {
 		if got, ok := types[name]; !ok || got != want {
 			t.Errorf("%s is %d (%v), want %d", name, got, ok, want)
 		}
