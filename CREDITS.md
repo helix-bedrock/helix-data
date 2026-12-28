@@ -1,9 +1,13 @@
 # Credits
 
-Code in this repo that was ported from other projects, as required by the
+Sources of the code and data in this repo, as required by the
 [porting rules](https://github.com/helix-bedrock/.github/blob/main/PORTING.md).
 
-| Helix path | Source project | Source path | Commit | License |
-|---|---|---|---|---|
+## Code
 
-None yet.
+No ported code. `bds-dump`, `brarchive`, `pack`, `cmd/blockstates`, `cmd/entities` and `cmd/vanilla` were written for Helix.
+
+## Data
+
+No third-party data. Every data file is read out of BDS by the tools in this repo
+or the workspace's dump skills.
