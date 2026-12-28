@@ -1,0 +1,94 @@
+// Package data gives Go programs the generated game data in data/, so the
+// engine can load it without a copy of this repo on disk.
+package data
+
+import (
+	"bytes"
+	_ "embed"
+	"encoding/json"
+	"fmt"
+
+	"github.com/helix-bedrock/helix-data/blockstate"
+	files "github.com/helix-bedrock/helix-data/data/files"
+	"github.com/helix-bedrock/helix-data/entitytable"
+	"github.com/helix-bedrock/helix-data/item"
+	"github.com/helix-bedrock/helix-data/itemtable"
+)
+
+// Version is the Minecraft version the data is from.
+const Version = "1.26.70"
+
+//go:embed files/block_states.nbt
+var blockStates []byte
+
+// BlockStates returns every block state of [Version] as BDS saved it, in the
+// order of data/files/block_states.nbt. Each call decodes a fresh copy.
+func BlockStates() ([]blockstate.VersionedState, error) {
+	states, err := blockstate.ReadNBT(bytes.NewReader(blockStates))
+	if err != nil {
+		return nil, fmt.Errorf("data: block states: %w", err)
+	}
+	return states, nil
+}
+
+// Items returns every item type of [Version] with its stack size, as BDS
+// reports it, sorted by name. Each call decodes a fresh copy.
+func Items() ([]item.Item, error) {
+	var list []item.Item
+	if err := itemtable.Decode("items", &list); err != nil {
+		return nil, fmt.Errorf("data: items: %w", err)
+	}
+	return list, nil
+}
+
+// ItemDefinitions returns every data-driven vanilla item definition of [Version], keyed
+// by identifier such as "minecraft:bundle". Each value is the definition file BDS uses
+// ("minecraft:item" with its description and components, such as a bundle's
+// "minecraft:storage_item"), with the vanilla behaviour packs layered as BDS layers
+// them. Items BDS defines in code are not here. Each call decodes a fresh copy.
+func ItemDefinitions() (map[string]json.RawMessage, error) {
+	var m map[string]json.RawMessage
+	if err := itemtable.Decode("item_definitions", &m); err != nil {
+		return nil, fmt.Errorf("data: item definitions: %w", err)
+	}
+	return m, nil
+}
+
+// Entities returns every vanilla entity definition of [Version], keyed by
+// identifier such as "minecraft:zombie". Each value is the definition file
+// BDS uses, with the vanilla behaviour packs layered as BDS layers them (the
+// entities table of entities.json). Each call decodes a fresh copy.
+func Entities() (map[string]json.RawMessage, error) {
+	var m map[string]json.RawMessage
+	if err := entitytable.Decode(entitytable.TableEntities, &m); err != nil {
+		return nil, fmt.Errorf("data: entities: %w", err)
+	}
+	return m, nil
+}
+
+// EntityLoot returns every loot table an entity names, keyed by the path
+// entity definitions name them by, such as "loot_tables/entities/zombie.json":
+// loot_tables/entities and loot_tables/gameplay (a fishing hook's catch is
+// "loot_tables/gameplay/fishing.json"). Each call decodes a fresh copy.
+func EntityLoot() (map[string]json.RawMessage, error) {
+	var m map[string]json.RawMessage
+	if err := entitytable.Decode(entitytable.TableLoot, &m); err != nil {
+		return nil, fmt.Errorf("data: entity loot: %w", err)
+	}
+	return m, nil
+}
+
+// SpawnRules returns every vanilla spawn rule of [Version], keyed by entity
+// identifier such as "minecraft:zombie". Each value is the spawn rule file
+// BDS uses. Each call decodes a fresh copy.
+func SpawnRules() (map[string]json.RawMessage, error) {
+	var m map[string]json.RawMessage
+	if err := entitytable.Decode(entitytable.TableSpawnRules, &m); err != nil {
+		return nil, fmt.Errorf("data: spawn rules: %w", err)
+	}
+	return m, nil
+}
+
+// Files returns the vanilla pack files and BDS tables of [Version]; see
+// [files.FS].
+func Files() files.FS { return files.Files() }
